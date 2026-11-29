@@ -1,35 +1,20 @@
-# SUBTALE — Landing & Wireframe
+# SUBTALE — Landing
+Single repository for the approved landing and its historical HTML wireframe.
 
-Единый репозиторий лендинга SUBTALE: редактируемый низкодетализированный wireframe и будущий финальный сайт.
+## Current sprint
+Static, export-ready responsive layouts. Read [AGENTS.md](AGENTS.md), [CODEX_TASK.md](CODEX_TASK.md), [static sprint](docs/static-sprint.md) and [asset manifest](docs/asset-manifest.md).
+- Desktop M 1440×900 → Desktop S 1280×800 → Tablet 768×1024 → Mobile 390×844.
+- Seven approved high-fidelity frames: https://www.figma.com/design/H4HI00uGY2UOxpcfHogUat/Subtale?node-id=587-2801
+- Root index.html will become the final landing; currently it still redirects to /wireframe/ until implementation. Preserve historical /wireframe/ and docs.
+- Motion, signup backend and publishing are deferred.
 
-## Просмотр
-
-Откройте `wireframe/index.html` или запустите локально:
-
+## Local preview
+Run from the root:
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
+Open http://localhost:8000/ (historical prototype: /wireframe/).
+No build system needed for static sprint. Reuse local Inter font under wireframe/fonts/ with its OFL license. Local media lives in assets/local/; follow manifest for extraction and preview setup.
 
-Сейчас `/` перенаправляет на `/wireframe/`. В будущем корневую страницу займёт финальный лендинг; прототип останется доступен отдельно.
-
-## Структура
-
-```text
-subtale-landing/
-├── index.html                # временный переход на /wireframe/
-├── wireframe/
-│   ├── index.html            # текстовый прототип / 9 секций
-│   └── wireframe.css         # монохромный responsive UI
-├── docs/
-│   ├── structure-v2.1.md     # смысловая структура и ограничения
-│   └── figma-references.md   # ссылки на библиотеки и принципы
-├── AGENTS.md                 # правила для Codex
-├── CODEX_TASK.md             # задание для следующей итерации
-└── README.md
-```
-
-## Важно
-
-Это учебный концепт, не запущенный продукт. Тексты — черновые, автопоиск скрытых смыслов пока исследовательская гипотеза. Не придумывать отзывы, показатели, тарифы или подтверждения интеграций.
-
-Использовать `CODEX_TASK.md` как отправную точку для Codex. GitHub Pages не включать без отдельного решения: репозиторий приватный.
+## Publication
+The project is an educational product concept, not a released product. GitHub currently reports the repository as public. Do not commit unreviewed source media, private reference exports or secrets, and do not deploy without explicit approval. Keep the claim distinctions and do not invent functionality.
