@@ -80,11 +80,12 @@ mark { color: var(--yellow); background: none; }
 .hero-inner {
   --hero-height: max(810px, 100svh);
   --hero-extra: calc(var(--hero-height) - 810px);
+  --hero-rail: 335px;
   position: relative;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--hero-rail);
+  grid-template-rows: 1fr auto;
   min-height: var(--hero-height);
   padding-block: var(--gutter);
 }
@@ -190,9 +191,10 @@ mark { color: var(--yellow); background: none; }
 }
 
 .hero-features {
+  grid-area: 1 / 2;
+  align-self: start;
   display: grid;
   gap: 20px;
-  flex: 0 0 335px;
 }
 
 .hero-feature {
@@ -223,6 +225,7 @@ mark { color: var(--yellow); background: none; }
 }
 
 .hero-bottom {
+  grid-area: 2 / 1 / 3 / -1;
   align-items: end;
   margin-right: -3px;
 }
@@ -880,6 +883,7 @@ mark { color: var(--yellow); background: none; }
   .hero-inner {
     --hero-height: max(760px, 100svh);
     --hero-extra: calc(var(--hero-height) - 800px);
+    --hero-rail: clamp(258px, 23.5vw, 318px);
   }
   .collage-still { height: clamp(242px, 21vw, 285px); }
   .severance { --y: -111px; }
@@ -891,7 +895,7 @@ mark { color: var(--yellow); background: none; }
   .bad-sisters { --y: 320px; }
 
   .hero h1 { font-size: clamp(42px, 4.14vw, 56px); }
-  .hero-features { flex-basis: clamp(258px, 23.5vw, 318px); gap: 16px; }
+  .hero-features { gap: 16px; }
   .hero-feature {
     min-height: 210px;
     gap: 22px;
@@ -943,4 +947,226 @@ mark { color: var(--yellow); background: none; }
   .footer h2 { font-size: clamp(58px, 5.35vw, 74px); }
   .footer-wordmark { margin-top: 117px; }
   .footer-credits { margin-top: 40px; }
+}
+
+/* Tablet */
+@media (width <= 1100px) {
+  :root { --gutter: clamp(18px, 3.125vw, 30px); }
+
+  .section-title {
+    font-size: clamp(38px, 6vw, 58px);
+    line-height: 1.03;
+  }
+
+  .hero-inner {
+    --hero-extra: 0px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .collage-still {
+    width: 47%;
+    height: clamp(160px, 27.5vw, 265px);
+  }
+  .collage-corner { width: 40px; height: auto; }
+  .severance { --x: -8%; --y: -100px; }
+  .coda { --x: 88%; --y: 100px; }
+  .ted-lasso { --x: 3%; --y: clamp(112px, 16vw, 158px); }
+  .pachinko { --x: 51.5%; --y: 38px; }
+  .bad-sisters { --x: 51.5%; --y: clamp(238px, 34vw, 322px); }
+  .the-studio { --x: -18%; --y: clamp(319px, 46vw, 430px); }
+  .fly-me-to-the-moon { --x: 76%; --y: clamp(458px, 61vw, 540px); }
+  .shrinking { --x: 18%; --y: clamp(535px, 72vw, 600px); }
+  .hero-veil { height: 100%; }
+
+  .hero-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+    margin: clamp(218px, 39vw, 350px) 0 0;
+  }
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(41px, 6.25vw, 60px);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .hero-ending { white-space: nowrap; }
+  .signup {
+    min-height: 56px;
+    gap: 12px;
+    padding-left: 15px;
+    font-size: 17px;
+  }
+  .signup-hero { width: 296px; }
+  .signup img { flex-shrink: 0; width: 46px; height: 46px; }
+
+  .hero-features {
+    align-self: stretch;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .hero-feature {
+    grid-template-columns: 52px minmax(0, 1fr);
+    min-height: 128px;
+    gap: 14px;
+    padding: 16px;
+  }
+  .feature-icon { width: 52px; height: 52px; padding: 12px; }
+  .hero-feature h2 { font-size: 18px; line-height: 1.2; }
+  .hero-feature p { font-size: 15px; }
+
+  .scene { padding-block: 36px 20px; }
+  .scene .section-lead { grid-template-columns: 1fr; gap: 16px; }
+
+  .scene-demo {
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .scene-shot { min-height: 0; }
+  .scene-corners { display: none; }
+
+  /* Keep the film-frame cuts square at every aspect ratio. */
+  .scene-shot::before, .scene-shot::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    background: var(--canvas);
+    pointer-events: none;
+  }
+  .scene-shot::before {
+    top: 0;
+    left: 0;
+    box-shadow: 9px 0 var(--canvas), 18px 0 var(--canvas),
+      0 9px var(--canvas), 9px 9px var(--canvas),
+      0 18px var(--canvas), 27px 9px var(--canvas);
+  }
+  .scene-shot::after {
+    right: 0;
+    bottom: 0;
+    box-shadow: -9px 0 var(--canvas), -18px 0 var(--canvas),
+      0 -9px var(--canvas), -9px -9px var(--canvas),
+      0 -18px var(--canvas), -27px -9px var(--canvas);
+  }
+  .scene-caption {
+    min-height: 0;
+    padding: 14px 18px 21px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .scene-quote { margin-top: 6px; font-size: clamp(25px, 4.15vw, 36px); }
+
+  .scene-panels { gap: 12px; }
+  .scene-options, .scene-review { min-height: 0; padding: 14px; }
+  .panel-label { font-size: 14px; }
+  .scene-options h3 { font-size: 18px; line-height: 1.25; }
+  .choices { gap: 8px; margin-top: 12px; }
+  .choice { padding: 8px 9px; font-size: 15px; line-height: 1.3; }
+  .foil { height: 137px; margin-top: 12px; padding: 12px; text-align: center; }
+  .foil > p { font-size: 17px; }
+  .show-explanation { height: 52px; margin-top: 12px; padding-inline: 10px; font-size: 17px; }
+
+  .journey { padding-block: 22px 34px; }
+  .journey-steps { margin-top: 30px; }
+  .journey-step { grid-template-columns: minmax(170px, .40fr) minmax(0, 1fr); }
+  .step-description, .mockup-stage { min-height: 0; }
+  .step-description {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 14px;
+    padding: 18px 14px 20px 0;
+  }
+  .step-index { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .step-index img { width: 28px; height: 28px; margin: 0; }
+  .step-description h3 { font-size: clamp(25px, 3.7vw, 38px); line-height: 1.05; }
+  .step-description p { margin: 14px 0 0; }
+  .mockup-stage { padding: 15px; }
+  .mockup { min-height: 0; }
+
+  .mockup-header { min-height: 42px; padding-inline: 14px; }
+  .mockup-header span { font-size: 13px; }
+  .mockup-inset { padding: 0 14px 40px; }
+  .mockup-inset .mockup-header { padding-inline: 0; }
+  .mockup-title { margin-top: 12px; font-size: 26px; }
+
+  .player-picture { height: clamp(196px, 28vw, 248px); }
+  .player-hint {
+    top: 16px;
+    right: 12px;
+    width: min(52%, 260px);
+    min-height: 98px;
+    gap: 5px;
+    padding: 9px 10px;
+    font-size: 16px;
+  }
+  .player-subtitle { height: auto; padding: 8px 14px; font-size: 22px; }
+  .player-controls { min-height: 0; padding: 15px 14px 32px; }
+  .control-labels { gap: 8px; margin: 14px 10px 0 0; font-size: 13px; }
+  .moment-tag { font-size: 13px; }
+
+  .saved-scene { grid-template-columns: minmax(0, .67fr) minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+  .saved-thumbnail { min-height: 0; }
+  .thumbnail-photo { height: clamp(115px, 18vw, 150px); }
+  .saved-scene .moment-tag { margin-top: 2px; }
+  .saved-quote { margin-top: 9px; font-size: 22px; }
+  .saved-explanation { margin-top: 6px; font-size: 15px; line-height: 1.32; }
+  .review-caption { margin-top: 14px; padding-top: 12px; font-size: 17px; }
+  .review-caption p + p { font-size: 15px; line-height: 1.35; }
+
+  .expression-cards { gap: 8px; margin-top: 14px; }
+  .expression-card, .practice-card { min-height: 0; padding: 11px; }
+  .expression-title { margin-top: 9px; font-size: 29px; }
+  .expression-meaning { margin-top: 7px; font-size: 15px; }
+  .expression-origin { margin-top: 14px; padding-top: 10px; font-size: 13px; line-height: 1.35; }
+  .repeat-expression { margin-top: 12px; padding: 0 8px 6px 0; font-size: 14px; }
+  .practice-title { margin-top: 10px; font-size: 20px; }
+  .practice-context { margin-top: 8px; font-size: 14px; line-height: 1.35; }
+  .practice-quote { margin-top: 14px; padding-top: 10px; font-size: 16px; line-height: 1.3; }
+
+  .lifestyle { padding-block: 12px 28px; }
+  .lifestyle-image { height: clamp(320px, 50vw, 490px); object-position: 58% center; }
+  .lifestyle .section-lead { margin-top: 23px; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; }
+  .lifestyle .section-title br { display: none; }
+  .lifestyle .section-lead > p { margin-left: 0; }
+
+  .comparison .section-title { margin-block: 40px 28px; }
+  .criteria-col { width: 46%; }
+  .subtale-col { width: 27%; }
+  .comparison th, .comparison td { height: 62px; }
+  .comparison thead th { font-size: 21px; }
+  .comparison tbody th { padding-inline: 14px; font-size: 17px; line-height: 1.2; }
+
+  .faq {
+    grid-template-columns: minmax(186px, .63fr) minmax(0, 1fr);
+    min-height: 0;
+    padding-block: 28px 38px;
+  }
+  .faq-intro > img { width: min(100%, 300px); height: auto; margin: 28px 0 0; }
+  .faq-item { grid-template-columns: 29px minmax(0, 1fr); gap: 12px; padding: 19px 25px 19px 0; }
+  .faq-item::after { top: 28px; width: 16px; }
+  .faq-item h3 { font-size: 24px; line-height: 1.08; }
+  .faq-index { font-size: 13px; }
+  .faq-item p { margin: 10px 0 0; }
+
+  .footer { min-height: 0; padding-block: 30px 24px; }
+  .footer-lead { grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); gap: 16px; }
+  .footer h2 { font-size: clamp(39px, 6.4vw, 68px); }
+  .footer-lead p { margin-top: 2px; font-size: 16px; }
+  .signup-footer {
+    width: min(100%, 296px);
+    gap: 8px;
+    margin-top: 20px;
+    padding-left: 12px;
+    font-size: clamp(15px, 2.2vw, 17px);
+    text-align: left;
+    white-space: normal;
+  }
+  .footer-wordmark { margin-top: 72px; }
+  .footer-credits { gap: 16px; margin-top: 28px; padding-top: 20px; font-size: 14px; }
+  .hse-logo { flex-basis: 125px; height: 46.5px; }
 }
