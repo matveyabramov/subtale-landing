@@ -870,3 +870,77 @@ mark { color: var(--yellow); background: none; }
   text-decoration: underline;
   text-underline-position: from-font;
 }
+
+/* Desktop S */
+@media (1101px <= width < 1360px) {
+  :root { --gutter: 18px; }
+
+  .section-title { font-size: clamp(46px, 4.2vw, 56px); }
+
+  .hero-inner {
+    --hero-height: max(760px, 100svh);
+    --hero-extra: calc(var(--hero-height) - 800px);
+  }
+  .collage-still { height: clamp(242px, 21vw, 285px); }
+  .severance { --y: -111px; }
+  .the-studio { --y: 460px; }
+  .coda { --y: 139px; }
+  .shrinking { --y: 609px; }
+  .fly-me-to-the-moon { --y: 423px; }
+  .ted-lasso { --y: 171px; }
+  .bad-sisters { --y: 320px; }
+
+  .hero h1 { font-size: clamp(42px, 4.14vw, 56px); }
+  .hero-features { flex-basis: clamp(258px, 23.5vw, 318px); gap: 16px; }
+  .hero-feature {
+    min-height: 210px;
+    gap: 22px;
+    padding: 18px;
+  }
+  .feature-icon { width: 60px; height: 60px; padding: 14px; }
+
+  .hero-bottom { margin-right: 0; }
+  .signup {
+    width: clamp(256px, 23.5vw, 317px);
+    min-height: 58px;
+    gap: 12px;
+    padding-left: 16px;
+    font-size: 18px;
+  }
+  .signup img { width: 48px; height: 48px; }
+
+  .scene-demo, .journey-steps { margin-top: 48px; }
+  .scene-shot { min-height: 528px; }
+  .scene-panels { gap: 14px; }
+  .scene-options, .scene-review { min-height: 0; padding: 18px; }
+  .choices { margin-top: 16px; }
+  .choice { padding-block: 8px; }
+  .foil { height: 166px; margin-top: 16px; }
+  .show-explanation { height: 66px; margin-top: 16px; }
+
+  .step-description, .mockup-stage { min-height: 420px; }
+  .step-description { gap: 22px; padding-top: 28px; }
+  .step-description h3 { font-size: 36px; }
+  .mockup-stage { padding: 22px; }
+  .mockup { min-height: 376px; }
+  .player-picture { height: 230px; }
+  .expression-card, .practice-card { padding: 14px; }
+  .expression-origin, .practice-quote { margin-top: 20px; }
+  .repeat-expression { margin-top: 18px; }
+
+  .lifestyle-image { height: clamp(440px, 42vw, 570px); }
+  .lifestyle .section-lead { margin-top: 34px; }
+  .comparison .section-title { margin-block: 72px 46px; }
+  .comparison th, .comparison td { height: 72px; }
+  .comparison tbody th { padding-inline: 24px; }
+
+  .faq { min-height: 0; }
+  .faq-intro > img { width: 69%; height: auto; margin-left: 10%; }
+  .faq-item { gap: 22px; }
+  .faq-item h3 { font-size: 28px; }
+
+  .footer { min-height: 0; }
+  .footer h2 { font-size: clamp(58px, 5.35vw, 74px); }
+  .footer-wordmark { margin-top: 117px; }
+  .footer-credits { margin-top: 40px; }
+}
