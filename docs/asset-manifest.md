@@ -15,12 +15,12 @@ Verified from live Figma section 587:2801 on 2026-11-29. Read-only inspection. I
 | lifestyle-evening | 587:2873 | 743d4ff9af45203df4ca7ec9e600730871312336 |
 | hse-logo | 587:3036 | d8a7a89e7551c059e8fb3f2ed5a74ce0b44ffc06 |
 
-Determine original format from bytes, not assumed filename extension. Export SVG pixel icons, exact footer pixel logo (visible vector/square layers, not hidden raster reference), pixel pattern geometry and comparison glyphs from the actual frames. Do not export the hidden raster logo reference 587:3032 as the final logo.
+The local preview uses `hero-*-static.png` from the hero design context. These exports contain the exact Figma tonal treatment and opacity. Keep the eight matching `hero-*.jpg` source files in their original colors. The other preview paths are `scene-cake.jpg`, `lifestyle-evening.png` and `hse-logo.png`. The tracked SVGs in `assets/graphics/` contain original exports or square geometry from the visible Figma layers.
 
 ## Retrieval workflow for Codex
 1. Use Figma MCP get_design_context on the seven target frames and download provided asset URLs immediately to local workspace. Use current Figma read-only session; do not persist short-lived asset URLs or secrets.
-2. For original image bytes if exported URL is unavailable, the Figma plugin API read-only path was tested on hero-severance: figma.getImageByHash(hash).getBytesAsync() returned 498500 bytes. Use this method for the listed hashes if the Codex integration exposes the bytes, and write them to the local workspace. Verify images decode. The current setup did not transfer binary assets into the repository.
-3. Read image fill properties (crop/scale/filter/opacity) from Figma. Store original colors; use CSS grayscale and darkening for Hero static visual. Use scene and lifestyle images in their natural colors. Reuse one scene file in all three placements.
+2. Use Figma MCP `download_assets` on the hero frame to retrieve its source JPEGs from `rawImages`. Verify each file against the image hash above. The scene, lifestyle and HSE files from design context already match their source hashes.
+3. Keep the source JPEGs alongside the hero preview PNGs. Preserve the Figma crop for each placement and reuse the same `scene-cake.jpg` in all three scene placements.
 4. If direct export fails, use local source assets already on the user's machine or request only the missing assets in a single batch; report exact missing IDs. Do not replace films with invented unrelated scenes without disclosure.
 5. Repository is public per GitHub metadata, so keep original film stills and unreviewed media in ignored assets/local/ until rights and public distribution are explicitly agreed. Keep approved original icons/code in normal tracked assets if suitable. No publication or deployment in this sprint.
 

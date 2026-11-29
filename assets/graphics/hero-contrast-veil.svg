@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="340" viewBox="0 0 1440 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Hero / Headline contrast veil" clip-path="url(#clip0_0_15)">
+<path id="Vector" d="M1440 0H0V340H1440V0Z" fill="url(#paint0_linear_0_15)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_15" x1="0" y1="0" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+<stop stop-color="#111111" stop-opacity="0"/>
+<stop offset="0.4" stop-color="#111111" stop-opacity="0.18"/>
+<stop offset="0.78" stop-color="#111111" stop-opacity="0.66"/>
+<stop offset="1" stop-color="#111111" stop-opacity="0.92"/>
+</linearGradient>
+<clipPath id="clip0_0_15">
+<rect width="1440" height="340" fill="white"/>
+</clipPath>
+</defs>
+</svg>
