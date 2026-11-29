@@ -4,3 +4,10 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Local-only media, design references and capture outputs
+/assets/local/
+/references/motion-prototypes/
+/screenshots/
+/playwright-report/
+/test-results/
