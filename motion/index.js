@@ -1,3 +1,4 @@
+import { repelWordmark } from "./footer.js";
 import { questionMark } from "./faq.js";
 import { linkedPatterns } from "./patterns.js";
 import { pixelJourney } from "./journey.js";
@@ -12,4 +13,5 @@ if (!staticMode) {
   pixelJourney();
   linkedPatterns();
   questionMark();
+  repelWordmark();
 }
