@@ -473,7 +473,7 @@ mark { color: var(--yellow); background: none; }
 }
 
 .step-index { color: var(--muted); line-height: 1.4; }
-.step-index img { margin-top: 16px; }
+.step-index :is(img, svg) { margin-top: 16px; }
 
 .step-description h3 {
   max-width: 506px;
@@ -1158,7 +1158,7 @@ mark { color: var(--yellow); background: none; }
     padding: 24px 0 0;
   }
   .step-index { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-  .step-index img { width: 28px; height: 28px; margin: 0; }
+  .step-index :is(img, svg) { width: 28px; height: 28px; margin: 0; }
   .step-description h3, .journey-step:last-child h3 { max-width: none; }
   .step-description h3 { font-size: clamp(30px, 4.43vw, 38px); line-height: 1.05; }
   .step-description p, .journey-step:first-child .step-description p {
