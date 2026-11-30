@@ -1,14 +1,22 @@
 const nav = document.querySelector(".site-nav");
 const toggle = nav.querySelector(".menu-toggle");
+const links = nav.querySelector(".site-nav-links");
 const mobile = window.matchMedia("(width < 480px)");
 
 nav.classList.add("menu-ready");
+
+function setOpen(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+  links.inert = mobile.matches && !open;
+}
+
+setOpen(false);
+mobile.addEventListener("change", () => setOpen(false));
 
 if (new URLSearchParams(location.search).get("static") === "1") {
   toggle.disabled = true;
 } else {
   const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
-  const setOpen = open => toggle.setAttribute("aria-expanded", String(open));
 
   toggle.addEventListener("click", () => setOpen(!isOpen()));
 
@@ -26,6 +34,4 @@ if (new URLSearchParams(location.search).get("static") === "1") {
     setOpen(false);
     toggle.focus();
   });
-
-  mobile.addEventListener("change", () => setOpen(false));
 }

@@ -59,3 +59,18 @@ Work through stages 00–08 in one autonomous session. After each substantial wo
 - Test hero collision checks at rest AND during motion, repeated pointer move, resize, return to origin, scroll. Test scratch mouse/touch, skip, both answers and no answer, auto reveal threshold, reset and resize retention, keyboard. Test menu open/close, nav anchors, accordion focus/keyboard, exact original glyph/wordmark end states, pattern entry visibility, reduced motion and static export. Capture videos or sequential screenshots for significant motion if tooling permits; do not claim visual inspection without doing it.
 - Validate rAF loops settle when idle, stop out of view, no leaks on resize, avoid layout reads per frame, no unexpected CLS. Report actual measured metrics only. Keep images and screenshots ignored. No deployment, no privacy/legal claims or backend. Preserve /wireframe and Figma originals.
 - Deliver local URL normal and ?static=1, files, commits, actual test results, visual evidence paths, known limitations and any deliberate deviation. Update README and mark motion stage status only after verification.
+
+## Implementation status
+
+The root landing implements all seven section interactions with native JavaScript. Section modules are in `motion/`, with shared styling in `motion.css`. The footer signup control stays unavailable. The optional headline reveal was omitted.
+
+| Area | Verified behavior |
+|---|---|
+| Buttons and navigation | Both signup labels use Inter Medium. Arrow and menu transitions respect reduced motion. Mobile links leave the tab order as the menu closes. |
+| Hero | Original color JPEGs load on hover. Motion stays inside measured clearances. Pointer exit, scroll, resize, and preference changes reset the photos. |
+| Scene | The original textured foil is drawn onto a canvas for square erasure. Optional native choices, mouse and touch scratching, keyboard reveal, feedback, replay and resize retention are available. |
+| Journey, Lifestyle, Comparison | Original pixel artwork assembles on entry. The Lifestyle photo returns to its default crop offscreen. Glyphs keep their accessible labels. |
+| FAQ | The first answer starts open in the interactive view. The questions support keyboard activation and navigation. Each toggle triggers the original question mark's pixels. |
+| Footer | Pointer effects use the 321 cells in the original SVG. Springs settle at rest and scroll resets the wordmark. |
+
+Capture `?static=1` for Figma import. The four export captures have the same page heights as the responsive baselines. The CTA treatment is the intended visual difference. Playwright ran in Chromium across the target and intermediate sizes, with reduced-motion and scripting-disabled checks. The motion and export screenshots are local.

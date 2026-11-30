@@ -178,5 +178,6 @@ export function silverScratch() {
     if (event.pointerId === pointerId) endStroke();
   });
   canvas.addEventListener("pointerleave", () => { if (pointerId === undefined) previous = null; });
+  addEventListener("scroll", () => { if (pointerId === undefined) previous = null; }, { passive: true });
   reducedMotion.addEventListener("change", () => flecks.replaceChildren());
 }
