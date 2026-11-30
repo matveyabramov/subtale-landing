@@ -6,43 +6,48 @@
   <title>Subtale — английский из кино</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="landing.css">
+  <script src="navigation.js" defer></script>
 </head>
 <body>
   <main>
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-inner layout">
         <div class="collage" aria-hidden="true">
-          <div class="collage-still severance">
-            <img src="assets/local/hero-severance-static.png" alt="">
-            <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
+          <div class="collage-lane collage-lane--left">
+            <div class="collage-still severance">
+              <img src="assets/local/hero-severance-static.png" alt="">
+              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
+            </div>
+            <div class="collage-still ted-lasso">
+              <img src="assets/local/hero-ted-lasso-static.png" alt="">
+              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
+            </div>
+            <div class="collage-still the-studio">
+              <img src="assets/local/hero-the-studio-static.png" alt="">
+              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
+            </div>
+            <div class="collage-still shrinking">
+              <img src="assets/local/hero-shrinking-static.png" alt="">
+              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
+            </div>
           </div>
-          <div class="collage-still the-studio">
-            <img src="assets/local/hero-the-studio-static.png" alt="">
-            <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-          </div>
-          <div class="collage-still coda">
-            <img src="assets/local/hero-coda-static.png" alt="">
-            <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-          </div>
-          <div class="collage-still shrinking">
-            <img src="assets/local/hero-shrinking-static.png" alt="">
-            <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-          </div>
-          <div class="collage-still fly-me-to-the-moon">
-            <img src="assets/local/hero-fly-me-to-the-moon-static.png" alt="">
-            <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-          </div>
-          <div class="collage-still ted-lasso">
-            <img src="assets/local/hero-ted-lasso-static.png" alt="">
-            <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-          </div>
-          <div class="collage-still bad-sisters">
-            <img src="assets/local/hero-bad-sisters-static.png" alt="">
-            <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-          </div>
-          <div class="collage-still pachinko">
-            <img src="assets/local/hero-pachinko-static.png" alt="">
-            <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
+          <div class="collage-lane collage-lane--right">
+            <div class="collage-still pachinko">
+              <img src="assets/local/hero-pachinko-static.png" alt="">
+              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
+            </div>
+            <div class="collage-still bad-sisters">
+              <img src="assets/local/hero-bad-sisters-static.png" alt="">
+              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
+            </div>
+            <div class="collage-still fly-me-to-the-moon">
+              <img src="assets/local/hero-fly-me-to-the-moon-static.png" alt="">
+              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
+            </div>
+            <div class="collage-still coda">
+              <img src="assets/local/hero-coda-static.png" alt="">
+              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
+            </div>
           </div>
           <img class="hero-veil" src="assets/graphics/hero-contrast-veil.svg" alt="">
         </div>
@@ -50,11 +55,20 @@
         <header class="hero-header">
           <nav class="site-nav glass" aria-label="Навигация по странице">
             <a class="site-logo" href="#top" aria-label="Subtale">subtale*</a>
-            <a href="#examples">Примеры</a>
-            <a href="#comparison">Сравнение</a>
-            <a href="#faq">Вопросы</a>
+            <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav-links">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M2 5h20v3H2zM2 11h16v3H2zM2 17h20v3H2z"/>
+              </svg>
+            </button>
+            <ul class="site-nav-links" id="site-nav-links">
+              <li><a href="#examples">Примеры</a></li>
+              <li><a href="#comparison">Сравнение</a></li>
+              <li><a href="#faq">Вопросы</a></li>
+            </ul>
           </nav>
         </header>
+
+        <h1 id="hero-title">Смотри кино <span class="keep-together">на английском</span><br> <span class="keep-together">так&nbsp;же комфортно,</span> <span class="hero-ending">как на русском</span></h1>
 
         <div class="hero-features">
           <article class="hero-feature glass">
@@ -73,13 +87,10 @@
           </article>
         </div>
 
-        <div class="hero-bottom">
-          <h1 id="hero-title">Смотри кино <span class="keep-together">на английском</span><br> <span class="keep-together">так&nbsp;же комфортно,</span> <span class="hero-ending">как на русском</span></h1>
-          <a class="signup signup-hero" href="#beta">
-            Записаться на бета-тест
-            <img src="assets/graphics/arrow-yellow.svg" width="54" height="54" alt="">
-          </a>
-        </div>
+        <a class="signup signup-hero" href="#beta">
+          Записаться на бета-тест
+          <img src="assets/graphics/arrow-yellow.svg" width="54" height="54" alt="">
+        </a>
       </div>
     </section>
 

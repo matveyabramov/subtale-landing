@@ -36,7 +36,9 @@ Complete each step in order and commit scoped changes to main. Do not stop after
 
 ## Responsive polish
 
-The Hero fills the desktop viewport when the content fits. On tablet and mobile, the film collage leads into the feature cards, followed by the headline and full-width CTA. The tablet Journey places each step's text above its own full-width mockup. The player hint sits below the still at both smaller breakpoints. Tablet and mobile FAQ place the question mark beside the title and the expanded answers below it.
+The Hero fills the desktop viewport when the content fits. On tablet and mobile, the header is followed by the headline, feature cards and full-width CTA. The desktop collage positions frames using their dimensions and gutters. Tablet and mobile use two staggered lanes with set gaps. The CODA still is hidden below 640 px. The compact header contains the three navigation links from 480 px up. Below 480 px, the mobile menu starts closed and resets when the viewport crosses the breakpoint.
+
+The tablet Journey places each step's text above its own full-width mockup. The player hint sits below the still at both smaller breakpoints. Tablet and mobile FAQ place the question mark beside the title and the expanded answers below it.
 
 | Spacing in px | Desktop M | Desktop S | Tablet | Mobile |
 |---|---:|---:|---:|---:|
@@ -51,7 +53,7 @@ The Hero fills the desktop viewport when the content fits. On tablet and mobile,
 
 The values in `landing.css` are spacing targets. In particular, the more compact Hero cards and the controls inside the app mockups retain their local spacing. At the Hero and footer, content insets count toward the total inter-section gap.
 
-Capture all four viewports from the same local URL after images and Inter load. Keep full-page screenshots in the ignored `screenshots/polish/` directory. Browser QA also covers 1024, 600 and 320 px. The footer privacy label stays as text until a policy URL is approved.
+Capture all four viewports from the same local URL after images and Inter load, with the mobile menu closed. Keep full-page screenshots in the ignored `screenshots/final-responsive/` directory. Browser QA checks the Hero frame bounds and menu states across viewport widths. The footer privacy label stays as text until a policy URL is approved.
 
 ## Implementation and capture
 Plain HTML/CSS with minimal native JS only as needed. Existing Python HTTP server is sufficient; do not introduce React, Vite, GSAP or other build dependency just for this sprint. Reuse existing font; keep all editable copy in DOM, not canvas. Prefer SVG or CSS for static pixel graphics. Use real local images with aspect ratios and explicit dimensions, no remote hotlinks, no flattening full sections. Ensure all sections visible immediately; no scroll reveal, loading delays, transitions or hidden default content that break full-page capture. Avoid fixed/sticky overlays in capture; anchor links can work. CTA may link to footer or show a clearly demo-only form; no fake successful submission.
