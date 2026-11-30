@@ -34,6 +34,25 @@ Complete each step in order and commit scoped changes to main. Do not stop after
 - FAQ Figma shows all answers expanded; preserve this as static default for export, optionally native details open. Scratch card stays in covered state; selection matches Figma. No requirement to make these fully interactive now.
 - Footer pixel wordmark uses actual square geometry from Figma, not text approximations. Use editable CSS or SVG. Use actual HSE logo asset. Preserve credit and legal text; do not invent a privacy page.
 
+## Responsive polish
+
+The Hero fills the desktop viewport when the content fits. On tablet and mobile, the film collage leads into the feature cards, followed by the headline and full-width CTA. The tablet Journey places each step's text above its own full-width mockup. The player hint sits below the still at both smaller breakpoints. Tablet and mobile FAQ place the question mark beside the title and the expanded answers below it.
+
+| Spacing in px | Desktop M | Desktop S | Tablet | Mobile |
+|---|---:|---:|---:|---:|
+| Between sections | 150 | 120 | 120 | 100 |
+| Between Lifestyle and Comparison | 40 | 36 | 28 | 24 |
+| Section heading group to content | 64 | 56 | 40 | 32 |
+| Between Journey steps | 48 | 40 | 40 | 32 |
+| Journey text to mockup | — | — | 24 | 24 |
+| Heading to description | 20 | 20 | 16 | 12 |
+| Card padding | 20 | 20 | 20 | 16 |
+| Between related cards | 20 | 16 | 16 | 12 |
+
+The values in `landing.css` are spacing targets. In particular, the more compact Hero cards and the controls inside the app mockups retain their local spacing. At the Hero and footer, content insets count toward the total inter-section gap.
+
+Capture all four viewports from the same local URL after images and Inter load. Keep full-page screenshots in the ignored `screenshots/polish/` directory. Browser QA also covers 1024, 600 and 320 px. The footer privacy label stays as text until a policy URL is approved.
+
 ## Implementation and capture
 Plain HTML/CSS with minimal native JS only as needed. Existing Python HTTP server is sufficient; do not introduce React, Vite, GSAP or other build dependency just for this sprint. Reuse existing font; keep all editable copy in DOM, not canvas. Prefer SVG or CSS for static pixel graphics. Use real local images with aspect ratios and explicit dimensions, no remote hotlinks, no flattening full sections. Ensure all sections visible immediately; no scroll reveal, loading delays, transitions or hidden default content that break full-page capture. Avoid fixed/sticky overlays in capture; anchor links can work. CTA may link to footer or show a clearly demo-only form; no fake successful submission.
 

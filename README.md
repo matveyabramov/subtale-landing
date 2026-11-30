@@ -16,5 +16,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Open http://127.0.0.1:8000/ and use one of the four viewport sizes above for capture.
 The page uses the Inter font under `wireframe/fonts/` and requires no build step. A fresh checkout needs the local-only media listed in the [asset manifest](docs/asset-manifest.md) for the images to appear.
 
+The polished layouts use the [spacing and capture specifications](docs/static-sprint.md#responsive-polish). Full-page QA captures are stored locally under `screenshots/polish/`.
+
 ## Publication
 The project is an educational product concept, not a released product. GitHub currently reports the repository as public. Do not commit unreviewed source media, private reference exports or secrets, and do not deploy without explicit approval. Keep the claim distinctions and do not invent functionality.
