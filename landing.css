@@ -815,7 +815,7 @@ mark { color: var(--yellow); background: none; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
-.faq-intro > img { margin: 60px 0 0 65px; }
+.faq-intro > :is(img, svg) { margin: 60px 0 0 65px; }
 .faq-items { border-top: 1px solid var(--rule); }
 
 .faq-item {
@@ -975,7 +975,7 @@ mark { color: var(--yellow); background: none; }
   .comparison th, .comparison td { height: 72px; }
   .comparison tbody th { padding-inline: 24px; }
 
-  .faq-intro > img { width: 69%; height: auto; margin-left: 10%; }
+  .faq-intro > :is(img, svg) { width: 69%; height: auto; margin-left: 10%; }
   .faq-item { gap: 22px; }
   .faq-item h3 { font-size: 28px; }
 
@@ -1230,7 +1230,7 @@ mark { color: var(--yellow); background: none; }
     align-items: start;
     gap: var(--gutter);
   }
-  .faq-intro > img { width: 100%; height: auto; margin: 0; }
+  .faq-intro > :is(img, svg) { width: 100%; height: auto; margin: 0; }
   .faq-item { grid-template-columns: 29px minmax(0, 1fr); gap: 12px; padding: var(--card-padding) 25px var(--card-padding) 0; }
   .faq-item::after { top: calc(var(--card-padding) + 9px); width: 16px; }
   .faq-item h3 { font-size: 24px; line-height: 1.08; }

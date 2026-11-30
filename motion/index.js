@@ -1,3 +1,4 @@
+import { questionMark } from "./faq.js";
 import { linkedPatterns } from "./patterns.js";
 import { pixelJourney } from "./journey.js";
 import { silverScratch } from "./scene.js";
@@ -10,4 +11,5 @@ if (!staticMode) {
   silverScratch();
   pixelJourney();
   linkedPatterns();
+  questionMark();
 }
