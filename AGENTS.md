@@ -1,21 +1,19 @@
 # SUBTALE landing — instructions for Codex
-Updated 2026-11-29. The user has approved the high-fidelity desktop design and explicitly authorized final landing implementation.
+Updated 2026-11-30. User authorized motion and interaction implementation for all seven sections in one autonomous sprint.
 
-## Current task
-- Read README.md, CODEX_TASK.md, docs/static-sprint.md and docs/asset-manifest.md first.
-- This sprint is static responsive design for rapid Figma import. Execute Desktop M → Desktop S → Tablet → Mobile → screenshot/QA.
-- Source of truth: the seven current Figma frames in docs/static-sprint.md. Older nine-block structure, previous wireframe tasks and copy audit are historical, not instructions for this sprint. No new copy approval needed for already approved Figma copy.
-- Implement the final landing at repository root; preserve /wireframe/ unchanged. Keep one responsive HTML page, simple CSS and minimal JS. No new dependencies unless truly required.
-- Do not implement motion, backend signup, sound, deployment or new product features in this sprint. All content must be visible in a static capture. No full-frame raster screenshots as implementation. Use actual assets, SVG/CSS and editable DOM text.
-- Preserve all approved copy, visual hierarchy, seven-block order, brand tokens, exact pixel geometry and photographs. Do not fabricate testimonials, prices, dates, integrations, metrics, educational outcomes or successful submissions.
-- Fair comparison: Subtale functionality is planned, dashes indicate not confirmed in studied alternatives, not proved absent. Preserve the Figma note.
-- Repository is currently PUBLIC. Do not commit unreviewed copyrighted stills, original private media, reference captures, credentials or expiring Figma asset URLs. Use ignored local media path documented in asset manifest. Do not enable/change GitHub Pages or other deployment without explicit approval.
-- Branch policy: work directly in main, small descriptive commits, push after each verified milestone. No new branches or PR unless requested. If remote changed, reconcile safely; never force push.
+## Active task
+- Read README.md, CODEX_TASK.md, docs/motion-sprint.md, docs/motion-reference-code.md and docs/asset-manifest.md first. docs/static-sprint.md is historical layout reference; its motion prohibition is superseded. Current root index.html, landing.css and navigation.js are the approved responsive baseline.
+- Implement all stages of motion-sprint.md sequentially, with verified commits to main after each substantial milestone. No need for intermediate approval. Preserve existing layout, spacing, colors, approved copy, assets and pixel geometry; no redesign.
+- Figma section 587:2801 remains source for original visual geometry, current responsive code for adapted layouts, six HTML prototypes for behavior. Use tracked source excerpts if full local references absent.
+- Maintain one plain HTML/CSS/JS page, native solutions first. No additional dependencies without necessity. Preserve /wireframe unchanged. Do not edit Figma source.
+- Unify signup buttons at Inter Medium 500 in shared .signup. Secondary explanation remains 400. Provide static export mode ?static=1, reduced-motion and JS-free fallbacks.
+- No signup backend, real data collection, invented outcomes, sound, publishing, or deployment. No fake success. Keep comparison qualification note.
+- Repository PUBLIC: do not commit unreviewed copyrighted stills, original private media, embedded reference captures, credentials or expiring URLs. Local-only assets and full prototype files stay ignored. Preserve existing user work; reconcile remote changes, never force push. Work directly in main, scoped commits.
 
 ## Quality gates
-- Inspect actual screenshots via browser at 1440×900, 1280×800, 768×1024, 390×844. Check 1440×810 against Figma. Fix overflow, missing assets, clipping, typography and visual deviations. Report results honestly and list blockers.
-- Keep one H1, accessible semantics, focus visibility and legible mobile layouts. No animation that blocks export.
-- Report files touched, commits, exact local launch command and screenshot paths.
+- Inspect browser screenshots at 1440×900, 1280×800, 768×1024, 390×844 and intermediate widths. Check all interactions and no overlap while motion is active. Verify keyboard, touch, reduced motion, static mode, no broken images/errors, no infinite idle animation loops. Report actual test results and limitations honestly.
+- Keep semantic headings, focus visibility, readable mobile content and accessible controls. No scroll hijacking or JS-dependent hidden content.
+- Report files touched, commits, exact local launch command and evidence paths.
 
 ## Skills
-Existing project-scoped skills .agents/skills/russian-editorial/, .agents/skills/sasha/, .agents/skills/humanizer-ru/ are retained. Use them only for explicitly required edits; don't rewrite approved copy. Prefer Figma MCP for live source, native browser capabilities, and Playwright QA. Ponytail/Context7/other optional skills only if available and genuinely useful; do not delay static implementation to install them.
+Use existing project skills only if relevant. Ponytail for minimal implementation; Context7 if library docs needed; Playwright for browser QA. Serega-gentle optionally for restrained title reveal after core effects; no sound in this sprint. Do not rewrite approved copy or spend time installing optional tooling.
