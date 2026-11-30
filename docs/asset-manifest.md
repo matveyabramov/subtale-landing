@@ -24,8 +24,8 @@ The local preview uses `hero-*-static.png` from the hero design context. These e
 4. If direct export fails, use local source assets already on the user's machine or request only the missing assets in a single batch; report exact missing IDs. Do not replace films with invented unrelated scenes without disclosure.
 5. Repository is public per GitHub metadata, so keep original film stills and unreviewed media in ignored assets/local/ until rights and public distribution are explicitly agreed. Keep approved original icons/code in normal tracked assets if suitable. No publication or deployment in this sprint.
 
-## Motion references (local-only, deferred)
-These six existing HTML files were verified in the chat workspace. They can be placed in ignored references/motion-prototypes/ on the user's machine. No motion implementation is required during static sprint.
+## Motion references (local-only full HTML; active sprint)
+These six existing HTML files were verified in the chat workspace. They can be placed in ignored references/motion-prototypes/ on the user's machine. Full HTML contains embedded media and stays ignored. The tracked docs/motion-reference-code.md contains source excerpts and implementation notes for all six experiments; docs/motion-sprint.md is the active contract. Optional original archive may be extracted locally into the existing ignored directory. Do not require it to start.
 - subtale-hero-dark-cinema-studies.html — variant A Blue Glass; temporary image substitutes, use Figma originals for final.
 - subtale-scene-breakdown-v4.html — Silver Scratch.
 - subtale-journey-pixel-v2.html — Pixel Language.
