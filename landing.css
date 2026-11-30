@@ -1343,7 +1343,7 @@ mark { color: var(--yellow); background: none; }
   .comparison thead th { padding-inline: 4px; font-size: 15px; line-height: 1.18; }
   .comparison tbody th { padding-inline: 10px; font-size: 15px; }
   .table-icon { width: 34px; height: 34px; border-radius: 6px; }
-  .table-icon img { width: 21px; height: 21px; }
+  .table-icon :is(img, svg) { width: 21px; height: 21px; }
 
   .faq-intro { grid-template-columns: minmax(0, 1fr) clamp(72px, 24vw, 125px); align-items: center; gap: 9px; }
   .faq-item { gap: 7px; padding-right: 23px; }

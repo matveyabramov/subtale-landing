@@ -1,3 +1,4 @@
+import { linkedPatterns } from "./patterns.js";
 import { pixelJourney } from "./journey.js";
 import { silverScratch } from "./scene.js";
 import { magneticCinema } from "./hero.js";
@@ -8,4 +9,5 @@ if (!staticMode) {
   magneticCinema();
   silverScratch();
   pixelJourney();
+  linkedPatterns();
 }
