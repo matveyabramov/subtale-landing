@@ -9,6 +9,13 @@
   <script src="navigation.js" defer></script>
   <script type="module" src="motion/index.js"></script>
   <link rel="stylesheet" href="motion.css">
+  <noscript>
+    <style>
+      .foil { height: auto; }
+      .foil > img, .scratch-instruction, .show-explanation { display: none; }
+      .scratch-answer[hidden] { display: grid; }
+    </style>
+  </noscript>
 </head>
 <body>
   <main>
@@ -118,20 +125,32 @@
         <div class="scene-panels">
           <div class="scene-options">
             <p class="panel-label">Твоя версия · по желанию</p>
-            <h3>Что герой имеет в виду?</h3>
-            <ul class="choices">
-              <li class="choice selected"><span class="visually-hidden">Выбрано. </span>Он восхищён догадкой Сэма</li>
-              <li class="choice">Он дружески подкалывает Сэма</li>
+            <h3 id="scene-question">Что герой имеет в виду?</h3>
+            <ul class="choices" role="radiogroup" aria-labelledby="scene-question">
+              <li class="choice">
+                <label><input class="visually-hidden" type="radio" name="scene-choice" value="admiration" checked disabled>Он восхищён догадкой Сэма</label>
+              </li>
+              <li class="choice">
+                <label><input class="visually-hidden" type="radio" name="scene-choice" value="irony" disabled>Он дружески подкалывает Сэма</label>
+              </li>
             </ul>
           </div>
           <div class="scene-review">
             <p class="panel-label">Разбор</p>
             <div class="foil">
               <img src="assets/graphics/scene-foil.svg" width="413" height="185" alt="">
-              <p>Сотри, чтобы узнать смысл</p>
+              <p class="scratch-instruction" aria-hidden="true">Сотри, чтобы узнать смысл</p>
+              <div class="scratch-answer" id="scene-answer" hidden>
+                <p class="scratch-label">Ирония и культурная отсылка</p>
+                <h3>«Ну конечно, Шерлок»</h3>
+                <p>Друг сравнивает Сэма с Шерлоком Холмсом. Крошки и так выдали, кто съел торт, поэтому он иронично хвалит очевидную догадку.</p>
+                <p>Это дружеская подколка, а не восхищение.</p>
+                <p class="scratch-feedback"></p>
+              </div>
             </div>
-            <button class="show-explanation" type="button" disabled>
-              Показать объяснение
+            <p class="visually-hidden scratch-status" role="status"></p>
+            <button class="show-explanation" type="button" aria-controls="scene-answer" aria-expanded="false" disabled>
+              <span>Показать объяснение</span>
               <img src="assets/graphics/scene-arrow.svg" width="14" height="18" alt="">
             </button>
           </div>

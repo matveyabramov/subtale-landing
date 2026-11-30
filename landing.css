@@ -385,7 +385,7 @@ mark { color: var(--yellow); background: none; }
   box-shadow: inset 0 0 0 1px #979797;
 }
 
-.choice::before {
+.choice label::before {
   content: "";
   flex: 0 0 20px;
   height: 20px;
@@ -393,13 +393,13 @@ mark { color: var(--yellow); background: none; }
   border-radius: 6px;
 }
 
-.choice.selected {
+.choice:has(:checked) {
   color: var(--blue);
   background: #edf0fc;
   box-shadow: inset 0 0 0 1px var(--blue);
 }
 
-.choice.selected::before {
+.choice:has(:checked) label::before {
   border-color: var(--blue);
   background: var(--blue);
   box-shadow: inset 0 0 0 4px #edf0fc;

@@ -79,3 +79,68 @@
   .cinema-active .cinema-pixels rect:nth-child(2) { fill: var(--blue); transform: translate(-3px, -3px); }
   .cinema-active .cinema-pixels rect:nth-child(4) { transform: translate(-4px, -2px); }
 }
+
+.choice label { flex: 1; display: flex; align-items: center; align-self: stretch; gap: 7px; }
+.choice:has(input:enabled), .choice:has(input:enabled) label,
+.show-explanation:enabled { cursor: pointer; }
+.choice:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.foil { --foil-height: 185px; }
+@media (1100px < width < 1360px) { .foil { --foil-height: 166px; } }
+@media (width <= 1100px) { .foil { --foil-height: 137px; } }
+@media (width < 640px) { .foil { --foil-height: 132px; } }
+
+.scratch-ready .foil {
+  grid-template: "surface" 1fr / minmax(0, 1fr);
+  height: auto;
+  min-height: var(--foil-height);
+  padding: 0;
+  text-align: left;
+  background: #fff;
+}
+.scratch-answer {
+  grid-area: surface;
+  align-self: center;
+  gap: 5px;
+  padding: 12px;
+  color: var(--dark);
+  font-size: 14px;
+  line-height: 1.28;
+}
+.scratch-ready .scratch-answer { display: grid; }
+.foil:not(.is-scratched) .scratch-answer[aria-hidden="true"] { visibility: hidden; }
+.scratch-answer h3 { font-size: 20px; font-weight: 500; }
+.scratch-label, .scratch-feedback { font-size: 13px; color: var(--muted); }
+.scratch-ready .scratch-feedback { min-height: 2.56em; color: var(--blue); }
+
+.scratch-ready .foil > img { z-index: 1; }
+.scratch-ready .foil > .scratch-instruction {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+.scratch-ready .foil.is-scratched > img,
+.scratch-ready .foil.is-scratched .scratch-instruction,
+.scratch-ready .foil.is-revealed > img,
+.scratch-ready .foil.is-revealed .scratch-instruction { visibility: hidden; }
+.scratch-canvas, .scratch-flecks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scratch-canvas {
+  z-index: 2;
+  opacity: 0;
+  cursor: cell;
+  touch-action: none;
+}
+.is-scratched .scratch-canvas { opacity: 1; }
+.is-revealed .scratch-canvas { opacity: 0; pointer-events: none; }
+.scratch-flecks { z-index: 3; pointer-events: none; }
+.scratch-fleck {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: linear-gradient(135deg, #dedede, #999);
+}
