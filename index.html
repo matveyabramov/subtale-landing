@@ -7,6 +7,8 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="landing.css">
   <script src="navigation.js" defer></script>
+  <script type="module" src="motion/index.js"></script>
+  <link rel="stylesheet" href="motion.css">
 </head>
 <body>
   <main>
@@ -89,7 +91,10 @@
 
         <a class="signup signup-hero" href="#beta">
           Записаться на бета-тест
-          <img src="assets/graphics/arrow-yellow.svg" width="54" height="54" alt="">
+          <svg class="signup-arrow" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+            <rect width="54" height="54" rx="6" fill="black"/>
+            <path d="M21.4256 34L20 32.5763L30.6005 21.9713H22.4125L22.4308 20H34V31.5724H32.0078L32.0261 23.395L21.4256 34Z" fill="#FED128"/>
+          </svg>
         </a>
       </div>
     </section>
@@ -328,9 +333,12 @@
         <h2 id="beta-title">Попробуй Subtale<br> одним из первых</h2>
         <div>
           <p>Оставь заявку — напишем, когда начнём приглашать участников бета-теста.</p>
-          <button class="signup signup-footer" type="button" disabled>
+          <button class="signup signup-footer" type="button" aria-disabled="true">
             Записаться на бета-тест
-            <img src="assets/graphics/arrow-white.svg" width="54" height="54" alt="">
+            <svg class="signup-arrow" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+              <rect width="54" height="54" rx="6" fill="black"/>
+              <path d="M21.4256 34L20 32.5763L30.6005 21.9713H22.4125L22.4308 20H34V31.5724H32.0078L32.0261 23.395L21.4256 34Z" fill="white"/>
+            </svg>
           </button>
         </div>
       </div>

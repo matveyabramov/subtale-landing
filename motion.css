@@ -1,0 +1,56 @@
+:root {
+  --motion-fast: 200ms;
+  --motion-normal: 380ms;
+  --motion-assembly: 480ms;
+  --motion-pattern: 1s;
+  --motion-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+.signup-arrow { display: block; flex-shrink: 0; overflow: hidden; }
+.show-explanation { font-weight: 400; }
+
+@media (width < 480px) {
+  .site-nav:not(.menu-ready) { flex-wrap: wrap; }
+  .site-nav:not(.menu-ready) .menu-toggle { display: none; }
+  .site-nav:not(.menu-ready) .site-nav-links {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-enabled .signup-arrow path {
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+  .motion-enabled .signup:focus-visible .signup-arrow path { transform: translate(3px, -3px); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .motion-enabled .signup:hover .signup-arrow path { transform: translate(3px, -3px); }
+}
+
+@media (width < 480px) and (prefers-reduced-motion: no-preference) {
+  .motion-enabled .menu-ready .site-nav-links {
+    display: grid;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity var(--motion-fast), transform var(--motion-fast) var(--motion-ease),
+      visibility var(--motion-fast) allow-discrete;
+  }
+  .motion-enabled .menu-toggle[aria-expanded="true"] + .site-nav-links {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .motion-enabled .menu-toggle[aria-expanded="false"] + .site-nav-links {
+    pointer-events: none;
+  }
+  .motion-enabled .site-nav-links {
+    background: rgb(23 34 76 / 93%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 7%);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius);
+  }
+}
