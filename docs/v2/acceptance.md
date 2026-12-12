@@ -13,12 +13,12 @@
 ## Functional scenarios
 - [ ] Hero anchors navigate, keyboard accessible. CTA honest local state, no personal data transfer.
 - [ ] Scratch with mouse/touch and keyboard/button reveal; no accidental page freeze. Correct explanation and choice semantics. Demo hint never reveals answer.
-- [ ] Language difficulty expand/collapse, 6 indicators with readable labels.
-- [ ] Subtitle interactive term; English/Перевод/Контекст; save idempotent, close/Escape, focus correct. Hint disappears after interaction.
-- [ ] After-viewing cards next/back/swipe/keyboard, progress fixture filters unsafe explanations; test initial and partially viewed state; never expose future hint/hidden title/count. Mark missed/understood as intended.
-- [ ] Review: no rating buttons before reveal; identical visual weight after; score action changes demo state once, next card; no made-up actual SRS.
-- [ ] Three memory tabs correct images, subtitles, explanation, highlighted expression and collection; same sense hidden until recall, new and similar meanings explained without mandatory recall. Saving contexts no duplicates. Rapid tab switches do not leave stale content.
-- [ ] Local demo state consistency and reset path if needed; no backend implied. Clarify persisted vs session-only state.
+- [x] Language difficulty expand/collapse, 6 indicators with readable labels.
+- [x] Subtitle interactive term; English/Перевод/Контекст; save idempotent, close/Escape, focus correct. Hint disappears after interaction.
+- [x] After-viewing cards next/back/swipe/keyboard, progress fixture filters unsafe explanations; test initial and partially viewed state; never expose future hint/hidden title/count. Mark missed/understood as intended.
+- [x] Review: no rating buttons before reveal; identical visual weight after; score action changes demo state once, next card; no made-up actual SRS.
+- [x] Three memory tabs correct images, subtitles, explanation, highlighted expression and collection; same sense hidden until recall, new and similar meanings explained without mandatory recall. Saving contexts no duplicates. Rapid tab switches do not leave stale content.
+- [x] Local demo state consistency and reset path if needed; no backend implied. Clarify persisted vs session-only state.
 - [ ] FAQ six open answers in static and dynamic modes. Privacy policy not fabricated.
 
 ## Motion and performance

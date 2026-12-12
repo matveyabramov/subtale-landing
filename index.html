@@ -8,6 +8,8 @@
   <link rel="preload" href="wireframe/fonts/Inter-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="foundation.css">
   <link rel="stylesheet" href="cinema.css">
+  <link rel="stylesheet" href="product.css">
+  <script type="module" src="motion/product.js"></script>
   <script type="module" src="motion/cinema.js"></script>
 </head>
 <body>
@@ -84,6 +86,179 @@
           </div>
         </div>
         <p class="closing">SUBTALE помогает замечать смыслы, которые могли остаться за&nbsp;пределами перевода</p>
+      </div>
+    </section>
+    <noscript>
+      <style>
+        .product .switch, .product .context-buttons, .product .arrows, .product .deck button,
+        #flip, #practice-note, #recap-note { display: none }
+        #term { pointer-events: none; text-decoration: none }
+      </style>
+    </noscript>
+    <section class="product paper" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <h2 id="journey-title">Больше от&nbsp;каждого фильма</h2>
+        <article class="stage">
+          <div class="story">
+            <small>До&nbsp;просмотра</small>
+            <h3>Найди кино по&nbsp;своему уровню</h3>
+            <p>Выбирай фильмы и&nbsp;сериалы по&nbsp;интересам, сложности языка и&nbsp;особенностям речи. Заранее узнавай, с&nbsp;какими языковыми трудностями можешь столкнуться.</p>
+          </div>
+          <div class="profile demo">
+            <div class="profile-main">
+              <div class="cover" aria-hidden="true">the<br>social<br>network</div>
+              <div>
+                <small>Пример языкового профиля</small>
+                <h4 lang="en">The Social Network</h4>
+                <div class="language"><strong>B2–C1</strong> American English</div>
+                <div class="traits"><span>Быстрые диалоги</span><span>Техническая лексика</span><span>Сарказм</span></div>
+              </div>
+            </div>
+            <details>
+              <summary>Подробнее о&nbsp;сложности</summary>
+              <div class="scales">
+                <div>Лексика<meter min="0" max="5" value="4" aria-label="Лексика"></meter><span>4/5</span></div>
+                <div>Скорость речи<meter min="0" max="5" value="5" aria-label="Скорость речи"></meter><span>5/5</span></div>
+                <div>Грамматика<meter min="0" max="5" value="4" aria-label="Грамматика"></meter><span>4/5</span></div>
+                <div>Акценты<meter min="0" max="5" value="2" aria-label="Акценты"></meter><span>2/5</span></div>
+                <div>Идиомы и&nbsp;сленг<meter min="0" max="5" value="4" aria-label="Идиомы и&nbsp;сленг"></meter><span>4/5</span></div>
+                <div>Культурный контекст<meter min="0" max="5" value="4" aria-label="Культурный контекст"></meter><span>4/5</span></div>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="stage">
+          <div class="story">
+            <small>Во&nbsp;время просмотра</small>
+            <h3>Понимание без&nbsp;лишних пауз</h3>
+            <p>Узнавай значения незнакомых выражений прямо в&nbsp;субтитрах, разбирайся в&nbsp;контексте реплик и&nbsp;сохраняй интересные моменты, не&nbsp;теряя нить сюжета.</p>
+          </div>
+          <div class="movie demo">
+            <small class="stamp">Условная реплика</small>
+            <div class="definition panel" id="definition" hidden>
+              <div class="bar"><h4 lang="en">Take a rain check</h4>
+                <button class="circle" aria-label="Закрыть подсказку"><svg><use href="#close"/></svg></button>
+              </div>
+              <div class="switch" aria-label="Вид подсказки" role="group">
+                <button aria-pressed="true" lang="en">English</button><button>Перевод</button><button>Контекст</button>
+              </div>
+              <p lang="en">To politely decline an offer now, with the possibility of accepting it later.</p>
+              <p hidden>Вежливо отказаться сейчас, оставив возможность принять предложение позже.</p>
+              <p hidden>Герой откладывает предложение, не&nbsp;давая категоричного отказа.</p>
+              <button class="action compact" id="save-term">＋ Сохранить выражение</button>
+            </div>
+            <noscript><div class="panel">Вежливо отклонить приглашение сейчас, оставив возможность согласиться позже.</div></noscript>
+            <div class="subtitle" lang="en">I'll take a <button id="term" aria-controls="definition" aria-expanded="false">rain check</button>.</div>
+          </div>
+        </article>
+        <article class="stage">
+          <div class="story">
+            <small>После просмотра</small>
+            <h3>Новые открытия после титров</h3>
+            <p>Возвращайся к&nbsp;просмотренным сценам и&nbsp;открывай выражения, шутки и&nbsp;культурные отсылки, которые могли пройти мимо. SUBTALE учитывает, где ты остановился, и&nbsp;не&nbsp;раскрывает дальнейший сюжет.</p>
+          </div>
+          <div class="recap demo">
+            <small>Пример персонального разбора</small>
+            <h4>Что могло пройти мимо</h4>
+            <div class="switch" role="group" aria-label="Просмотрено">
+              <button aria-pressed="true">35 мин · 32%</button><button>Фильм досмотрен</button>
+            </div>
+            <div class="deck">
+              <div class="bar"><span id="kind">Идиома</span><span id="counter"></span></div>
+              <div aria-live="polite">
+                <h4 id="line" lang="en">Take a rain check</h4>
+                <p id="interpretation" hidden></p>
+              </div>
+              <noscript><details><summary>Посмотреть объяснение</summary>Вежливо перенести предложение на другой раз.</details></noscript>
+              <button class="action compact" id="explain">Посмотреть объяснение</button>
+              <div id="judgment" hidden><button class="action compact">Упустил</button> <button class="action compact">Понял</button></div>
+            </div>
+            <div class="bar">
+              <small id="recap-note" role="status">«Упустил» добавит выражение в&nbsp;коллекцию</small>
+              <div class="arrows"><button class="circle" aria-label="Предыдущая реплика">←</button><button class="circle" aria-label="Следующая реплика">→</button></div>
+            </div>
+          </div>
+        </article>
+        <article class="stage">
+          <div class="story">
+            <small>Между просмотрами</small>
+            <h3>От&nbsp;субтитров к&nbsp;живой речи</h3>
+            <p>Возвращайся к&nbsp;сохранённым выражениям и&nbsp;закрепляй их в&nbsp;контексте любимых сцен, чтобы со временем использовать их в&nbsp;собственной речи.</p>
+          </div>
+          <div class="practice demo">
+            <div class="bar"><h4>Твоя коллекция</h4><div class="arrows"><small id="total">Пример коллекции</small><button class="circle" id="next-word" aria-label="Следующее выражение">→</button></div></div>
+            <div class="pair">
+              <div class="practice-shot"><small class="stamp">Условный пример</small></div>
+              <div class="yellow">
+                <h4 lang="en" id="word">Take a rain check</h4>
+                <p id="question">Помнишь значение этого выражения?</p>
+                <noscript><details><summary>Посмотреть значение</summary>Вежливо перенести предложение на другой раз.</details></noscript>
+                <button class="action compact" id="flip">Посмотреть значение</button>
+                <div id="reverse" hidden>
+                  <p></p><p lang="en"></p>
+                  <div class="ratings"><button>Не&nbsp;помню</button><button>С&nbsp;трудом</button><button>Легко</button></div>
+                </div>
+              </div>
+            </div>
+            <small id="practice-note" role="status">Сохранения и&nbsp;повторы действуют до&nbsp;перезагрузки страницы</small>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="product" id="memory" aria-labelledby="memory-title">
+      <div class="wrap">
+        <h2 id="memory-title">Каждый просмотр обогащает следующий</h2>
+        <p>Встретил знакомое выражение в&nbsp;новом фильме? SUBTALE напомнит, где ты уже его слышал, поможет вспомнить значение или разобраться, почему здесь оно звучит иначе.</p>
+        <div class="switch" role="group" aria-label="Языковые контексты">
+          <button aria-pressed="true">Уже встречалось</button><button>Новое значение</button><button>Похожее выражение</button>
+        </div>
+        <div class="frames">
+          <div class="frame"><small class="stamp">Предыдущий просмотр</small><p lang="en">I'll <mark>pick</mark> you <mark>up</mark> at eight.</p></div>
+          <div class="frame"><small class="stamp">Текущий просмотр</small><p lang="en">Can you <mark>pick</mark> me <mark>up</mark> after work?</p></div>
+        </div>
+        <div class="links" aria-hidden="true"></div>
+        <div class="yellow context">
+          <div class="context-copy" aria-live="polite">
+            <div class="bar"><small>Твоя коллекция</small><small id="contexts"></small></div>
+            <h4 lang="en">Pick up</h4>
+            <p id="sense">Помнишь значение этого выражения?</p>
+            <noscript><details><summary>Вспомнить</summary>Заехать за кем-то и забрать на машине.</details></noscript>
+            <p id="contrast" hidden></p>
+          </div>
+          <div class="context-buttons">
+            <button class="action compact" id="recall">Вспомнить</button>
+            <button class="action compact" id="save-context">Сохранить контекст</button>
+          </div>
+        </div>
+        <small>Кадры и&nbsp;реплики приведены для примера</small>
+        <p class="outro">Погружайся глубже, когда захочешь. Или просто продолжай смотреть кино.</p>
+      </div>
+    </section>
+    <section class="product" id="progress" aria-labelledby="progress-title">
+      <div class="wrap">
+        <h2 id="progress-title">Твой английский развивается вместе с&nbsp;твоей любовью к&nbsp;кино</h2>
+        <p>В&nbsp;какой-то момент ты замечаешь, что понимаешь всё больше без&nbsp;подсказок. SUBTALE помогает видеть этот прогресс.</p>
+        <div class="stats">
+          <small>Пример статистики</small>
+          <article>
+            <h3>Подсказок за&nbsp;час</h3>
+            <strong><span id="previous-hints">22</span> → <span id="current-hints">9</span></strong>
+            <div class="bars">
+              <span><i></i>Раньше · B2</span>
+              <span><i></i>Сейчас · B2</span>
+            </div>
+          </article>
+          <article>
+            <h3>Сложность кино</h3>
+            <strong>B1 → B2</strong>
+            <div class="levels"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
+          </article>
+          <article>
+            <h3>Повторено выражений</h3>
+            <strong id="repeated">172</strong>
+            <div class="latest"><small>Последнее выражение</small><div lang="en">Pick up</div></div>
+          </article>
+        </div>
       </div>
     </section>
   </main>

@@ -1,7 +1,15 @@
 # SUBTALE Landing V2 — Developer Handoff
 12 декабря 2026 · Matvey Abramov · redesign-v2
 
-This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. Foundation, Hero and Scratch-off have preliminary approval at `77b516f`. Stage 3 covers sections 03–05. The next visual gate precedes 06–09.
+This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. Foundation, Hero and Scratch-off have preliminary approval at `77b516f`. Stage 3 (03–05) is ready for visual review. Wait for approval before 06–09.
+
+## Product Experience · 12 декабря 2026
+
+- Открыть локально /#journey, /#memory и /#progress. Разметка в index.html, стили в product.css, сценарии в motion/product.js.
+- Для The Social Network создана типографическая обложка. Профиль сложности иллюстративный. В 03–04 использованы локальные кадры с условными репликами, в 05 — статичный кадр hero-pachinko.jpg. Для просмотра нужны оригиналы из assets/local/, отсутствующие в публичной ветке. Права на публикацию кадров не подтверждены.
+- В разборе 35 минут доступны три примера. Четвёртый встречается на 32-й минуте, объяснение доступно после 109-й. При возврате к частичному просмотру действует тот же фильтр в повторении.
+- Сохранения и оценки живут в памяти страницы до перезагрузки. В коллекции изначально два примера, карточку Take a rain check можно попробовать до сохранения. Счётчик 172 увеличивается при первой оценке каждого уникального выражения за сеанс. Сравнение подсказок относится к двум просмотрам B2. Шкала B1 → B2 показывает сложность материала.
+- Chromium проверен на 1440×900, 1440×810, 1280×800, 1024×768, 960×760, 768×1024, 680×960, 390×844, 375×800 и 320×680. Проверены клавиатура, сенсорный свайп через эмуляцию, быстрые переключения, фильтр спойлеров, сохранение, повторение, static=1, reduced motion и базовый режим без JavaScript. Скриншоты хранятся локально в screenshots/product/. WebKit в локальной установке Playwright отсутствует.
 
 ## Read order / precedence
 1. Root `AGENTS.md`, `CODEX_TASK.md` — current task, scope and constraints.
