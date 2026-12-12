@@ -100,9 +100,14 @@
         <h2 id="journey-title">Больше от&nbsp;каждого фильма</h2>
         <article class="stage">
           <div class="story">
-            <small>До&nbsp;просмотра</small>
-            <h3>Найди кино по&nbsp;своему уровню</h3>
-            <p>Выбирай фильмы и&nbsp;сериалы по&nbsp;интересам, сложности языка и&nbsp;особенностям речи. Заранее узнавай, с&nbsp;какими языковыми трудностями можешь столкнуться</p>
+            <div class="stage-marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-2-13 5 2.5-5 2.5z"/></svg><span>[01]</span>
+            </div>
+            <div class="stage-copy">
+              <small>До&nbsp;просмотра</small>
+              <h3>Найди кино по&nbsp;своему уровню</h3>
+              <p>Выбирай фильмы и&nbsp;сериалы по&nbsp;интересам, сложности языка и&nbsp;особенностям речи. Заранее узнавай, с&nbsp;какими языковыми трудностями можешь столкнуться</p>
+            </div>
           </div>
           <div class="profile demo">
             <div class="profile-main">
@@ -129,9 +134,14 @@
         </article>
         <article class="stage">
           <div class="story">
-            <small>Во&nbsp;время просмотра</small>
-            <h3>Понимание без&nbsp;лишних пауз</h3>
-            <p>Узнавай значения незнакомых выражений прямо в&nbsp;субтитрах, разбирайся в&nbsp;контексте реплик и&nbsp;сохраняй интересные моменты, не&nbsp;теряя нить сюжета</p>
+            <div class="stage-marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><use href="#captions"/></svg><span>[02]</span>
+            </div>
+            <div class="stage-copy">
+              <small>Во&nbsp;время просмотра</small>
+              <h3>Понимание без&nbsp;лишних пауз</h3>
+              <p>Узнавай значения незнакомых выражений прямо в&nbsp;субтитрах, разбирайся в&nbsp;контексте реплик и&nbsp;сохраняй интересные моменты, не&nbsp;теряя нить сюжета</p>
+            </div>
           </div>
           <div class="movie demo">
             <small class="stamp">Условная реплика</small>
@@ -153,9 +163,14 @@
         </article>
         <article class="stage">
           <div class="story">
-            <small>После просмотра</small>
-            <h3>Новые открытия после титров</h3>
-            <p>Возвращайся к&nbsp;просмотренным сценам и&nbsp;открывай выражения, шутки и&nbsp;культурные отсылки, которые могли пройти мимо. SUBTALE учитывает, где&nbsp;ты остановился, и&nbsp;не&nbsp;раскрывает дальнейший сюжет</p>
+            <div class="stage-marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5z"/></svg><span>[03]</span>
+            </div>
+            <div class="stage-copy">
+              <small>После просмотра</small>
+              <h3>Новые открытия после титров</h3>
+              <p>Возвращайся к&nbsp;просмотренным сценам и&nbsp;открывай выражения, шутки и&nbsp;культурные отсылки, которые могли пройти мимо. SUBTALE учитывает, где&nbsp;ты остановился, и&nbsp;не&nbsp;раскрывает дальнейший сюжет</p>
+            </div>
           </div>
           <div class="recap demo">
             <small>Пример разбора</small>
@@ -168,7 +183,11 @@
               </div>
             </div>
             <div class="recap-safety" role="status">
-              <strong id="safety-status">Защита от&nbsp;спойлеров</strong>
+              <strong class="safety-heading">
+                <svg class="safety-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4 2.8 7.3 7.5 9.5 4.7-2.2 7.5-5.5 7.5-9.5V6z"/></svg>
+                <svg class="safety-check" aria-hidden="true" hidden><use href="#check"/></svg>
+                <span id="safety-status">Защита от&nbsp;спойлеров</span>
+              </strong>
               <small id="safety-detail">Разбор доступен в&nbsp;пределах просмотренного</small>
             </div>
             <div class="deck">
@@ -192,9 +211,14 @@
         </article>
         <article class="stage">
           <div class="story">
-            <small>Между просмотрами</small>
-            <h3>От&nbsp;субтитров к&nbsp;живой речи</h3>
-            <p>Возвращайся к&nbsp;сохранённым выражениям и&nbsp;закрепляй их в&nbsp;контексте любимых сцен, чтобы со&nbsp;временем использовать их в&nbsp;собственной речи</p>
+            <div class="stage-marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>[04]</span>
+            </div>
+            <div class="stage-copy">
+              <small>Между просмотрами</small>
+              <h3>От&nbsp;субтитров к&nbsp;живой речи</h3>
+              <p>Возвращайся к&nbsp;сохранённым выражениям и&nbsp;закрепляй их в&nbsp;контексте любимых сцен, чтобы со&nbsp;временем использовать их в&nbsp;собственной речи</p>
+            </div>
           </div>
           <div class="practice demo">
             <div class="bar"><h4>Твоя коллекция</h4><div class="arrows"><small id="total">Пример коллекции</small><button class="circle" id="next-word" aria-label="Следующее выражение">→</button></div></div>
@@ -234,11 +258,24 @@
             <h4 lang="en">Pick up</h4>
             <p id="sense">Помнишь значение этого выражения?</p>
             <noscript><details><summary>Вспомнить</summary>Заехать за кем-то и забрать на машине</details></noscript>
-            <p id="contrast" hidden></p>
           </div>
           <div class="context-buttons">
             <button class="action compact" id="recall">Вспомнить</button>
             <button class="action compact" id="save-context" hidden>Сохранить контекст</button>
+          </div>
+          <div id="contrast" class="context-comparison" aria-label="Сравнение" role="group" hidden>
+            <div class="meaning-column">
+              <small>Раньше</small>
+              <h5 lang="en"></h5>
+              <p></p>
+              <blockquote lang="en"></blockquote>
+            </div>
+            <div class="meaning-column">
+              <small>Сейчас</small>
+              <h5 lang="en"></h5>
+              <p></p>
+              <blockquote lang="en"></blockquote>
+            </div>
           </div>
         </div>
         <small>Кадры и&nbsp;реплики приведены для примера</small>

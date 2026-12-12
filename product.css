@@ -14,6 +14,10 @@
 .stage { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0,1fr); gap: min(5.55vw,80px); align-items: center; padding: clamp(42px,4.4vw,68px) 0; border-top: 1px solid #15151530 }
 .stage:first-of-type { margin-top: 48px }
 .stage:last-child { padding-bottom: 0 }
+.story { display:grid; grid-template-columns: 2rem minmax(0,1fr); gap:clamp(12px,1.3vw,20px) }
+.stage-marker { display:grid; justify-items:center; align-content:start; gap:9px; padding-top:2px }
+.stage-marker svg { width:24px; height:24px; stroke-width:1.45 }
+.stage-marker span { color:#55565b; font-size:12px; font-variant-numeric:tabular-nums }
 .story small { color: #55565b; font-size: 16px }
 .story h3 { font-size: clamp(32px,3.2vw,48px); margin: 18px 0 }
 .story p { color: #47484a; font-size: clamp(17px,1.35vw,20px) }
@@ -36,7 +40,9 @@
   background: linear-gradient(160deg,#94b0cf40,#10172444 42%,#06090e),repeating-linear-gradient(0deg,#10172650 0 1px,transparent 1px 4px),#304967;
   box-shadow: inset 0 0 0 1px var(--edge),0 12px 30px #0004;
 }
-.profile h4, .recap h4 { margin: 10px 0 18px }
+.profile h4 { margin: 10px 0 18px }
+.recap > h4 { margin:6px 0 14px }
+.recap { padding:clamp(16px,1.85vw,27px) }
 .language { font-size: 16px }
 .language strong { color: var(--yellow); margin-right: 10px; font-weight: 550 }
 .traits { margin-top: 20px; flex-wrap: wrap }
@@ -83,14 +89,17 @@
 .watch-progress progress::-webkit-progress-bar { background:#fff3 }
 .watch-progress progress::-webkit-progress-value { background:var(--yellow); border-radius:4px }
 .watch-progress progress::-moz-progress-bar { background:var(--yellow); border-radius:4px }
-.watch-progress .switch { margin:14px 0 12px }
-.recap-safety { display:grid; gap:3px; align-content:start; min-height:4.2em; font-size:14px }
+.watch-progress .switch { margin:9px 0 10px }
+.recap-safety { display:grid; gap:2px; align-content:start; font-size:14px }
+.safety-heading { display:flex; align-items:center; gap:6px }
+.safety-heading svg { width:17px; height:17px }
 .recap-safety strong { color:var(--yellow); font-weight:550 }
-.recap .deck { display:flex; flex-direction:column; min-height:306px; align-items:start; gap:0 }
+.recap .deck { display:flex; flex-direction:column; min-height:154px; align-items:start; gap:8px; padding:16px 18px; margin:12px 0 10px }
 .recap .deck > .bar { width:100% }
-.recap .deck > [aria-live] { margin-block:auto }
-.recap .deck > :is(#explain,#judgment) { margin-top:auto }
-#judgment small { display:block; margin-top:10px }
+.recap .deck h4 { margin:3px 0 4px; font-size:clamp(23px,2.4vw,36px) }
+.recap .deck p { margin:4px 0 }
+.recap .deck > :is(#explain,#judgment) { margin-top:4px }
+#judgment small { display:block; margin-top:5px; font-size:13px }
 .recap-footer .arrows { margin-left:auto }
 #recap-note:empty { display:none }
 .practice > small:empty { visibility:hidden; min-height:1.45em }
@@ -126,6 +135,11 @@
 .links::after { content:""; position:absolute; top:100%; height:30px; border-left:1px solid #fed128a1 }
 .context { margin:30px auto 18px; max-width:800px; text-align:left; display:grid; grid-template-columns:1fr auto; align-items:center; gap:24px; min-height:174px; padding:32px; border-radius:var(--media) }
 .context h4 { margin-top:12px }
+.context-comparison { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2.4vw,32px); padding-top:20px; border-top:1px solid #0003 }
+.meaning-column + .meaning-column { border-left:1px solid #0003; padding-left:clamp(12px,2.4vw,32px) }
+.meaning-column h5 { margin:6px 0 8px; font-size:clamp(17px,1.8vw,24px); font-weight:550; letter-spacing:-.04em; line-height:1.1 }
+.meaning-column p { margin:0; font-size:15px }
+.meaning-column blockquote { margin:10px 0 0; font-size:14px; color:#443602 }
 .context p { margin-bottom:0 }
 .context-buttons { display:grid; gap:10px }
 .context-buttons #save-context { background:transparent; color:var(--night); border-color:#0006 }
@@ -187,6 +201,8 @@
   .product { --space:18px }
   .product h2 { font-size:clamp(32px,9vw,50px) }
   .stage:first-of-type { margin-top:30px }
+  .story { grid-template-columns: 1.65rem minmax(0,1fr) }
+  .stage-marker svg { width:22px; height:22px }
   .story h3 { font-size:29px; margin:12px 0 }
   .profile-main { grid-template-columns:1fr }
   .cover { display:none }
@@ -196,8 +212,8 @@
   .definition { padding:14px; bottom:72px; max-height:calc(100% - 88px) }
   .switch button, .definition .switch button { font-size:13px; padding:7px }
   .deck { padding:16px }
-  .recap .deck { min-height:338px }
-  .recap-safety { min-height:5em }
+  .recap .deck { min-height:156px; padding:14px }
+  .recap .deck h4 { text-wrap:wrap }
   .watch-progress .switch { width:100% }
   .watch-progress .switch button { flex:1 }
   .practice .bar { gap:12px }

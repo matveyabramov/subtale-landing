@@ -26,6 +26,16 @@ function enter(node, duration = 300, delay = 0, transform = "translateY(12px)") 
   effects.set(node, effect);
 }
 
+function resizeCard(card, before) {
+  if (!motion()) return;
+  const after = card.offsetHeight;
+  if (before === after) return;
+  effects.set(card, card.animate([
+    { height: before + "px", overflow: "clip" },
+    { height: after + "px", overflow: "clip" }
+  ], { duration: 230, easing: "ease-out" }));
+}
+
 function switches(selector, change) {
   const buttons = all(selector + " button");
   buttons.forEach((button, index) => {
@@ -129,6 +139,8 @@ let position = 0;
 const deck = get(".deck");
 const explain = get("#explain");
 function present(offset, focus = false) {
+  const before = deck.offsetHeight;
+  effects.get(deck)?.cancel();
   position = (position + offset + eligible.length) % eligible.length;
   const item = eligible[position];
   get("#kind").textContent = item.kind;
@@ -138,7 +150,7 @@ function present(offset, focus = false) {
   get("#interpretation").textContent = "";
   get("#judgment").hidden = true;
   explain.hidden = false;
-  if (offset) enter(deck, 280, 0, "translateX(" + Math.sign(offset) * 12 + "px)");
+  if (offset || focus) resizeCard(deck, before);
   if (focus) explain.focus({ preventScroll: true });
 }
 function filterMoments(through) {
@@ -149,6 +161,8 @@ function filterMoments(through) {
   get("#watch-label").textContent = `Просмотрено ${through} из ${filmEnd} мин`;
   get("#watch-percent").textContent = Math.round(100 * through / filmEnd) + "%";
   get("#safety-status").textContent = complete ? "Весь сюжет открыт" : typeset("Защита от спойлеров");
+  get(".safety-shield").toggleAttribute("hidden", complete);
+  get(".safety-check").toggleAttribute("hidden", !complete);
   get("#safety-detail").textContent = typeset(complete
     ? "Доступен разбор всего фильма"
     : "Разбор доступен только в пределах просмотренного");
@@ -167,11 +181,14 @@ switches(".recap .switch", index => {
   updateTotal();
 });
 explain.onclick = () => {
+  const before = deck.offsetHeight;
+  effects.get(deck)?.cancel();
   get("#interpretation").textContent = typeset(eligible[position].meaning);
   get("#interpretation").hidden = false;
   explain.hidden = true;
   get("#judgment").hidden = false;
   get("#recap-note").textContent = "";
+  resizeCard(deck, before);
   get("#judgment button").focus({ preventScroll: true });
 };
 all("#judgment button").forEach((button, index) => {
@@ -247,19 +264,18 @@ const previousRide = ["coda", "I'll <mark>pick</mark> you <mark>up</mark> at eig
 const cases = [
   {
     old: previousRide, now: ["shrinking", "Can you <mark>pick</mark> me <mark>up</mark> after work?"],
-    item: { ...pickup, image: "shrinking", example: "Can you pick me up after work?" },
-    comparison: "В первой сцене герой предлагает заехать в восемь. Во второй его просят забрать кого-то после работы."
+    item: { ...pickup, image: "shrinking", example: "Can you pick me up after work?" }
   },
   {
     old: previousRide, now: ["fly-me-to-the-moon", "I <mark>picked up</mark> some Spanish in Mexico"],
-    item: { phrase: "Pick up", image: "fly-me-to-the-moon", meaning: "Освоить постепенно. Герой немного выучил испанский в Мексике.", example: "I picked up some Spanish in Mexico" },
-    comparison: "Раньше pick up означало «забрать на машине». Здесь речь о языке, который герой освоил в общении."
+    item: { phrase: "Pick up", image: "fly-me-to-the-moon", meaning: "Освоить постепенно. Герой немного выучил испанский в Мексике.", shortMeaning: "Освоить постепенно", example: "I picked up some Spanish in Mexico" },
+    previous: pickup
   },
   {
     old: ["ted-lasso", "I'll take a <mark>rain check</mark>"],
     now: ["bad-sisters", "Can we <mark>put</mark> it <mark>off</mark> until next week?"],
     item: { phrase: "Put off", image: "bad-sisters", meaning: "Перенести дело или событие на более поздний срок.", example: "Can we put it off until next week?" },
-    comparison: "Take a rain check — вежливо отклонить приглашение сейчас. Put off — отложить дело. В этой сцене предлагают перенести его на следующую неделю."
+    previous: { ...moments[0], example: "I'll take a rain check" }
   }
 ];
 const frames = all(".frame");
@@ -348,8 +364,8 @@ function memory(index) {
   replaceFrame(frames[1], data.now);
   get(".context h4").textContent = data.item.phrase;
   get("#sense").textContent = index ? typeset(data.item.meaning) : "Помнишь значение этого выражения?";
+  effects.get(get(".context"))?.cancel();
   get("#contrast").hidden = true;
-  get("#contrast").textContent = "";
   recall.textContent = comparisonButton[index];
   if (index) {
     recall.setAttribute("aria-expanded", "false");
@@ -379,16 +395,18 @@ recall.onclick = () => {
   const before = card.offsetHeight;
   effects.get(card)?.cancel();
   contrast.hidden = !contrast.hidden;
-  contrast.textContent = contrast.hidden ? "" : typeset(cases[active].comparison);
+  if (!contrast.hidden) {
+    const { previous, item } = cases[active];
+    [previous, item].forEach((entry, index) => {
+      const column = contrast.children[index];
+      column.querySelector("h5").textContent = entry.phrase;
+      column.querySelector("p").textContent = typeset(entry.shortMeaning ?? entry.meaning);
+      column.querySelector("blockquote").textContent = typeset(entry.example);
+    });
+  }
   recall.textContent = contrast.hidden ? comparisonButton[active] : "Скрыть сравнение";
   recall.setAttribute("aria-expanded", String(!contrast.hidden));
-  if (motion()) {
-    const after = card.offsetHeight;
-    effects.set(card, card.animate([
-      { height: before + "px", overflow: "clip" },
-      { height: after + "px", overflow: "clip" }
-    ], { duration: 230, easing: "ease-out" }));
-  }
+  resizeCard(card, before);
 };
 saveContext.onclick = () => {
   if (saveContext.hidden || saved.has(active)) return;
