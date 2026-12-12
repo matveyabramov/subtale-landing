@@ -19,7 +19,7 @@
 - [x] Review: no rating buttons before reveal; identical visual weight after; score action changes demo state once, next card; no made-up actual SRS.
 - [x] Three memory tabs correct images, subtitles, explanation, highlighted expression and collection; same sense hidden until recall, new and similar meanings explained without mandatory recall. Saving contexts no duplicates. Rapid tab switches do not leave stale content.
 - [x] Local demo state consistency and reset path if needed; no backend implied. Clarify persisted vs session-only state.
-- [ ] FAQ six open answers in static and dynamic modes. Privacy policy not fabricated.
+- [x] FAQ six open answers in static and dynamic modes. Privacy policy not fabricated.
 
 ## Motion and performance
 - [ ] One-time reveals, actual static final layout identical to intended; photo Pixel Dissolve on 06, same shared motif 01/04; no perpetual flash. No layout shifts caused by reveal.

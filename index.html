@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="foundation.css">
   <link rel="stylesheet" href="cinema.css">
   <link rel="stylesheet" href="product.css">
+  <link rel="stylesheet" href="brand.css">
+  <script type="module" src="motion/brand.js"></script>
   <script type="module" src="motion/product.js"></script>
   <script type="module" src="motion/cinema.js"></script>
 </head>
@@ -313,7 +315,125 @@
         </div>
       </div>
     </section>
+
+    <section class="wrap" id="lifestyle" aria-labelledby="life-title">
+      <div class="evening">
+        <div class="photograph" style="background-image:url(assets/local/lifestyle-evening.png)"></div>
+        <div>
+          <h2 id="life-title">Иногда хочется<br> просто<br> посмотреть кино</h2>
+          <p>Не каждый просмотр должен быть продуктивным. Глубину погружения выбираешь ты.</p>
+        </div>
+      </div>
+      <div class="choices split">
+        <article>
+          <div class="choice-photo">
+            <div class="photograph" style="background-image:url(assets/local/lifestyle-dialogue.webp)"></div>
+            <div class="life-note"><small>Условная реплика</small><b lang="en">Figure out</b>Разобраться, понять</div>
+            <span lang="en">We'll <mark>figure it out.</mark></span>
+          </div>
+          <h3>Когда интересно узнать больше</h3>
+          <p>Открывай значения, сравнивай контексты и&nbsp;сохраняй интересные выражения.</p>
+        </article>
+        <article>
+          <div class="choice-photo">
+            <div class="photograph" style="background-image:url(assets/local/lifestyle-screen.webp)"></div>
+          </div>
+          <h3>Когда хочется просто смотреть</h3>
+          <p>Оставь подсказки на&nbsp;потом и&nbsp;наслаждайся историей.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="difference" aria-labelledby="difference-title">
+      <h2 id="difference-title">Всё складывается в&nbsp;одну историю</h2>
+      <p>SUBTALE связывает просмотренные фильмы, знакомые выражения и&nbsp;новые открытия, помогая тебе глубже понимать живой английский.</p>
+      <div class="split comparison">
+        <div class="collage" role="img" aria-label="Привычные инструменты. Интерактивные субтитры, контекстный словарь, AI-ассистент и карточки слов">
+          <div class="sheet subtitles">
+            <b><svg><use href="#captions"/></svg>Интерактивные субтитры</b>
+            <div lang="en">I'll take a <mark>rain check.</mark></div>
+          </div>
+          <div class="sheet dictionary">
+            <b><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Контекстный словарь</b>
+            <strong lang="en">take a rain check</strong>
+            Примеры употребления
+            <em lang="en">Maybe next time?</em>
+          </div>
+          <div class="sheet assistant">
+            <b><svg viewBox="0 0 24 24"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/></svg>AI-ассистент</b>
+            <span>В чём смысл этой шутки?</span>
+            Объяснение контекста<br>сцены…
+          </div>
+          <div class="sheet flashcard">
+            <b><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M6 3h12"/></svg>Карточки слов</b>
+            <strong lang="en">Figure out</strong>
+            Вспомнить значение
+          </div>
+        </div>
+        <div class="connected">
+          <img src="assets/graphics/subtale-wordmark.svg" alt="SUBTALE">
+          <article class="panel">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+            <h3>Замечает то, что могло пройти мимо</h3>
+            <p>Персональный разбор выражений, шуток и&nbsp;культурных отсылок.</p>
+          </article>
+          <article>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg>
+            <h3>Помнит твой языковой опыт</h3>
+            <p>Связывает выражения и&nbsp;контексты из&nbsp;ранее просмотренных фильмов.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Остались вопросы?</h2>
+        <div>
+          <article>
+            <h3>Какой уровень английского нужен?</h3>
+            <p>SUBTALE в первую очередь рассчитан на тех, кто уже немного понимает английский, но пока испытывает трудности при просмотре кино в оригинале. Если у тебя уровень B1&#8288;–&#8288;B2, это отличная отправная точка.</p>
+          </article>
+          <article>
+            <h3>Обязательно ли учить слова и выполнять упражнения?</h3>
+            <p>Нет. Ты можешь просто смотреть кино и обращаться к подсказкам, когда они нужны. Разборы, сохранение выражений и повторение доступны по желанию.</p>
+          </article>
+          <article>
+            <h3>Как SUBTALE понимает, что я мог упустить?</h3>
+            <p>SUBTALE сопоставляет языковые особенности фильма с твоим уровнем английского, знакомыми выражениями и опытом предыдущих просмотров. На основе этого формируется персональная подборка потенциально пропущенных смыслов.</p>
+          </article>
+          <article>
+            <h3>Не испортят ли объяснения сюжет?</h3>
+            <p>SUBTALE учитывает, где ты остановился, и скрывает объяснения, которые могут раскрыть дальнейшие события. Ты можешь разбирать просмотренные сцены, даже если ещё не закончил фильм.</p>
+          </article>
+          <article>
+            <h3>Заменит ли SUBTALE полноценное изучение английского?</h3>
+            <p>SUBTALE помогает развивать понимание живой речи, расширять словарный запас и знакомиться с англоязычной культурой. Это дополнение к изучению языка, а не замена всех его составляющих.</p>
+          </article>
+          <article>
+            <h3>Когда можно будет попробовать SUBTALE?</h3>
+            <p>Сейчас сервис находится в разработке. Запишись на бета-тест, чтобы узнать о запуске и получить возможность одним из первых попробовать SUBTALE.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
+  <footer id="beta" aria-labelledby="credits-title">
+    <div class="wrap">
+      <div class="invitation">
+        <h2 id="credits-title">Попробуй Subtale<br> одним из первых</h2>
+        <p>Оставь заявку — напишем, когда начнём приглашать участников бета-теста</p>
+        <button data-beta>Записаться на бета-тест<img src="assets/graphics/arrow-yellow.svg" alt="" width="54" height="54"></button>
+        <noscript>Запись на бета-тест пока не открыта</noscript>
+      </div>
+      <img class="credits-logo" src="assets/graphics/footer-wordmark.svg" alt="SUBTALE" width="1340" height="298">
+      <div class="credits">
+        <div class="school" role="img" aria-label="HSE Art and Design School"></div>
+        <div>Автор: Матвей Абрамов<br>Куратор: Сергей Гриднев</div>
+        <span>Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
   <dialog class="panel" aria-labelledby="beta-title">
     <form method="dialog"><button class="circle" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
     <h2 id="beta-title">Бета-тест SUBTALE</h2>

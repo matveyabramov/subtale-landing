@@ -1,6 +1,6 @@
 # SUBTALE Landing V2 — implementation roadmap
 
-Foundation and 01–02 have preliminary approval (77b516f). Stage 3 is implemented and ready for visual review. Stop before Stage 4.
+Foundation, the visual system and 01–05 are approved. Stage 4 is ready for visual review. Stop before Stage 5.
 
 ## First task: Foundation and first visual gate
 1. Verify branch `redesign-v2`, read `AGENTS.md` and `docs/v2/README.md`. Inspect V1 code and run it using `python3 -m http.server 8000 --bind 127.0.0.1`. Record working local asset availability and reusable modules (especially scratch-off). Do not alter V1 history or wireframe.

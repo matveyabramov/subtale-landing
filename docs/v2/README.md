@@ -1,7 +1,16 @@
 # SUBTALE Landing V2 — Developer Handoff
 12 декабря 2026 · Matvey Abramov · redesign-v2
 
-This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. Foundation, Hero and Scratch-off have preliminary approval at `77b516f`. Stage 3 (03–05) is ready for visual review. Wait for approval before 06–09.
+This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. Foundation, the visual system and 01–05 are approved. Stage 4 is ready for review. Wait for approval before Motion & Final Polish.
+
+## Brand Experience · 12 декабря 2026
+
+- Этап 4 готов к визуальной проверке. После запуска `python3 -m http.server 8000 --bind 127.0.0.1` открыть [Lifestyle](http://127.0.0.1:8000/#lifestyle), [коллаж](http://127.0.0.1:8000/#difference), [FAQ](http://127.0.0.1:8000/#faq) и [футер](http://127.0.0.1:8000/#beta). Разметка в index.html, стили в brand.css, однократные эффекты в motion/brand.js.
+- В 06 используется исходный lifestyle-evening.png. Ещё два чистых кадра из секции lifestyle локального прототипа сохранены как lifestyle-dialogue.webp и lifestyle-screen.webp в assets/local/. В 07 используется hero-ted-lasso.jpg из той же папки. Диалог иллюстративный, окна коллажа статичны. Фотографии и hse-logo.png остаются локальными. Для нового клона нужны эти файлы, права на публикацию сторонних материалов не подтверждены.
+- В 06 маска из квадратов около 7 px исчезает за 800 мс на большом фото и за 580 мс на карточках. Вторая карточка в ряду запаздывает на 120 мс. В 07 окна и жёлтая панель появляются за 1090 мс. В статическом режиме, без JS и с reduced motion виден итог. FAQ всегда открыт. Модульный знак вопроса — assets/graphics/faq-question.svg.
+- Футер по Figma 743:377 внутри 744:1020. Оригинальный экспорт 743:393 хранится в assets/graphics/footer-wordmark.svg. Стрелка arrow-yellow.svg и hse-logo.png совпали по SHA-1 с экспортами 743:386 и 743:392. В 1440×810 кнопка 338×64 стоит в (50, 213), знак начинается на y=341, линия на y=703, школа на y=724. CTA открывает общий диалог о закрытой записи. Для политики пока нет подтверждённого URL, подпись оставлена текстом.
+- Chrome через Playwright, статический режим на 1440×900, 1440×810, 1280×800, 1024×768, 960×760, 820×960, 768×1024, 680×960, 390×844, 375×800 и 320×680. Проверены ширина документа, загрузка изображений и шесть ответов. На 1440×900 и 390×844 проверены раскрытие scratch с клавиатуры, однократное проявление фотографий, коллаж, CTA с клавиатуры и эмуляцией касания, Escape, возврат фокуса и reduced motion. Без JS проверены FAQ и сообщение о записи. Повторно проверены интерактивные сценарии 03–05. WebKit в установленном Playwright отсутствует.
+- Снимки в игнорируемой папке screenshots/brand/, включая page.jpg и промежуточные состояния. После первого просмотра изменены положение подсказки на узких экранах, отступ в окне ассистента и оптический размер Inter в футере. Отложенные scroll-эффекты остаются на этапе 5.
 
 ## Product Experience · 12 декабря 2026
 
@@ -24,7 +33,7 @@ This package contains the agreed landing concept, copy, compositions, UX require
 
 - В 03 этапы обозначены [01]–[04] и линейными иконками. Компактный разбор показывает щит при частичном просмотре и галочку после окончания фильма.
 - В 04 раскрытое сравнение внутри жёлтой карточки показывает предыдущий и текущий контекст в двух колонках с определениями и примерами. Сохранение и Pixel Dissolve работают по прежнему сценарию.
-- Sticky Card Stacking и Scroll-driven Word Reveal описаны в Motion Specification для финального этапа. Секции 06–09 ждут согласования.
+- Sticky Card Stacking и Scroll-driven Word Reveal описаны в Motion Specification для финального этапа.
 - Локальные скриншоты UX-итерации находятся в игнорируемой папке `screenshots/product-ux/`.
 
 

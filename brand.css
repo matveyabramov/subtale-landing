@@ -1,0 +1,124 @@
+:is(#lifestyle,#difference,#faq) { padding-block:clamp(72px,8vw,130px) }
+:is(#lifestyle,#difference,#faq) h2 { font-size:clamp(36px,5vw,76px); text-wrap:balance }
+:is(#lifestyle,#difference,#faq) h3 { font:500 clamp(23px,2.1vw,32px)/1.13 Inter,sans-serif; letter-spacing:-.043em }
+:is(#lifestyle,#difference,#faq) p { text-wrap:pretty }
+:is(#lifestyle,#difference,#faq) article p { font-size:clamp(16px,1.3vw,19px); margin-top:12px; color:#c7c7cb }
+
+/* The masks sit below the fixed contrast and type layers. */
+.evening,.choice-photo { position:relative; isolation:isolate; overflow:hidden; background:#28251f; border-radius:var(--media) }
+.photograph,.photograph canvas,.evening::before,.choice-photo::before { position:absolute; inset:0; width:100%; height:100% }
+.photograph { z-index:-2; background:center/cover }
+.photograph canvas { image-rendering:pixelated }
+.evening { min-height:min(46vw,670px); display:flex; align-items:center; padding:5% }
+.evening::before,.choice-photo::before { content:""; z-index:-1; background:linear-gradient(90deg,#090808ed,#0c090abc 32%,transparent 65%) }
+.evening .photograph { background-position:50% 35% }
+#lifestyle h2 { font-size:clamp(36px,5.3vw,80px) }
+.evening p { margin-top:26px; max-width:min(23em,45vw); color:#eeeae6 }
+.choices { margin-top:var(--gap) }
+.choices article { background:linear-gradient(120deg,#29292b,#191a1c); border-radius:var(--media); padding:10px 10px 30px; box-shadow:inset 0 0 0 1px #ffffff12 }
+.choices :is(h3,p) { margin-inline:3% }
+.choices h3 { margin-top:24px }
+.choice-photo { aspect-ratio:2.45; border-radius:var(--card); display:flex; align-items:end; padding:4%; font-size:clamp(18px,1.7vw,26px) }
+.choices article:first-child .choice-photo::before { background:linear-gradient(0deg,#000b,transparent 50%) }
+.choices article:last-child .choice-photo::before { content:none }
+.life-note { position:absolute; top:7%; left:3%; background:var(--paper); color:var(--night); border-radius:10px; font-size:14px; padding:12px 16px }
+.life-note small,.life-note b { display:block }
+.life-note small { color:#555; font-size:12px; margin-bottom:5px }
+.life-note b { font-size:17px }
+
+/* Four independent windows and one shared history */
+#difference { padding-top:clamp(28px,3vw,48px) }
+#difference h2 { max-width:14em }
+#difference > p { max-width:33em; color:#c7c7cb; margin:24px 0 clamp(40px,5vw,76px) }
+.comparison { align-items:center }
+.collage { container-type:inline-size; position:relative; aspect-ratio:1.28; background:radial-gradient(ellipse,#53535366,transparent 70%) }
+.sheet { position:absolute; width:52%; padding:3%; background:linear-gradient(130deg,#faf9f7,#cccac6); color:#444; border-radius:2.4cqw; font-size:2.35cqw; box-shadow:0 3cqw 6cqw #0006,inset 0 0 0 1px #ffffff30 }
+.sheet b { display:flex; gap:1.4cqw; align-items:center; margin-bottom:2.6cqw; font-size:2.55cqw; font-weight:550; color:var(--night) }
+.sheet svg { width:3.3cqw; height:3.3cqw }
+.subtitles { left:3%; top:9%; rotate:-7deg; background:linear-gradient(120deg,#414245,#161719); color:white; padding:2% }
+.subtitles b { color:inherit; margin:1cqw 1cqw 2cqw }
+.subtitles div { background:linear-gradient(transparent 45%,#000c),url(assets/local/hero-ted-lasso.jpg) center/cover; padding:19cqw 2cqw 2cqw; border-radius:1.4cqw; font-size:3cqw }
+.dictionary { right:3%; top:4%; rotate:6deg; padding-bottom:6% }
+.sheet strong { display:block; font-size:3cqw; padding:1.5cqw; border-radius:1cqw; background:#fff; font-weight:500; margin-bottom:2cqw; color:var(--night) }
+.sheet em { display:block; margin-top:.5cqw }
+.assistant { left:5%; bottom:4%; rotate:-4deg; padding-bottom:3%; padding-right:13% }
+.assistant span { display:block; background:white; border-radius:2cqw 2cqw 0 2cqw; width:fit-content; padding:1.5cqw 2cqw; margin:2cqw 0; color:var(--night) }
+.flashcard { bottom:4%; right:4%; rotate:8deg; text-align:center; background:linear-gradient(115deg,#353639,#161719); color:#eee }
+.flashcard b { color:white }
+.flashcard strong { padding:5cqw 0; font-size:4cqw }
+.connected { background:var(--yellow); color:var(--night); border-radius:var(--media); padding:4%; display:grid; gap:14px }
+.connected img { width:30%; filter:brightness(0); margin:1% 0 3% }
+.connected article { padding:4.5%; border-radius:var(--card); background:#0001 }
+.connected article.panel { background:linear-gradient(115deg,#393939,#151516); box-shadow:0 8px 18px #41290020 }
+.connected svg { width:30px; height:30px; margin-bottom:16px; stroke-width:1.5 }
+.connected .panel svg { color:var(--yellow) }
+#difference .connected article:last-child p { color:#393014 }
+
+/* Open editorial FAQ */
+#faq .wrap { display:grid; grid-template-columns:40% 1fr; gap:24px }
+#faq h2 { max-width:6em }
+#faq h2::after {
+  content:"";
+  display:block;
+  margin-top:50px;
+  width:3.6em;
+  aspect-ratio:6/9;
+  background:url(assets/graphics/faq-question.svg) center/contain no-repeat;
+}
+#faq article { border-top:1px solid #14141438; padding:30px 0 }
+#faq article:last-child { padding-bottom:0 }
+#faq h3 { font-size:clamp(21px,1.85vw,28px); text-wrap:pretty }
+#faq article p { color:#484849 }
+
+/* Figma 743:377 */
+#beta { background:black; color:white; letter-spacing:normal; padding:20px 0 20.5px }
+.invitation { display:grid; grid-template-columns:2fr 1fr; row-gap:33px }
+.invitation h2 { font:400 min(5.556vw,80px)/1 Inter,sans-serif; letter-spacing:-.041em }
+.invitation p { color:#bfbfbf; margin-top:7px; font-size:clamp(16px,1.389vw,20px) }
+.invitation button { display:flex; justify-content:space-between; align-items:center; width:min(338px,100%); background:var(--yellow); color:black; font:500 20px Inter,sans-serif; letter-spacing:-.04em; border:none; padding:5px 5px 5px 20px; border-radius:8px }
+.invitation button:not(.ready) { display:none }
+.invitation button:hover { background:#ffdf60 }
+.credits-logo { display:block; width:100%; height:auto; aspect-ratio:4.5; margin: min(4.45vw,64px) 0 min(4.46vw,64.22px) }
+.credits { border-top:1px solid #bfbfbf; padding-top:20px; display:flex; align-items:end; gap:40px; color:#c1c1c1; line-height:22px }
+.credits div + div { line-height:27px; margin-bottom:-3px }
+.school { width:176px; aspect-ratio:176/65.472; background:url(assets/local/hse-logo.png) center/141.69% 170.21% no-repeat }
+.credits span { letter-spacing:.004em; margin-left:auto; text-decoration:underline }
+
+@media(min-width:961px) and (max-width:1150px) {
+  .life-note { padding:8px; font-size:13px }
+  .choice-photo { aspect-ratio:2 }
+}
+@media(max-width:960px) {
+  .comparison { grid-template-columns:1fr; max-width:658px; margin:auto }
+  .choices { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .choice-photo { aspect-ratio:1.65 }
+  .life-note { font-size:12px; padding:7px; top:auto; bottom:26%; line-height:1.2 }
+  .life-note small { margin-bottom:2px }
+  .life-note b { font-size:14px }
+  .credits { gap:20px; font-size:14px }
+  .school { width:130px }
+  #faq .wrap { grid-template-columns:34% 1fr }
+}
+@media(max-width:740px) {
+  .choices,.invitation,#faq .wrap { grid-template-columns:1fr }
+  .evening { min-height:clamp(500px,110vw,640px); align-items:end; padding:24px 5% }
+  .evening .photograph { background-position:67% top; background-size:auto 78%; background-repeat:no-repeat }
+  .evening::before { background:linear-gradient(transparent 32%,#100e0cd9 60%,#100e0c 78%) }
+  .evening p { max-width:none; font-size:16px; margin-top:18px }
+  #lifestyle h2 { font-size:clamp(29px,8.9vw,54px) }
+  .choice-photo { aspect-ratio:1.68 }
+  .credits-logo { margin:36px 0 }
+  .connected { padding:16px }
+  .connected img { width:40% }
+  #faq h2 { position:relative; max-width:none; padding-right:72px }
+  #faq h2::after { position:absolute; right:0; top:0; margin:0; width:48px }
+  .invitation { gap:18px }
+  .invitation h2 { font-size:10.7vw }
+  .invitation button { font-size:clamp(16px,4.8vw,20px); padding-left:14px }
+  .credits { flex-wrap:wrap; gap:16px; font-size:clamp(12px,3.3vw,14px) }
+  .school { width:34% }
+  .credits span { margin-left:0; width:100% }
+}
+
+/* Figma uses the text cut of Inter even at display sizes. */
+#beta, #beta h2, #beta button { font-optical-sizing:none }
