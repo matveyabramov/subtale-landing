@@ -1,19 +1,22 @@
-# SUBTALE landing — instructions for Codex
-Updated 2026-11-30. User authorized motion and interaction implementation for all seven sections in one autonomous sprint.
+# SUBTALE Landing V2 — active Codex instructions
+Дата согласования: 12.12.2026. Рабочая ветка: `redesign-v2` в `matveyabramov/subtale-landing`.
 
-## Active task
-- Read README.md, CODEX_TASK.md, docs/motion-sprint.md, docs/motion-reference-code.md and docs/asset-manifest.md first. docs/static-sprint.md is historical layout reference; its motion prohibition is superseded. Current root index.html, landing.css and navigation.js are the approved responsive baseline.
-- Implement all stages of motion-sprint.md sequentially, with verified commits to main after each substantial milestone. No need for intermediate approval. Preserve existing layout, spacing, colors, approved copy, assets and pixel geometry; no redesign.
-- Figma section 587:2801 remains source for original visual geometry, current responsive code for adapted layouts, six HTML prototypes for behavior. Use tracked source excerpts if full local references absent.
-- Maintain one plain HTML/CSS/JS page, native solutions first. No additional dependencies without necessity. Preserve /wireframe unchanged. Do not edit Figma source.
-- Unify signup buttons at Inter Medium 500 in shared .signup. Secondary explanation remains 400. Provide static export mode ?static=1, reduced-motion and JS-free fallbacks.
-- No signup backend, real data collection, invented outcomes, sound, publishing, or deployment. No fake success. Keep comparison qualification note.
-- Repository PUBLIC: do not commit unreviewed copyrighted stills, original private media, embedded reference captures, credentials or expiring URLs. Local-only assets and full prototype files stay ignored. Preserve existing user work; reconcile remote changes, never force push. Work directly in main, scoped commits.
+## Authority and scope
+- Read this file, `CODEX_TASK.md`, then `docs/v2/README.md` and the referenced V2 documents before changing code. The old root README, `docs/static-sprint.md`, `docs/motion-sprint.md`, old source excerpts and old wireframe describe V1; they are historical technical references, not active design instructions. This handoff supersedes old rules requiring seven sections, no redesign, Figma 587:2801, and direct commits to main.
+- V2 is a redesign, not a faithful rebuild of V1. Approved structure is nine sections. Keep exact approved marketing copy and compositions (see `docs/v2/landing-specification.md`); feedback and specification override defects in HTML prototype. Current Figma is source for identity/assets, not layout authority for blocks 01–08. Footer 09 is the exception: reproduce the latest Figma footer as-is.
+- Figma read-only: https://www.figma.com/design/H4HI00uGY2UOxpcfHogUat/Subtale?node-id=744-1020 . Never modify the Figma file.
+- Work only on `redesign-v2`; leave `main` and `/wireframe/` unchanged. Inspect `git status`, existing uncommitted changes, current branch and remote first. No force pushes, destructive resets or merging into main. Do not overwrite user changes. No deployment without explicit approval.
+- Repository is PUBLIC. Do not commit the embedded-media HTML prototype, screenshots, films, source videos, proprietary MotionSites references/prompts, personal material, secrets or temporary asset URLs. All packaged references belong under already ignored `references/motion-prototypes/v2/`; local film assets under `assets/local/`. Check `git check-ignore` before staging. Track text documentation, own code and rights-cleared original assets only. Do not bypass these restrictions with force-add or Git LFS.
+- Prefer the existing plain HTML/CSS/JS architecture and audited modules. No framework migration or dependency installation without a demonstrated need. Preserve useful scratch-off, local Inter, responsive and static/reduced-motion behaviors; do not blindly preserve obsolete motion or geometry. Reuse actual source assets, not flattened UI screenshots. No unrelated placeholder movie claims.
+- Product is a concept, not a released service. Demo interactions must be honest. No real signup/data collection/backend, fake successful submissions, real AI claims or fabricated progress. Disclose simulated figures and illustrative dialogue in natural concise context; remove technical prototype labels from marketing UI. Validate film attribution before claiming a real scene.
+
+## Visual authority — Wealthcore / Meridial (latest decision)
+- Wealthcore (`references/motion-prototypes/v2/motion-sites/wealthcore/source.mp4`, contact sheet, frames 00.500s and 04.500s) is the primary reference for the new visual language of blocks 01–08, not merely motion: restrained near-black surfaces, subtle gradients/grain, crisp typography, light controls, refined layered product panels, delicate borders and depth. Adapt to cinematic SUBTALE, do not copy finance UI, content or branding.
+- Codex is explicitly authorized to redesign component styling: CTA/button geometry, navigation, cards, popovers, inputs, surface tones, radii, borders, shadows, typography/spacing and interaction states. Art-direction numeric tokens are starting points, not exact old Figma requirements. Keep approved copy, compositions, UX and brand recognition. Yellow remains a semantic brand accent; do not make all controls yellow or introduce gratuitous glassmorphism. Prefer original, coherent V2 components over V1 CSS or visually copying the HTML prototype.
+- Figma is identity/clean asset source only for 01–08; old button appearance is not binding. Preserve the exact agreed footer 09 (including its CTA, logo, copy and composition) as an explicit exception. Other CTA variants may be redesigned with consistent semantics. Show the proposed new primitives and Hero/Scratch-off in the first visual gate; do not proceed without approval.
+
+## Development workflow
+Follow stages and gates in `CODEX_TASK.md`. Start with Foundation + Hero/Scratch-off only, then stop for visual approval. No automatic implementation of later stages until authorized. Report exact files, local launch command, screenshot evidence, tests, blockers and assumptions. Commit scoped reviewed milestones on `redesign-v2` only; no push unless authorized.
 
 ## Quality gates
-- Inspect browser screenshots at 1440×900, 1280×800, 768×1024, 390×844 and intermediate widths. Check all interactions and no overlap while motion is active. Verify keyboard, touch, reduced motion, static mode, no broken images/errors, no infinite idle animation loops. Report actual test results and limitations honestly.
-- Keep semantic headings, focus visibility, readable mobile content and accessible controls. No scroll hijacking or JS-dependent hidden content.
-- Report files touched, commits, exact local launch command and evidence paths.
-
-## Skills
-Use existing project skills only if relevant. Ponytail for minimal implementation; Context7 if library docs needed; Playwright for browser QA. Serega-gentle optionally for restrained title reveal after core effects; no sound in this sprint. Do not rewrite approved copy or spend time installing optional tooling.
+Check Chromium and, when available, WebKit; desktop 1440×900, 1280×800, tablet 768×1024, mobile 390×844, plus 1440×810 and intermediate widths. Check no horizontal overflow, broken images, console errors, clipping or layout jumps; keyboard, touch, reduced motion, static mode `?static=1`, natural scrolling, focus visibility, semantic headings. Never hide content permanently behind JS or motion. No autoplay audio; pause video outside viewport; no permanent flashing or decorative loops without controls. Report what actually ran, not intended tests.
