@@ -6,7 +6,10 @@
 .product p { text-wrap: pretty }
 .product small { font-size: 14px; letter-spacing: -.01em; color: #c5c5c7 }
 .product button { touch-action: manipulation }
-.product :focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #5148bf }
+.product :focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px }
+.product :is(.yellow, .practice) :focus-visible { outline-color: var(--night) }
+.product .switch button:focus-visible { outline-offset: -3px }
+.product .switch [aria-pressed=true]:focus-visible { outline-color: var(--night) }
 #journey { padding-top: 40px }
 .stage { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0,1fr); gap: min(5.55vw,80px); align-items: center; padding: clamp(42px,4.4vw,68px) 0; border-top: 1px solid #15151530 }
 .stage:first-of-type { margin-top: 48px }
@@ -75,6 +78,22 @@
 .deck { touch-action:pan-y; background:linear-gradient(135deg,#ffffff12,#ffffff06); border:1px solid var(--edge); border-radius:var(--card); padding:24px; margin:20px 0 }
 .deck .bar { color:#ceced1; font-size:14px }
 .deck h4 { margin:28px 0; font-size:clamp(26px,2.7vw,40px) }
+.watch-progress .bar { color:#dedee0; font-size:14px; font-variant-numeric:tabular-nums }
+.watch-progress progress { display:block; appearance:none; width:100%; height:7px; margin:9px 0 0; border:0; border-radius:4px; background:#fff3; overflow:hidden }
+.watch-progress progress::-webkit-progress-bar { background:#fff3 }
+.watch-progress progress::-webkit-progress-value { background:var(--yellow); border-radius:4px }
+.watch-progress progress::-moz-progress-bar { background:var(--yellow); border-radius:4px }
+.watch-progress .switch { margin:14px 0 12px }
+.recap-safety { display:grid; gap:3px; align-content:start; min-height:4.2em; font-size:14px }
+.recap-safety strong { color:var(--yellow); font-weight:550 }
+.recap .deck { display:flex; flex-direction:column; min-height:306px; align-items:start; gap:0 }
+.recap .deck > .bar { width:100% }
+.recap .deck > [aria-live] { margin-block:auto }
+.recap .deck > :is(#explain,#judgment) { margin-top:auto }
+#judgment small { display:block; margin-top:10px }
+.recap-footer .arrows { margin-left:auto }
+#recap-note:empty { display:none }
+.practice > small:empty { visibility:hidden; min-height:1.45em }
 .recap .arrows button { font-size:20px }
 .practice { background:#fff; color:var(--night); padding:24px }
 .practice small, .context small { color:#545454 }
@@ -105,24 +124,34 @@
 .frame p { font-size:clamp(20px,1.75vw,26px) }
 .links { width:51%; height:38px; margin:auto; border:1px solid #fed128a1; border-top:0; border-radius:0 0 14px 14px; position:relative }
 .links::after { content:""; position:absolute; top:100%; height:30px; border-left:1px solid #fed128a1 }
-.context { margin:30px auto 18px; max-width:800px; text-align:left; display:grid; grid-template-columns:1fr auto; align-items:center; gap:24px; padding:32px; border-radius:var(--media) }
+.context { margin:30px auto 18px; max-width:800px; text-align:left; display:grid; grid-template-columns:1fr auto; align-items:center; gap:24px; min-height:174px; padding:32px; border-radius:var(--media) }
 .context h4 { margin-top:12px }
 .context p { margin-bottom:0 }
 .context-buttons { display:grid; gap:10px }
-.context-buttons .action:last-child { background:transparent; color:var(--night); border-color:#0006 }
-.context-buttons .action:last-child:hover { background:#fff4 }
+.context-buttons #save-context { background:transparent; color:var(--night); border-color:#0006 }
+.context-buttons #save-context:hover { background:#fff4 }
 .context small { color:#443602 }
+.context-buttons #save-context:focus-visible { outline-color:var(--night) }
+.context-buttons #recall[hidden] + #save-context { background:var(--night); color:white }
+.context-buttons button[aria-disabled=true] { cursor:default }
 .outro { margin:56px auto 0; text-wrap:balance; max-width:34em }
 #progress {
+  position:relative; isolation:isolate;
   background:linear-gradient(0deg,#090a0d 0%,transparent 68%),linear-gradient(90deg,#090a0df2,transparent 85%),url("assets/local/hero-pachinko.jpg") center 78% / cover #090a0d;
   background-size:cover,cover,100% auto;
   background-repeat:no-repeat;
   background-position:center,center,center top;
   padding:0;
 }
-#progress .wrap { min-height:clamp(880px,76vw,1140px); padding-block:clamp(72px,7vw,110px); display:flex; flex-direction:column }
+#progress .wrap { position:relative; min-height:clamp(880px,76vw,1140px); padding-block:clamp(72px,7vw,110px); display:flex; flex-direction:column }
+#progress h2 span { display:block }
 #progress h2 { max-width:11em; text-wrap:pretty }
 #progress p { max-width:24em; margin:24px 0 80px; color:#dedee0 }
+.progress-media, .progress-media video, .progress-media::after { position:absolute; inset:0; width:100%; height:100% }
+.progress-media { z-index:-1 }
+.progress-media video { object-fit:cover; object-position:center 35% }
+.progress-media::after { content:""; background:linear-gradient(0deg,#090a0d 0%,transparent 68%),linear-gradient(90deg,#090a0df2,transparent 85%) }
+#progress-video-toggle { position:absolute; right:0; top:24px }
 .stats { margin-top:auto; display:grid; gap:18px; grid-template-columns:repeat(3,1fr) }
 .stats > small { grid-column:1/-1; color:white }
 .stats article { background:linear-gradient(120deg,#37383bef,#17181bf5); border:1px solid var(--edge); display:flex; flex-direction:column; padding:clamp(22px,2vw,32px) }
@@ -139,6 +168,13 @@
 .levels span::before { content:""; height:14px; margin-bottom:8px; border-radius:3px; background:#ffffff24 }
 .levels span:nth-child(3)::before { background:repeating-linear-gradient(-45deg,#ffffff45 0 1px,#ffffff0d 1px 4px) }
 .latest { margin-top:auto; border-top:1px solid var(--edge); padding-top:16px; font-size:24px }
+@media (min-width:960px) {
+  #progress { background-position:center,center,center -5vw }
+  #progress .wrap { min-height:100svh; padding-block:clamp(30px,5svh,68px) }
+  #progress h2 { font-size:clamp(43px,min(5vw,7.8svh),76px) }
+  #progress p { margin:18px 0 clamp(24px,4svh,48px) }
+  .stats strong { margin-bottom:clamp(18px,3svh,32px) }
+}
 @media (max-width:959px) {
   .stage { grid-template-columns:minmax(0,1fr); gap:26px }
   .story { max-width:620px }
@@ -160,6 +196,10 @@
   .definition { padding:14px; bottom:72px; max-height:calc(100% - 88px) }
   .switch button, .definition .switch button { font-size:13px; padding:7px }
   .deck { padding:16px }
+  .recap .deck { min-height:338px }
+  .recap-safety { min-height:5em }
+  .watch-progress .switch { width:100% }
+  .watch-progress .switch button { flex:1 }
   .practice .bar { gap:12px }
   .deck h4 { margin:18px 0 }
   .practice { padding:14px }

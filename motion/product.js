@@ -5,6 +5,17 @@ const all = selector => [...document.querySelectorAll(selector)];
 const still = name => "assets/local/hero-" + name + ".jpg";
 const motion = () => !staticMode && !reducedMotion.matches;
 const effects = new WeakMap();
+const comparisonButton = ["Вспомнить", "Сравнить значения", "Сравнить нюансы"];
+const saveLabel = ["Сохранить контекст", "Сохранить новое значение", "Сохранить выражение"];
+const savedLabel = ["Контекст сохранён", "Значение сохранено", "Выражение сохранено"];
+const filmEnd = 109;
+const partial = 35;
+
+// Keep short Russian function words attached to the word that follows.
+function typeset(text) {
+  return text.replace(/\.$/, "").replace(/(?<![а-яё])(?:[ивксоу]|на|по|от|из|до|за|во|не|без|со) (?=[а-яё])/gi,
+    token => token.slice(0, -1) + "\u00a0");
+}
 
 function enter(node, duration = 300, delay = 0, transform = "translateY(12px)") {
   effects.get(node)?.cancel();
@@ -122,35 +133,45 @@ function present(offset, focus = false) {
   const item = eligible[position];
   get("#kind").textContent = item.kind;
   get("#counter").textContent = (position + 1) + " / " + eligible.length;
-  get("#line").textContent = item.phrase;
+  get("#line").textContent = typeset(item.phrase);
   get("#interpretation").hidden = true;
   get("#interpretation").textContent = "";
   get("#judgment").hidden = true;
   explain.hidden = false;
-  if (offset) enter(deck, 280, 0, "translateX(" + Math.sign(offset) * 20 + "px) rotate(1deg)");
+  if (offset) enter(deck, 280, 0, "translateX(" + Math.sign(offset) * 12 + "px)");
   if (focus) explain.focus({ preventScroll: true });
 }
 function filterMoments(through) {
   eligible = moments.filter(item => Math.max(item.occurrenceTime, item.safeExplanationTime) <= through);
   position = 0;
-  get("#recap-note").textContent = "«Упустил» добавит выражение в коллекцию";
+  const complete = through === filmEnd;
+  get(".watch-progress progress").value = through;
+  get("#watch-label").textContent = `Просмотрено ${through} из ${filmEnd} мин`;
+  get("#watch-percent").textContent = Math.round(100 * through / filmEnd) + "%";
+  get("#safety-status").textContent = complete ? "Весь сюжет открыт" : typeset("Защита от спойлеров");
+  get("#safety-detail").textContent = typeset(complete
+    ? "Доступен разбор всего фильма"
+    : "Разбор доступен только в пределах просмотренного");
+  get("#safety-detail").append(" · " + eligible.length + " материала");
+  get("#recap-note").textContent = "";
   present(0);
 }
-filterMoments(35);
+filterMoments(partial);
 switches(".recap .switch", index => {
-  filterMoments(index ? 109 : 35);
+  filterMoments(index ? filmEnd : partial);
   if (!index) {
-    if (current.safeExplanationTime > 35) practice(moments[0]);
+    if (current.safeExplanationTime > partial) practice(moments[0]);
     get("#practice-note").textContent = "Повторов за сеанс · " + repetitions;
     if (get(".latest div").textContent === moments[3].phrase) get(".latest div").textContent = pickup.phrase;
   }
   updateTotal();
 });
 explain.onclick = () => {
-  get("#interpretation").textContent = eligible[position].meaning;
+  get("#interpretation").textContent = typeset(eligible[position].meaning);
   get("#interpretation").hidden = false;
   explain.hidden = true;
   get("#judgment").hidden = false;
+  get("#recap-note").textContent = "";
   get("#judgment button").focus({ preventScroll: true });
 };
 all("#judgment button").forEach((button, index) => {
@@ -188,12 +209,12 @@ const reverse = get("#reverse");
 function practice(item) {
   current = item;
   updateTotal();
-  get("#word").textContent = item.phrase;
+  get("#word").textContent = typeset(item.phrase);
   get(".practice-shot").style.backgroundImage = "url(" + still(item.image) + ")";
   get("#question").hidden = flip.hidden = false;
   reverse.hidden = true;
-  reverse.querySelector("p").textContent = item.meaning;
-  reverse.querySelector("[lang]").textContent = item.example;
+  reverse.querySelector("p").textContent = typeset(item.meaning);
+  reverse.querySelector("[lang]").textContent = typeset(item.example);
 }
 function nextCard() {
   const queue = reviewQueue();
@@ -222,7 +243,7 @@ all(".ratings button").forEach(button => {
   };
 });
 
-const previousRide = ["coda", "I'll <mark>pick</mark> you <mark>up</mark> at eight."];
+const previousRide = ["coda", "I'll <mark>pick</mark> you <mark>up</mark> at eight"];
 const cases = [
   {
     old: previousRide, now: ["shrinking", "Can you <mark>pick</mark> me <mark>up</mark> after work?"],
@@ -230,12 +251,12 @@ const cases = [
     comparison: "В первой сцене герой предлагает заехать в восемь. Во второй его просят забрать кого-то после работы."
   },
   {
-    old: previousRide, now: ["fly-me-to-the-moon", "I <mark>picked up</mark> some Spanish in Mexico."],
-    item: { phrase: "Pick up", image: "fly-me-to-the-moon", meaning: "Освоить постепенно. Герой немного выучил испанский в Мексике.", example: "I picked up some Spanish in Mexico." },
+    old: previousRide, now: ["fly-me-to-the-moon", "I <mark>picked up</mark> some Spanish in Mexico"],
+    item: { phrase: "Pick up", image: "fly-me-to-the-moon", meaning: "Освоить постепенно. Герой немного выучил испанский в Мексике.", example: "I picked up some Spanish in Mexico" },
     comparison: "Раньше pick up означало «забрать на машине». Здесь речь о языке, который герой освоил в общении."
   },
   {
-    old: ["ted-lasso", "I'll take a <mark>rain check</mark>."],
+    old: ["ted-lasso", "I'll take a <mark>rain check</mark>"],
     now: ["bad-sisters", "Can we <mark>put</mark> it <mark>off</mark> until next week?"],
     item: { phrase: "Put off", image: "bad-sisters", meaning: "Перенести дело или событие на более поздний срок.", example: "Can we put it off until next week?" },
     comparison: "Take a rain check — вежливо отклонить приглашение сейчас. Put off — отложить дело. В этой сцене предлагают перенести его на следующую неделю."
@@ -312,12 +333,12 @@ const recall = get("#recall");
 const saveContext = get("#save-context");
 let active = 0;
 let recalled = false;
-function updateContexts() {
+function updateContextActions() {
   const stored = saved.has(active);
-  saveContext.textContent = stored ? "✓ Контекст сохранён" : "Сохранить контекст";
+  saveContext.hidden = active === 0 && !recalled;
+  saveContext.textContent = stored ? "✓ " + savedLabel[active] : saveLabel[active];
   saveContext.setAttribute("aria-disabled", String(stored));
-  const count = [...saved].filter(i => cases[i].old === cases[active].old).length;
-  get("#contexts").textContent = count ? "Сохранено новых контекстов · " + count : "Новый контекст";
+  recall.hidden = active === 0 && recalled;
 }
 function memory(index) {
   active = index;
@@ -326,12 +347,18 @@ function memory(index) {
   replaceFrame(frames[0], data.old);
   replaceFrame(frames[1], data.now);
   get(".context h4").textContent = data.item.phrase;
-  get("#sense").textContent = index ? data.item.meaning : "Помнишь значение этого выражения?";
+  get("#sense").textContent = index ? typeset(data.item.meaning) : "Помнишь значение этого выражения?";
   get("#contrast").hidden = true;
   get("#contrast").textContent = "";
-  recall.textContent = index ? "Сравнить" : "Вспомнить";
-  recall.setAttribute("aria-expanded", "false");
-  updateContexts();
+  recall.textContent = comparisonButton[index];
+  if (index) {
+    recall.setAttribute("aria-expanded", "false");
+    recall.setAttribute("aria-controls", "contrast");
+  } else {
+    recall.removeAttribute("aria-expanded");
+    recall.removeAttribute("aria-controls");
+  }
+  updateContextActions();
   if (motion()) {
     enter(get(".links"), 350, 400);
     enter(get(".context-copy"), 250, 550);
@@ -340,23 +367,34 @@ function memory(index) {
 switches("#memory .switch", memory);
 memory(0);
 recall.onclick = () => {
-  if (active === 0 && !recalled) {
+  if (active === 0) {
     recalled = true;
-    get("#sense").textContent = cases[active].item.meaning;
-    recall.textContent = "Сравнить";
+    get("#sense").textContent = typeset(cases[active].item.meaning);
+    updateContextActions();
+    saveContext.focus({ preventScroll: true });
     return;
   }
   const contrast = get("#contrast");
+  const card = get(".context");
+  const before = card.offsetHeight;
+  effects.get(card)?.cancel();
   contrast.hidden = !contrast.hidden;
-  contrast.textContent = contrast.hidden ? "" : cases[active].comparison;
-  recall.textContent = contrast.hidden ? "Сравнить" : "Скрыть сравнение";
+  contrast.textContent = contrast.hidden ? "" : typeset(cases[active].comparison);
+  recall.textContent = contrast.hidden ? comparisonButton[active] : "Скрыть сравнение";
   recall.setAttribute("aria-expanded", String(!contrast.hidden));
+  if (motion()) {
+    const after = card.offsetHeight;
+    effects.set(card, card.animate([
+      { height: before + "px", overflow: "clip" },
+      { height: after + "px", overflow: "clip" }
+    ], { duration: 230, easing: "ease-out" }));
+  }
 };
 saveContext.onclick = () => {
-  if (saved.has(active)) return;
+  if (saveContext.hidden || saved.has(active)) return;
   saved.add(active);
   save(cases[active].item);
-  updateContexts();
+  updateContextActions();
 };
 
 if (!staticMode) {
@@ -369,15 +407,58 @@ if (!staticMode) {
   onEntry([term], .5, () => {
     if (definition.hidden) term.classList.add("pulse");
   });
-  onEntry([get(".stats")], .15, () => {
-    all(".stats article").forEach((card, i) => enter(card, 500, i * 100));
-    all(".bars i").forEach(bar => enter(bar, 800, 200, "scaleY(0)"));
-  });
-  onEntry([get("#progress h2")], .2, node => {
-    enter(node, 700);
+  onEntry([get("#progress h2")], .2, () => {
+    all("#progress h2 span").forEach((line, i) => enter(line, 520, i * 90));
     enter(get("#progress p"), 450, 180);
+    enter(get(".stats > small"), 400, 480);
+    all(".stats article").forEach((card, i) => enter(card, 500, 550 + i * 100));
+    enter(get(".levels"), 800, 1150);
+    enter(get(".latest"), 700, 1250);
+    all(".bars i").forEach(bar => enter(bar, 800, 1050, "scaleY(0)"));
   });
   get(".profile details").ontoggle = event => {
     if (event.target.open) enter(get(".scales"), 320);
   };
+}
+
+// An optional local data-src enables muted background video on supported devices.
+const video = get(".progress-media video");
+const playback = get("#progress-video-toggle");
+if (video.dataset.src && !staticMode && "IntersectionObserver" in window) {
+  let visible = false;
+  let manuallyPaused = false;
+  let revision = 0;
+  async function syncPlayback() {
+    const attempt = ++revision;
+    if (!motion() || !visible || document.hidden || manuallyPaused) {
+      video.pause();
+      if (!motion()) {
+        video.parentElement.hidden = true;
+        playback.hidden = true;
+      }
+      return;
+    }
+    if (!video.src) video.src = video.dataset.src;
+    try {
+      await video.play();
+      if (attempt !== revision) return;
+      video.parentElement.hidden = false;
+      playback.hidden = false;
+    } catch {
+      if (attempt !== revision) return;
+      video.parentElement.hidden = true;
+      playback.hidden = true;
+    }
+  }
+  playback.onclick = () => {
+    manuallyPaused = !manuallyPaused;
+    playback.textContent = manuallyPaused ? "Воспроизвести фон" : "Пауза";
+    syncPlayback();
+  };
+  document.addEventListener("visibilitychange", syncPlayback);
+  reducedMotion.addEventListener("change", syncPlayback);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPlayback();
+  }).observe(get("#progress"));
 }
