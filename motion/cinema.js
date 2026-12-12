@@ -1,0 +1,32 @@
+import { staticMode, reducedMotion } from "./shared.js";
+import { silverScratch } from "./scene.js";
+
+document.documentElement.classList.toggle("static", staticMode);
+const dialog = document.querySelector("dialog");
+for (const button of document.querySelectorAll("[data-beta]")) {
+  button.addEventListener("click", () => dialog.showModal());
+  button.classList.add("ready");
+}
+silverScratch();
+
+if (!staticMode && !reducedMotion.matches && Element.prototype.animate) {
+  const entrance = [];
+  function enter(selector, delay, duration, from = { transform: "translateY(12px)" }, stagger = 0) {
+    document.querySelectorAll(selector).forEach((el, i) => {
+      const final = { opacity: 1 };
+      if (from.clipPath) final.clipPath = "inset(-5% round 0px)";
+      entrance.push(el.animate([{ opacity: 0, ...from }, final], {
+        duration, delay: delay + i * stagger, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards"
+      }));
+    });
+  }
+  enter("nav", 0, 300);
+  enter("h1 span", 100, 370, { transform: "translateY(26%)", clipPath: "inset(-10% -5% 90%)" }, 60);
+  enter(".portrait", 200, 700, { clipPath: "inset(0 0 100% round 24px)" });
+  enter(".intro p, .actions", 400, 450);
+  enter(".cue", 650, 400);
+  enter("#benefits", 850, 350);
+  const cancel = () => entrance.forEach(effect => effect.cancel());
+  reducedMotion.addEventListener("change", cancel, { once: true });
+  document.addEventListener("focusin", cancel, { once: true });
+}

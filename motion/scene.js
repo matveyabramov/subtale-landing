@@ -1,4 +1,4 @@
-import { clamp, reducedMotion } from "./shared.js";
+import { clamp, reducedMotion, staticMode, onEntry } from "./shared.js";
 
 export function silverScratch() {
   const scene = document.querySelector(".scene");
@@ -6,7 +6,10 @@ export function silverScratch() {
   const image = foil.querySelector("img");
   const answer = foil.querySelector(".scratch-answer");
   const status = scene.querySelector(".scratch-status");
-  const feedback = answer.querySelector(".scratch-feedback");
+  const result = answer.querySelector(".scratch-result");
+  const correctMarker = scene.querySelector(".correct-marker");
+  const correctChoice = correctMarker.closest("label").querySelector("input");
+
   const button = scene.querySelector(".show-explanation");
   const buttonLabel = button.querySelector("span");
   const choices = [...scene.querySelectorAll('input[name="scene-choice"]')];
@@ -43,14 +46,13 @@ export function silverScratch() {
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    const gradient = context.createLinearGradient(0, 0, width * .42, height);
+    [[0, "#a5a5a5"], [.26, "#c7c7c7"], [.48, "#d7d7d7"], [.68, "#bdbdbd"], [1, "#a7a7a7"]]
+      .forEach(([stop, color]) => gradient.addColorStop(stop, color));
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, width, height);
     if (image.complete && image.naturalWidth) context.drawImage(image, 0, 0, width, height);
-    else {
-      const gradient = context.createLinearGradient(0, 0, width * .42, height);
-      [[0, "#a5a5a5"], [.26, "#c7c7c7"], [.48, "#d7d7d7"], [.68, "#bdbdbd"], [1, "#a7a7a7"]]
-        .forEach(([stop, color]) => gradient.addColorStop(stop, color));
-      context.fillStyle = gradient;
-      context.fillRect(0, 0, width, height);
-    }
+    foil.classList.add("has-canvas");
     removed = 0;
     cells = new Uint8Array(cols * rows);
     for (let row = 0; row < rows; row++) {
@@ -75,7 +77,7 @@ export function silverScratch() {
   }
 
   function fleck(x, y) {
-    if (reducedMotion.matches || flecks.childElementCount >= 55 || !flecks.animate) return;
+    if (staticMode || reducedMotion.matches || flecks.childElementCount >= 55 || !flecks.animate) return;
     const particle = document.createElement("i");
     particle.className = "scratch-fleck";
     particle.style.left = x + "px";
@@ -102,11 +104,11 @@ export function silverScratch() {
       }
     }
     if (removed) foil.classList.add("is-scratched");
-    if (removed / cells.length > .54) reveal();
+    if (removed / cells.length >= .60) reveal();
   }
 
   function move(event) {
-    if (open || (pointerId !== event.pointerId && !(event.pointerType === "mouse" && event.buttons === 0))) return;
+    if (open || pointerId !== event.pointerId) return;
     if (!cells) drawCover();
     if (!cells) return;
     const rect = canvas.getBoundingClientRect();
@@ -133,10 +135,12 @@ export function silverScratch() {
     answer.setAttribute("aria-hidden", "false");
     button.setAttribute("aria-expanded", "true");
     buttonLabel.textContent = "Попробовать ещё раз";
-    const choice = choices.find(input => input.checked);
-    feedback.textContent = !choice ? "" : choice.value === "irony"
-      ? "Верно — это ирония." : "Здесь герой говорит с иронией, а не восхищается.";
-    status.textContent = feedback.textContent || answer.querySelector("h3").textContent;
+    const selected = choices.find(input => input.checked);
+    result.textContent = selected === correctChoice ? "Верно" :
+      selected ? "Неверно" : "Верный вариант отмечен";
+    correctMarker.hidden = false;
+    const correctText = correctChoice.labels[0].querySelector(".choice-text").textContent;
+    status.textContent = [result.textContent, "Верный вариант: " + correctText, answer.querySelector(".meaning-text").textContent.trim()].join(". ");
     choices.forEach(input => { input.disabled = true; });
     flecks.replaceChildren();
   }
@@ -148,15 +152,15 @@ export function silverScratch() {
     answer.setAttribute("aria-hidden", "true");
     button.setAttribute("aria-expanded", "false");
     buttonLabel.textContent = "Показать объяснение";
-    feedback.textContent = status.textContent = "";
+    status.textContent = "";
+    result.textContent = "Верный вариант отмечен";
+    correctMarker.hidden = true;
     choices.forEach(input => { input.checked = false; input.disabled = false; });
     mask.fill(0);
-    cells = undefined;
+    drawCover();
     flecks.replaceChildren();
   }
 
-  answer.setAttribute("aria-hidden", "true");
-  answer.hidden = false;
   scene.classList.add("scratch-ready");
   button.disabled = false;
   reset();
@@ -164,7 +168,18 @@ export function silverScratch() {
   if (!context) return;
 
   foil.append(canvas, flecks);
-  const resize = new ResizeObserver(() => { if (cells) drawCover(); });
+  drawCover();
+  image.addEventListener("load", drawCover);
+  if (!staticMode) onEntry([foil], .3, () => {
+    if (!foil.classList.contains("used")) foil.classList.add("hint");
+  });
+  const dismiss = () => {
+    foil.classList.remove("hint");
+    foil.classList.add("used");
+  };
+  scene.addEventListener("pointerdown", dismiss, { once: true });
+  scene.addEventListener("keydown", dismiss, { once: true });
+  const resize = new ResizeObserver(drawCover);
   resize.observe(foil);
   canvas.addEventListener("pointerdown", event => {
     if (open || pointerId !== undefined || (event.pointerType === "mouse" && event.button !== 0)) return;
@@ -177,7 +192,5 @@ export function silverScratch() {
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) canvas.addEventListener(name, event => {
     if (event.pointerId === pointerId) endStroke();
   });
-  canvas.addEventListener("pointerleave", () => { if (pointerId === undefined) previous = null; });
-  addEventListener("scroll", () => { if (pointerId === undefined) previous = null; }, { passive: true });
   reducedMotion.addEventListener("change", () => flecks.replaceChildren());
 }

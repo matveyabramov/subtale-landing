@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SUBTALE · Компоненты</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="foundation.css">
+  <style>
+    main.wrap { max-width: 1140px; padding: 48px 0 }
+    header, .row, .palette { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+    header { margin-bottom: 48px }
+    h1 { font-size: clamp(32px,5vw,70px) }
+    h2 { font-size: 30px; margin-bottom: 24px }
+    .row { padding: 14px 0; border-top: 1px solid var(--edge); font-size: 14px; color: var(--muted) }
+    .row span:first-child { flex: 1 }
+    .row .action { width: 35%; pointer-events: none; font-size: 14px; min-height: 46px; padding: 10px 6px }
+    .palette { margin-top: 28px; gap: 0 }
+    .palette span { flex: 1; padding: 16px 8px; text-align: center; border: 1px solid var(--edge); font: 13px monospace }
+    .widget { border-radius: var(--media); padding: 28px; background: radial-gradient(ellipse at top left,#424348,#191a1c 75%) }
+    small, figcaption { color: #ceced2; font-size: 14px }
+    figure { margin: 0; font-variant-numeric: tabular-nums }
+    output { display: block; font-size: 58px; letter-spacing: -.06em; line-height: 1.15; margin: 10px 0 }
+    .plot { display: flex; justify-content: space-around; background: repeating-linear-gradient(#ffffff16 0 1px, transparent 1px 40px); margin-top: 16px }
+    .plot div { display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 7px; font-size: 14px }
+    .plot i { width: 68px; border-radius: 7px 7px 0 0; background: repeating-linear-gradient(-45deg,#777 0 1px,#38393a 1px 4px) }
+    .plot div:last-child i { background: var(--yellow) }
+    .paper { margin-top: 20px; padding: 20px; border-radius: var(--media); background: linear-gradient(130deg,#98989a,var(--paper)) }
+    .paper .panel { padding: 18px; font-size: 20px }
+    .tag { background: #ffffff19; border-radius: var(--chip); padding: 5px 9px; font-size: 13px }
+    .paper p { margin-top: 12px; font-size: 16px; color: #ccc }
+    @media(max-width:540px) {
+      .row { flex-wrap: wrap }
+      .row span:first-child { flex-basis: 100% }
+      .row .action { width: 47%; font-size: 12px }
+      .palette span { font-size: 11px }
+      header { flex-wrap: wrap }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header><h1>Язык SUBTALE</h1><a class="action compact secondary" href="./">К первому экрану ↗</a></header>
+    <div class="split">
+      <section>
+        <h2>Действия</h2>
+        <div id="states"></div>
+        <div class="palette"><span>#0D0E10</span><span style="background:#353537">#353537</span><span class="paper-tone" style="background:var(--paper);color:black">#F2F1EE</span><span style="background:var(--yellow);color:black">#FED128</span></div>
+      </section>
+      <section>
+        <figure class="panel widget">
+          <figcaption>Пример статистики · Фильмы уровня B2</figcaption>
+          <output></output>
+          Подсказок за час
+          <div class="plot"></div>
+        </figure>
+        <div class="paper">
+          <div class="panel">
+            <div class="row" style="padding:0;border:0"><div class="tag">Пример перевода</div><button class="circle" aria-label="Свернуть перевод" aria-expanded="true" aria-controls="translation">−</button></div>
+            <div lang="en">Take a <mark>rain check</mark></div>
+            <p id="translation">Вежливо отложить предложение на другой раз.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const states = { normal: "Обычное", hover: "Наведение", focus: "Фокус", active: "Нажатие", disabled: "Недоступно" };
+    for (const [state, label] of Object.entries(states)) {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = '<span>' + label + '</span>';
+      for (const style of ["", "secondary"]) {
+        const sample = document.createElement("button");
+        sample.disabled = state === "disabled";
+        sample.className = ["action", style, state].join(" ");
+        sample.textContent = style ? "Попробовать ↓" : "Записаться ↗";
+        row.append(sample);
+      }
+      row.inert = true;
+      document.querySelector("#states").append(row);
+    }
+    const views = [["Предыдущий",22],["Текущий",9]];
+    document.querySelector("output").textContent = views.map(([,value]) => value).join(" → ");
+    for (const [label, value] of views) {
+      const bar = document.createElement("div");
+      bar.innerHTML = value + '<i style="height:' + value * 5 + 'px"></i>' + label;
+      document.querySelector(".plot").append(bar);
+    }
+    document.querySelector(".circle").onclick = function () {
+      const text = document.querySelector("#translation");
+      text.hidden = !text.hidden;
+      this.textContent = text.hidden ? "+" : "−";
+      this.setAttribute("aria-expanded", !text.hidden);
+      this.setAttribute("aria-label", text.hidden ? "Показать перевод" : "Свернуть перевод");
+    };
+  </script>
+</body>
+</html>

@@ -3,376 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Subtale — английский из кино</title>
+  <title>SUBTALE — английский из кино</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="landing.css">
-  <script src="navigation.js" defer></script>
-  <script type="module" src="motion/index.js"></script>
-  <link rel="stylesheet" href="motion.css">
-  <noscript>
-    <style>
-      .foil { height: auto; }
-      .foil > img, .scratch-instruction, .show-explanation { display: none; }
-      .scratch-answer[hidden] { display: grid; }
-    </style>
-  </noscript>
+  <link rel="preload" href="wireframe/fonts/Inter-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="foundation.css">
+  <link rel="stylesheet" href="cinema.css">
+  <script type="module" src="motion/cinema.js"></script>
 </head>
 <body>
   <main>
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-inner layout">
-        <div class="collage" aria-hidden="true">
-          <div class="collage-lane collage-lane--left">
-            <div class="collage-still severance">
-              <img src="assets/local/hero-severance-static.png" alt="">
-              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-            </div>
-            <div class="collage-still ted-lasso">
-              <img src="assets/local/hero-ted-lasso-static.png" alt="">
-              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-            </div>
-            <div class="collage-still the-studio">
-              <img src="assets/local/hero-the-studio-static.png" alt="">
-              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-            </div>
-            <div class="collage-still shrinking">
-              <img src="assets/local/hero-shrinking-static.png" alt="">
-              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-            </div>
+    <section class="hero wrap" id="top" aria-labelledby="headline">
+      <nav aria-label="Основная навигация">
+        <a href="#top"><img class="logo" src="assets/graphics/subtale-wordmark.svg" alt="SUBTALE"></a>
+        <a href="#benefits">О сервисе</a>
+        <a href="#example">Примеры</a>
+        <button class="action compact" data-beta>Записаться на&nbsp;бета-тест <svg><use href="#arrow"/></svg></button>
+      </nav>
+      <div class="split intro">
+        <div class="intro-copy">
+          <h1 id="headline"><span>Кино в&nbsp;оригинале</span> <span>становится ближе</span></h1>
+          <p>SUBTALE помогает понимать живую речь, замечать скрытые смыслы и&nbsp;использовать выражения из&nbsp;кино в&nbsp;повседневном общении</p>
+          <div class="actions">
+            <button class="action" data-beta>Записаться на&nbsp;бета-тест <svg><use href="#arrow"/></svg></button>
+            <a class="action secondary" href="#example">Попробовать на&nbsp;примере <svg class="down"><use href="#arrow"/></svg></a>
           </div>
-          <div class="collage-lane collage-lane--right">
-            <div class="collage-still pachinko">
-              <img src="assets/local/hero-pachinko-static.png" alt="">
-              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-            </div>
-            <div class="collage-still bad-sisters">
-              <img src="assets/local/hero-bad-sisters-static.png" alt="">
-              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-            </div>
-            <div class="collage-still fly-me-to-the-moon">
-              <img src="assets/local/hero-fly-me-to-the-moon-static.png" alt="">
-              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-            </div>
-            <div class="collage-still coda">
-              <img src="assets/local/hero-coda-static.png" alt="">
-              <img class="collage-corner" src="assets/graphics/hero-pixel-corner.svg" width="56" height="42" alt="">
-            </div>
-          </div>
-          <img class="hero-veil" src="assets/graphics/hero-contrast-veil.svg" alt="">
+          <noscript>SUBTALE в&nbsp;разработке. Запись пока закрыта</noscript>
         </div>
-
-        <header class="hero-header">
-          <nav class="site-nav glass" aria-label="Навигация по странице">
-            <a class="site-logo" href="#top" aria-label="Subtale">subtale*</a>
-            <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav-links">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M2 5h20v3H2zM2 11h16v3H2zM2 17h20v3H2z"/>
-              </svg>
-            </button>
-            <ul class="site-nav-links" id="site-nav-links">
-              <li><a href="#examples">Примеры</a></li>
-              <li><a href="#comparison">Сравнение</a></li>
-              <li><a href="#faq">Вопросы</a></li>
-            </ul>
-          </nav>
+        <div class="still portrait">
+          <a class="cue panel" href="#example" aria-label="Разобрать пример реплики I'll take a rain check">
+            <div><small><svg><use href="#captions"/></svg>Условная реплика</small>
+              <div lang="en">I'll take a&nbsp;<mark>rain&nbsp;check</mark></div>
+            </div>
+            <span class="circle"><svg class="down"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <ul id="benefits">
+        <li><svg><use href="#captions"/></svg><div><h2>Во&nbsp;время фильма</h2><span class="benefit-description">Подсказки к&nbsp;репликам без&nbsp;отрыва от&nbsp;сюжета</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5z"/></svg><div><h2>После титров</h2>Выражения, шутки и&nbsp;отсылки, которые могли пройти мимо</div></li>
+        <li><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><div><h2>От&nbsp;фильма к&nbsp;фильму</h2>Накопление языкового опыта и&nbsp;закрепление новых выражений</div></li>
+      </ul>
+    </section>
+    <section id="example" class="scene paper" aria-labelledby="title">
+      <div class="wrap">
+        <header>
+          <h2 id="title">Знакомые слова.<br>Незнакомые смыслы</h2>
         </header>
-
-        <h1 id="hero-title">Смотри кино <span class="keep-together">на английском</span><br> <span class="keep-together">так&nbsp;же комфортно,</span> <span class="hero-ending">как на русском</span></h1>
-
-        <div class="hero-features">
-          <article class="hero-feature glass">
-            <div class="feature-icon feature-icon--dialogue"><img src="assets/graphics/hero-dialogue.svg" width="32" height="32" alt=""></div>
-            <div>
-              <h2>Во время фильма</h2>
-              <p>Получай подсказки к репликам или отмечай интересные моменты на потом</p>
-            </div>
-          </article>
-          <article class="hero-feature glass">
-            <div class="feature-icon"><img src="assets/graphics/hero-bookmark.svg" width="32" height="32" alt=""></div>
-            <div>
-              <h2>После фильма</h2>
-              <p>Открывай пропущенные смыслы, разбирай сцены и пополняй свой словарный запас.</p>
-            </div>
-          </article>
-        </div>
-
-        <a class="signup signup-hero" href="#beta">
-          Записаться на бета-тест
-          <svg class="signup-arrow" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
-            <rect width="54" height="54" rx="6" fill="black"/>
-            <path d="M21.4256 34L20 32.5763L30.6005 21.9713H22.4125L22.4308 20H34V31.5724H32.0078L32.0261 23.395L21.4256 34Z" fill="#FED128"/>
-          </svg>
-        </a>
-      </div>
-    </section>
-
-    <section class="scene layout" id="examples" aria-labelledby="scene-title">
-      <div class="section-lead split">
-        <h2 id="scene-title" class="section-title">Понимай больше, чем<br> написано <span class="keep-together">в субтитрах</span></h2>
-        <p>Посмотри на сцену и попробуй угадать смысл реплики. Сотри покрытие или сразу открой объяснение.</p>
-      </div>
-
-      <div class="split scene-demo">
-        <figure class="scene-shot">
-          <img class="scene-image" src="assets/local/scene-cake.jpg" width="927" height="590" alt="Двое мужчин за столом. Перед ними тарелка с крошками торта.">
-          <figcaption class="scene-caption">
-            <p>Сэм с важным видом указывает на крошки. Друг усмехается.</p>
-            <p class="scene-quote" lang="en">“All right, <mark>Sherlock</mark>.”</p>
-          </figcaption>
-          <img class="scene-corners" src="assets/graphics/scene-corners.svg" width="927" height="590" alt="">
-        </figure>
-
-        <div class="scene-panels">
-          <div class="scene-options">
-            <p class="panel-label">Твоя версия · по желанию</p>
-            <h3 id="scene-question">Что герой имеет в виду?</h3>
-            <ul class="choices" role="radiogroup" aria-labelledby="scene-question">
-              <li class="choice">
-                <label><input class="visually-hidden" type="radio" name="scene-choice" value="admiration" checked disabled>Он восхищён догадкой Сэма</label>
-              </li>
-              <li class="choice">
-                <label><input class="visually-hidden" type="radio" name="scene-choice" value="irony" disabled>Он дружески подкалывает Сэма</label>
-              </li>
-            </ul>
+        <div class="split exercise">
+          <div class="still coffee">
+            <small>Условная реплика</small>
+            <p lang="en">I'll take a&nbsp;<mark>rain&nbsp;check</mark></p>
           </div>
-          <div class="scene-review">
-            <p class="panel-label">Разбор</p>
+          <div class="quiz">
+            <p>Посмотри на&nbsp;сцену, выбери своё понимание реплики и&nbsp;открой объяснение</p>
+
+            <fieldset autocomplete="off">
+              <legend>Что&nbsp;герой имеет в&nbsp;виду?</legend>
+              <label><input type="radio" name="scene-choice" autocomplete="off" value="weather">Он хочет проверить погоду</label>
+              <label><input type="radio" name="scene-choice" autocomplete="off" value="later"><span class="choice-text">Он вежливо переносит предложение на&nbsp;другой раз</span><span class="correct-marker" hidden><svg aria-hidden="true"><use href="#check"/></svg><span class="sr">Верный вариант</span></span></label>
+              <label><input type="radio" name="scene-choice" autocomplete="off" value="never">Он окончательно отказывается</label>
+            </fieldset>
             <div class="foil">
-              <img src="assets/graphics/scene-foil.svg" width="413" height="185" alt="">
-              <p class="scratch-instruction" aria-hidden="true">Сотри, чтобы узнать смысл</p>
-              <div class="scratch-answer" id="scene-answer" hidden>
-                <p class="scratch-label">Ирония и культурная отсылка</p>
-                <h3>«Ну конечно, Шерлок»</h3>
-                <p>Друг сравнивает Сэма с Шерлоком Холмсом. Крошки и так выдали, кто съел торт, поэтому он иронично хвалит очевидную догадку.</p>
-                <p>Это дружеская подколка, а не восхищение.</p>
-                <p class="scratch-feedback"></p>
+              <img class="foil-image" src="assets/graphics/scene-foil.svg" alt="">
+              <div class="scratch-answer" id="meaning" aria-hidden="true">
+                <div class="scratch-result">Верный вариант отмечен</div>
+                <h3 lang="en">Take a&nbsp;rain&nbsp;check</h3>
+                <div class="meaning-text">Вежливо отказаться сейчас, оставив возможность принять предложение позже. В&nbsp;этой ситуации герой не&nbsp;отвергает приглашение окончательно</div>
               </div>
+              <span class="instruction" aria-hidden="true"><span>Сотри меня</span></span>
             </div>
-            <p class="visually-hidden scratch-status" role="status"></p>
-            <button class="show-explanation" type="button" aria-controls="scene-answer" aria-expanded="false" disabled>
-              <span>Показать объяснение</span>
-              <img src="assets/graphics/scene-arrow.svg" width="14" height="18" alt="">
-            </button>
+            <span class="sr scratch-status" role="status"></span>
+            <button class="action show-explanation" aria-controls="meaning" aria-expanded="false" disabled><span>Показать объяснение</span><svg><use href="#arrow"/></svg></button>
+            <noscript>
+              <details class="scratch-fallback">
+                <summary>Показать объяснение</summary>
+                <p><strong lang="en">Take a&nbsp;rain&nbsp;check</strong></p>
+                <p>Вежливо отказаться сейчас, оставив возможность принять предложение позже. В&nbsp;этой ситуации герой не&nbsp;отвергает приглашение окончательно</p>
+              </details>
+            </noscript>
           </div>
         </div>
+        <p class="closing">SUBTALE помогает замечать смыслы, которые могли остаться за&nbsp;пределами перевода</p>
       </div>
-    </section>
-
-    <section class="journey layout" aria-labelledby="journey-title">
-      <h2 id="journey-title" class="section-title">Английский <span class="keep-together">из кино —</span><br> в твоих разговорах</h2>
-      <ol class="journey-steps">
-        <li class="journey-step">
-          <div class="step-description">
-            <div class="step-index" aria-hidden="true">[01]<img src="assets/graphics/journey-dialogue.svg" width="36" height="36" alt=""></div>
-            <div>
-              <h3>Смотри в своём темпе</h3>
-              <p>Открой подсказку к непонятной реплике или отметь интересный момент, чтобы вернуться к нему после фильма</p>
-            </div>
-          </div>
-          <div class="mockup-stage">
-            <div class="mockup player">
-              <div class="mockup-header"><b>subtale*</b><span>Во время фильма</span></div>
-              <div class="player-picture">
-                <img class="player-still" src="assets/local/scene-cake.jpg" width="748" height="248" alt="">
-                <img class="player-corner" src="assets/graphics/player-corner.svg" width="24" height="24" alt="">
-                <p class="player-subtitle" lang="en">All right, <mark>Sherlock</mark>.</p>
-                <div class="player-hint">
-                  <p>Подсказка к реплике</p>
-                  <p>«Шерлок» — дружеская подколка</p>
-                  <p>Закрыть подсказку ×</p>
-                </div>
-              </div>
-              <div class="player-controls">
-                <div class="timeline" aria-hidden="true"><img src="assets/graphics/timeline-marker.svg" width="18" height="18" alt=""></div>
-                <div class="control-labels">
-                  <span class="timecode">Ⅱ   00:18 / 00:32</span>
-                  <span class="moment-tag"><img src="assets/graphics/saved-moment.svg" width="15" height="15" alt="">Момент отмечен</span>
-                </div>
-              </div>
-              <img class="mockup-corner" src="assets/graphics/mockup-corner.svg" width="36" height="36" alt="">
-            </div>
-          </div>
-        </li>
-
-        <li class="journey-step">
-          <div class="step-description">
-            <div class="step-index" aria-hidden="true">[02]<img src="assets/graphics/journey-bookmark.svg" width="36" height="36" alt=""></div>
-            <div>
-              <h3>Возвращайся к интересным сценам</h3>
-              <p>После титров можно будет разобрать отмеченные реплики и открыть шутки, намёки и отсылки, которые могли пройти мимо</p>
-            </div>
-          </div>
-          <div class="mockup-stage">
-            <div class="mockup mockup-inset">
-              <div class="mockup-header"><b>subtale*</b><span>После фильма</span></div>
-              <p class="mockup-title">Твои моменты</p>
-              <div class="saved-scene">
-                <div class="saved-thumbnail">
-                  <img class="thumbnail-photo" src="assets/local/scene-cake.jpg" width="270" height="156" alt="">
-                  <img class="thumbnail-corner" src="assets/graphics/thumbnail-corner.svg" width="21" height="21" alt="">
-                </div>
-                <div>
-                  <p class="moment-tag"><img src="assets/graphics/marked-scene.svg" width="15" height="15" alt="">Отмечено во время фильма</p>
-                  <p class="saved-quote" lang="en">All right, Sherlock.</p>
-                  <p class="saved-explanation">Друг сравнивает Сэма с детективом: крошки и так выдали, кто съел торт.</p>
-                </div>
-              </div>
-              <div class="review-caption">
-                <p>Что могло пройти мимо</p>
-                <p>Шутки, намёки и отсылки — в отдельном разборе сцен.</p>
-              </div>
-              <img class="mockup-corner" src="assets/graphics/mockup-corner.svg" width="36" height="36" alt="">
-            </div>
-          </div>
-        </li>
-
-        <li class="journey-step">
-          <div class="step-description">
-            <div class="step-index" aria-hidden="true">[03]<img src="assets/graphics/journey-cards.svg" width="36" height="36" alt=""></div>
-            <div>
-              <h3>Пополняй свою коллекцию</h3>
-              <p>Сохраняй полезные выражения, повторяй их и узнавай, как использовать в собственных разговорах</p>
-            </div>
-          </div>
-          <div class="mockup-stage">
-            <div class="mockup mockup-inset collection">
-              <div class="mockup-header"><b>subtale*</b><span>Моя коллекция</span></div>
-              <p class="mockup-title">Выражения из кино</p>
-              <div class="expression-cards">
-                <div class="expression-card">
-                  <p class="expression-label"><img src="assets/graphics/expression-icon.svg" width="15" height="15" alt="">ВЫРАЖЕНИЕ</p>
-                  <p class="expression-title" lang="en">break the ice</p>
-                  <p class="expression-meaning">Начать общение, снять неловкость.</p>
-                  <p class="expression-origin">Сцена: знакомство с новой командой</p>
-                  <p class="repeat-expression">Повторить выражение ↗</p>
-                  <img class="expression-corner" src="assets/graphics/expression-corner.svg" width="24" height="24" alt="">
-                </div>
-                <div class="practice-card">
-                  <p class="expression-label">В ДРУГОЙ СИТУАЦИИ</p>
-                  <p class="practice-title">На дне рождения</p>
-                  <p class="practice-context">Друг стесняется заговорить с незнакомыми гостями.</p>
-                  <p class="practice-quote" lang="en">“Ask them how they know the host. It might break the ice.”</p>
-                </div>
-              </div>
-              <img class="mockup-corner" src="assets/graphics/mockup-corner.svg" width="36" height="36" alt="">
-            </div>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="lifestyle layout" aria-labelledby="lifestyle-title">
-      <div class="lifestyle-shot">
-        <img class="lifestyle-image" src="assets/local/lifestyle-evening.png" width="1400" height="590" alt="Мужчина в наушниках смотрит ноутбук, устроившись на диване.">
-        <img class="lifestyle-pixels" src="assets/graphics/lifestyle-pixels.svg" width="1400" height="150" alt="">
-      </div>
-      <div class="section-lead split">
-        <h2 id="lifestyle-title" class="section-title">Не нужно искать время<br> <span class="keep-together">на английский</span></h2>
-        <p>Устройся поудобнее и наслаждайся любимым сериалом. Время, которое ты и так проводишь за просмотром, может стать практикой английского.</p>
-      </div>
-    </section>
-
-    <section class="comparison layout" id="comparison" aria-labelledby="comparison-title">
-      <img class="comparison-pixels" src="assets/graphics/comparison-pixels.svg" width="1400" height="150" alt="">
-      <h2 id="comparison-title" class="section-title">Другой подход <span class="keep-together">к просмотру</span> кино</h2>
-      <div class="table-frame">
-        <table aria-labelledby="comparison-title" aria-describedby="comparison-note">
-          <colgroup><col class="criteria-col"><col class="subtale-col"><col></colgroup>
-          <thead>
-            <tr><th scope="col"><span class="visually-hidden">Функция</span></th><th scope="col">Subtale</th><th scope="col">Другие сервисы</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Подсказки во время фильма</th>
-              <td><span class="table-icon"><img src="assets/graphics/comparison-check.svg" width="24" height="24" alt="Запланировано"></span></td>
-              <td><span class="table-icon other"><img src="assets/graphics/comparison-check-other.svg" width="24" height="24" alt="Подтверждено"></span></td>
-            </tr>
-            <tr>
-              <th scope="row">Сохранение выражений</th>
-              <td><span class="table-icon"><img src="assets/graphics/comparison-check.svg" width="24" height="24" alt="Запланировано"></span></td>
-              <td><span class="table-icon other"><img src="assets/graphics/comparison-check-other.svg" width="24" height="24" alt="Подтверждено"></span></td>
-            </tr>
-            <tr class="comparison-highlight">
-              <th scope="row">Проверка понимания сцены</th>
-              <td><span class="table-icon"><img src="assets/graphics/comparison-check-highlight.svg" width="24" height="24" alt="Запланировано"></span></td>
-              <td><span class="table-icon other"><img src="assets/graphics/comparison-dash.svg" width="24" height="24" alt="Не подтверждено"></span></td>
-            </tr>
-            <tr class="comparison-highlight">
-              <th scope="row">Разбор пропущенных шуток и отсылок</th>
-              <td><span class="table-icon"><img src="assets/graphics/comparison-check-highlight.svg" width="24" height="24" alt="Запланировано"></span></td>
-              <td><span class="table-icon other"><img src="assets/graphics/comparison-dash.svg" width="24" height="24" alt="Не подтверждено"></span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="comparison-note" id="comparison-note">Функции Subtale запланированы. Прочерк означает, что в изученных сервисах функция не подтверждена.</p>
-    </section>
-
-    <section class="faq layout" id="faq" aria-labelledby="faq-title">
-      <div class="faq-intro">
-        <h2 id="faq-title" class="section-title">Ответы<br> на частые вопросы</h2>
-        <img src="assets/graphics/faq-pixels.svg" width="462" height="499" alt="">
-      </div>
-      <ol class="faq-items">
-        <li class="faq-item">
-          <span class="faq-index" aria-hidden="true">[01]</span>
-          <div>
-            <h3>Какой уровень<br> английского нужен?</h3>
-            <p>Subtale рассчитан прежде всего на уровень B1–B2: когда ты уже можешь следить за сюжетом на английском, но не всегда понимаешь отдельные выражения, шутки и отсылки</p>
-          </div>
-        </li>
-        <li class="faq-item">
-          <span class="faq-index" aria-hidden="true">[02]</span>
-          <div>
-            <h3>Где можно будет<br> смотреть фильмы?</h3>
-            <p>Мы прорабатываем формат просмотра и совместимость с видеосервисами. Список поддерживаемых платформ объявим ближе к запуску</p>
-          </div>
-        </li>
-        <li class="faq-item">
-          <span class="faq-index" aria-hidden="true">[03]</span>
-          <div>
-            <h3>Заменит ли Subtale<br> занятия английским?</h3>
-            <p>Нет. Subtale задуман как дополнение к изучению языка: он поможет расширять словарный запас и лучше понимать живую речь через кино.</p>
-          </div>
-        </li>
-        <li class="faq-item">
-          <span class="faq-index" aria-hidden="true">[04]</span>
-          <div>
-            <h3>Сколько будет<br> стоить Subtale?</h3>
-            <p>Стоимость и условия доступа пока не определены</p>
-          </div>
-        </li>
-      </ol>
     </section>
   </main>
-
-  <footer class="footer" id="beta" aria-labelledby="beta-title">
-    <div class="layout">
-      <div class="footer-lead split">
-        <h2 id="beta-title">Попробуй Subtale<br> одним из первых</h2>
-        <div>
-          <p>Оставь заявку — напишем, когда начнём приглашать участников бета-теста.</p>
-          <button class="signup signup-footer" type="button" aria-disabled="true">
-            Записаться на бета-тест
-            <svg class="signup-arrow" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
-              <rect width="54" height="54" rx="6" fill="black"/>
-              <path d="M21.4256 34L20 32.5763L30.6005 21.9713H22.4125L22.4308 20H34V31.5724H32.0078L32.0261 23.395L21.4256 34Z" fill="white"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      <img class="footer-wordmark" src="assets/graphics/subtale-wordmark.svg" width="1400" height="307" alt="subtale*">
-      <div class="footer-credits">
-        <div class="hse-logo">
-          <img src="assets/local/hse-logo.png" width="537" height="240" alt="HSE Art and Design School">
-        </div>
-        <div class="authors">
-          <p>Автор: Матвей Абрамов</p>
-          <p>Куратор: Сергей Гриднев</p>
-        </div>
-        <p class="privacy">Политика конфиденциальности</p>
-      </div>
-    </div>
-  </footer>
+  <dialog class="panel" aria-labelledby="beta-title">
+    <form method="dialog"><button class="circle" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <h2 id="beta-title">Бета-тест SUBTALE</h2>
+    <p>Сервис в&nbsp;разработке. Запись на&nbsp;бета-тест пока не&nbsp;открыта</p>
+  </dialog>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="captions" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 12h4m4 0h4M6 16h7m3 0h2"/></symbol>
+  </svg>
 </body>
 </html>
