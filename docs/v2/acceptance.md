@@ -26,4 +26,4 @@
 - [ ] `prefers-reduced-motion` + `?static=1`: no decorative transition, all core content visible, controls usable; video poster. No JS content lock; fallback scratch explanation.
 - [ ] Offscreen video/RAF paused, document visibility handled, audio muted, user pause for ongoing motion. Native scroll, no hijacking. Fast clicks cancel previous motion. Mobile fallback.
 - [ ] Browser QA: Chromium at minimum; Safari/WebKit if available. No console errors, broken images, overflow. Keyboard navigation, focus-visible, escape, touch. Check contrast and tap targets. Record actual runs and missing checks.
-- [ ] Screenshots at required sizes and key interaction states; locally ignored paths. Review before next stage. No automatic push/deploy or publication of media.
+- [ ] Screenshots at required sizes and key interaction states; locally ignored paths. Review before next stage. Push checked code to redesign-v2 automatically. No deployment or media publication.

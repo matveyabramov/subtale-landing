@@ -1,16 +1,18 @@
 # SUBTALE Landing V2 — implementation roadmap
 
+Foundation and 01–02 have preliminary approval (77b516f). Stage 3 is authorized. Stop before Stage 4.
+
 ## First task: Foundation and first visual gate
 1. Verify branch `redesign-v2`, read `AGENTS.md` and `docs/v2/README.md`. Inspect V1 code and run it using `python3 -m http.server 8000 --bind 127.0.0.1`. Record working local asset availability and reusable modules (especially scratch-off). Do not alter V1 history or wireframe.
 2. Read current Figma section 744:1020 through Figma MCP (read-only). Locate original logo, exact footer, clean images, scratch foil, type/color styles. If MCP/assets unavailable, use provided footer screenshot and local originals; list missing asset IDs. Do not silently substitute unrelated imagery.
 3. Open `references/motion-prototypes/v2/prototype/SUBTALE-prototype.html`, inspect reference contact sheets and clips, and read approved copy, art direction, motion and feedback docs. Use screenshots as evidence of techniques, not as assets to paste into the final site.
 4. Establish a genuinely new V2 design system, using Wealthcore / Meridial as primary visual reference (see AGENTS and art-direction). Redesign buttons, navigation and product surfaces instead of copying V1/Figma styles; show a compact component preview with primary/secondary CTA, cards, type and states at the first gate. Establish V2 design tokens, grid, responsive breakpoints and accessible component primitives. Preserve approved copy. Implement **only blocks 01 Hero and 02 Scratch-off** to production-quality visual standard. Remaining sections may remain clearly historical during this gate or be temporarily staged without destructive edits; report choice. Do not polish all nine in one pass. Hero: all content including nav and three benefits visible within a standard desktop viewport where feasible; avoid clipped typography and forced fitting on small screens. Scratch: real gesture, one-time affordance, keyboard/touch fallback.
-5. Test using local server and browser. Provide screenshots for required desktop/mobile sizes (local, ignored), list tests and asset blockers. Stop for Matvey's approval of art direction before Stage 3. Do not push or deploy automatically.
+5. Test using local server and browser. Provide screenshots for required desktop/mobile sizes (local, ignored), list tests and asset blockers. Stop for Matvey's approval of art direction before Stage 3. Follow AGENTS.md for automatic commits and pushes to redesign-v2. Deployment is excluded.
 
 ## Subsequent stages (require user approval to begin)
 - Stage 3 — Product Experience: blocks 03–05, all four journey demos, all three personal memory scenarios, spoiler-safe fixtures, progress bento. Validate state transitions and data consistency before motion polish.
 - Stage 4 — Brand Experience: blocks 06–09, Lifestyle photo Pixel Dissolve, C.1.3 collage, open FAQ, exact Figma footer.
-- Stage 5 — Motion & Final Polish: full-page rhythm, transition quality, responsive behavior, reduced motion, static export, performance, accessibility and screenshot comparison. No unnecessary dependency or motion effects. Audit claims/media rights and final CTA behavior. Obtain approval before merge/push/deploy.
+- Stage 5 — Motion & Final Polish: full-page rhythm, transition quality, responsive behavior, reduced motion, static export, performance, accessibility and screenshot comparison. No unnecessary dependency or motion effects. Audit claims/media rights and final CTA behavior. Push verified changes to redesign-v2 automatically. No merge or deployment.
 
 ## Definition of done for full V2
 Nine approved sections, exact copy (except explicitly authorized edits), no legacy technical labels, working local interactions, consistent identity, correct scene matching or clear illustrative labeling, no fake signup, no static decorative pixel cutouts, functional without motion, no console errors or overflow at tested sizes, documented asset provenance and QA results. Visual approval is required at milestones. Use `docs/v2/acceptance.md` for detailed checklist.

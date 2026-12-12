@@ -1,7 +1,7 @@
 # SUBTALE Landing V2 — Developer Handoff
 12 декабря 2026 · Matvey Abramov · redesign-v2
 
-This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. The new website has not yet been implemented.
+This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. Foundation, Hero and Scratch-off have preliminary approval at `77b516f`. Stage 3 covers sections 03–05. The next visual gate precedes 06–09.
 
 ## Read order / precedence
 1. Root `AGENTS.md`, `CODEX_TASK.md` — current task, scope and constraints.
