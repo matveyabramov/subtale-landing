@@ -7,6 +7,32 @@ for (const button of document.querySelectorAll("[data-beta]")) {
   button.addEventListener("click", () => dialog.showModal());
   button.classList.add("ready");
 }
+
+const siteHeader = document.querySelector(".site-header");
+const headerCta = siteHeader.querySelector("[data-beta]");
+const example = document.querySelector("#example");
+const anchorGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--anchor-gap"));
+let pendingHeaderUpdate = false;
+
+function updateHeader() {
+  const headerBottom = siteHeader.getBoundingClientRect().bottom;
+  headerCta.hidden = example.getBoundingClientRect().top > headerBottom + anchorGap + 1;
+  pendingHeaderUpdate = false;
+}
+
+function queueHeaderUpdate() {
+  if (pendingHeaderUpdate) return;
+  pendingHeaderUpdate = true;
+  requestAnimationFrame(updateHeader);
+}
+
+window.addEventListener("scroll", queueHeaderUpdate, { passive: true });
+window.addEventListener("resize", queueHeaderUpdate);
+window.addEventListener("pageshow", queueHeaderUpdate);
+if ("ResizeObserver" in window) {
+  new ResizeObserver(queueHeaderUpdate).observe(document.querySelector("#top"));
+}
+updateHeader();
 silverScratch();
 
 if (!staticMode && !reducedMotion.matches && Element.prototype.animate) {
@@ -20,7 +46,7 @@ if (!staticMode && !reducedMotion.matches && Element.prototype.animate) {
       }));
     });
   }
-  enter("nav", 0, 300);
+  enter(".header-inner", 0, 300);
   enter("h1 span", 100, 370, { transform: "translateY(26%)", clipPath: "inset(-10% -5% 90%)" }, 60);
   enter(".portrait", 200, 700, { clipPath: "inset(0 0 100% round 24px)" });
   enter(".intro p, .actions", 400, 450);

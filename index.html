@@ -15,20 +15,26 @@
   <script type="module" src="motion/cinema.js"></script>
 </head>
 <body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="header-home" href="#top"><img class="logo" src="assets/graphics/footer-wordmark.svg" alt="SUBTALE" width="1340" height="298"></a>
+      <nav aria-label="Основная навигация">
+        <a href="#example">Попробовать</a>
+        <a href="#journey">Как работает</a>
+        <a href="#difference">В чём отличие</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <button class="action beta-action" data-beta hidden>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </header>
   <main>
     <section class="hero wrap" id="top" aria-labelledby="headline">
-      <nav aria-label="Основная навигация">
-        <a href="#top"><img class="logo" src="assets/graphics/subtale-wordmark.svg" alt="SUBTALE"></a>
-        <a href="#benefits">О сервисе</a>
-        <a href="#example">Примеры</a>
-        <button class="action compact" data-beta>Записаться на&nbsp;бета-тест <svg><use href="#arrow"/></svg></button>
-      </nav>
       <div class="split intro">
         <div class="intro-copy">
           <h1 id="headline"><span>Кино в&nbsp;оригинале</span> <span>становится ближе</span></h1>
           <p>SUBTALE помогает понимать живую речь, замечать скрытые смыслы и&nbsp;использовать выражения из&nbsp;кино в&nbsp;повседневном общении</p>
           <div class="actions">
-            <button class="action" data-beta>Записаться на&nbsp;бета-тест <svg><use href="#arrow"/></svg></button>
+            <button class="action beta-action" data-beta>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
             <a class="action secondary" href="#example">Попробовать на&nbsp;примере <svg class="down"><use href="#arrow"/></svg></a>
           </div>
           <noscript>SUBTALE в&nbsp;разработке. Запись пока закрыта</noscript>
@@ -339,7 +345,7 @@
             <div class="photograph" style="background-image:url(assets/local/lifestyle-screen.webp)"></div>
           </div>
           <h3>Когда хочется просто смотреть</h3>
-          <p>Оставь подсказки на&nbsp;потом и&nbsp;наслаждайся историей.</p>
+          <p>SUBTALE отметит то, что могло пройти мимо, и&nbsp;предложит разбор после просмотра</p>
         </article>
       </div>
     </section>
@@ -371,7 +377,7 @@
           </div>
         </div>
         <div class="connected">
-          <img src="assets/graphics/subtale-wordmark.svg" alt="SUBTALE">
+          <img src="assets/graphics/footer-wordmark-dark.svg" alt="SUBTALE">
           <article class="panel">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>
             <h3>Замечает то, что могло пройти мимо</h3>
@@ -388,29 +394,35 @@
 
     <section class="paper" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
-        <h2 id="faq-title">Остались вопросы?</h2>
-        <div>
+        <h2 id="faq-title"><span>Остались<br> вопросы?</span></h2>
+        <div class="faq-list">
           <article>
+            <span class="faq-number" aria-hidden="true">[01]</span>
             <h3>Какой уровень английского нужен?</h3>
             <p>SUBTALE в первую очередь рассчитан на тех, кто уже немного понимает английский, но пока испытывает трудности при просмотре кино в оригинале. Если у тебя уровень B1&#8288;–&#8288;B2, это отличная отправная точка.</p>
           </article>
           <article>
+            <span class="faq-number" aria-hidden="true">[02]</span>
             <h3>Обязательно ли учить слова и выполнять упражнения?</h3>
             <p>Нет. Ты можешь просто смотреть кино и обращаться к подсказкам, когда они нужны. Разборы, сохранение выражений и повторение доступны по желанию.</p>
           </article>
           <article>
+            <span class="faq-number" aria-hidden="true">[03]</span>
             <h3>Как SUBTALE понимает, что я мог упустить?</h3>
             <p>SUBTALE сопоставляет языковые особенности фильма с твоим уровнем английского, знакомыми выражениями и опытом предыдущих просмотров. На основе этого формируется персональная подборка потенциально пропущенных смыслов.</p>
           </article>
           <article>
+            <span class="faq-number" aria-hidden="true">[04]</span>
             <h3>Не испортят ли объяснения сюжет?</h3>
             <p>SUBTALE учитывает, где ты остановился, и скрывает объяснения, которые могут раскрыть дальнейшие события. Ты можешь разбирать просмотренные сцены, даже если ещё не закончил фильм.</p>
           </article>
           <article>
+            <span class="faq-number" aria-hidden="true">[05]</span>
             <h3>Заменит ли SUBTALE полноценное изучение английского?</h3>
             <p>SUBTALE помогает развивать понимание живой речи, расширять словарный запас и знакомиться с англоязычной культурой. Это дополнение к изучению языка, а не замена всех его составляющих.</p>
           </article>
           <article>
+            <span class="faq-number" aria-hidden="true">[06]</span>
             <h3>Когда можно будет попробовать SUBTALE?</h3>
             <p>Сейчас сервис находится в разработке. Запишись на бета-тест, чтобы узнать о запуске и получить возможность одним из первых попробовать SUBTALE.</p>
           </article>
@@ -423,7 +435,7 @@
       <div class="invitation">
         <h2 id="credits-title">Попробуй Subtale<br> одним из первых</h2>
         <p>Оставь заявку — напишем, когда начнём приглашать участников бета-теста</p>
-        <button data-beta>Записаться на бета-тест<img src="assets/graphics/arrow-yellow.svg" alt="" width="54" height="54"></button>
+        <button class="action beta-action" data-beta>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <noscript>Запись на бета-тест пока не открыта</noscript>
       </div>
       <img class="credits-logo" src="assets/graphics/footer-wordmark.svg" alt="SUBTALE" width="1340" height="298">

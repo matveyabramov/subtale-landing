@@ -4,21 +4,50 @@
   flex-direction: column;
   justify-content: space-between;
   gap: clamp(32px,5svh,68px);
-  padding-block: 26px clamp(36px,6svh,72px);
+  padding-block: calc(78px + clamp(32px,5svh,68px)) clamp(36px,6svh,72px);
 }
 body { background: radial-gradient(ellipse at 74% 32%,#242529,transparent 56%) var(--night) }
-nav, .actions, .cue, .cue small, li, label { display: flex; align-items: center }
-nav { gap: 36px; font-size: 15px; color: #cdcdcf }
-.logo { display: block; width: 137px; margin-right: 18px }
-nav a { display: flex; align-items: center; min-height: 44px }
-nav a:hover { color: white }
-nav button { margin-left: auto }
+.actions, .cue, .cue small, li, label { display: flex; align-items: center }
+:root { --header-height: 76px; --anchor-gap: 12px }
+html { scroll-padding-top: calc(var(--header-height) + var(--anchor-gap)) }
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  margin: 0;
+  background: #141416;
+  border-bottom: 1px solid #ffffff24;
+}
+.header-inner {
+  height: calc(var(--header-height) - 1px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(12px,2.4vw,36px);
+}
+.header-home { justify-self: start; display: grid; align-items: center; min-height: 44px }
+.logo { display: block; width: clamp(100px,10vw,144px); height: auto }
+.site-header nav { display:flex; gap:clamp(16px,2.5vw,36px); font-size:15px; color:#dedee0 }
+.site-header nav a { display:flex; align-items:center; min-height:44px; white-space:nowrap }
+.site-header nav a:hover { color:white; text-decoration:underline; text-underline-offset:5px }
+.header-inner .beta-action { justify-self:end; grid-column:3 }
+.beta-action { background:var(--yellow); white-space:nowrap; letter-spacing:-.025em; font-optical-sizing:auto }
+.beta-action:hover { background:#ffdf60 }
+.beta-action[hidden], .beta-action:not(.ready) { display:none }
+@media (max-width: 860px) {
+  :root { --header-height: 105px }
+  .header-inner { grid-template-columns:minmax(0,1fr) auto; grid-template-rows:62px 42px; gap:0 12px }
+  .header-inner .beta-action { grid-column:2; grid-row:1 }
+  .site-header nav { grid-row:2; grid-column:1/-1; justify-content:space-between; gap:8px; font-size:clamp(11px,3.45vw,15px) }
+  .site-header nav a { min-height:42px }
+  .logo { width:clamp(73px,24vw,123px) }
+}
 .intro { align-items: center }
 h1 { font-size: min(5.42vw,78px); line-height: 1.02 }
 h1 span { display: block }
 .intro p { margin: clamp(14px,1.55vw,22px) 0 clamp(28px,3vw,42px); max-width: 25em; color: #c2c2c6; text-wrap: pretty }
 .actions { gap: 12px; flex-wrap: wrap }
-.actions button:not(.ready), nav button:not(.ready) { visibility: hidden }
+.actions button:not(.ready) { visibility: hidden }
 .still {
   position: relative;
   isolation: isolate;
@@ -145,31 +174,27 @@ label:hover, label:has(:checked) { background: #00000006 }
 }
 .closing { margin-top: 44px; padding-top: 28px; border-top: 1px solid #0003; text-align: center; text-wrap: balance }
 @media (min-width:960px) and (max-width:1130px) {
-  .actions .action { padding-inline: 10px; gap: 6px; font-size: 13px }
+  .actions .action:not(.beta-action) { padding-inline: 10px; gap: 6px; font-size: 13px }
   .actions { gap: 6px }
   li { gap: 12px }
 }
 @media (max-width:959px) {
-  .hero { padding-block: 20px 44px; gap: 44px }
+  .hero { padding-block: calc(var(--header-height) + 32px) 44px; gap: 44px }
   h1 { font-size: min(9vw,68px) }
   .portrait { min-height: 0; aspect-ratio: 1.45; width: 100% }
   .coffee { aspect-ratio: 1.5 }
   .exercise { grid-template-columns: minmax(0, 1fr); gap: 20px }
   header h2 { font-size: 8.6vw }
   li { flex-direction: column; gap: 14px }
-  nav { gap: 18px }
-  .logo { margin: 0; width: 115px }
 }
 @media (max-width:660px) {
-  nav a:not(:first-child) { display: none }
-  nav { gap: 8px }
-  .logo { width: min(27vw,112px) }
   .compact { font-size: 12px; gap: 7px; padding: 8px }
   .compact svg { width: 14px }
   .hero { gap: 32px }
   .intro p { margin: 12px 0 26px; font-size: 17px }
-  .actions .action { width: 100%; font-size: 15px; min-height: 48px }
-  .actions { gap: 10px }
+  .actions { display:grid; justify-items:start }
+  .actions .action { width:100%; min-height:52px }
+  .actions { gap:10px; grid-template-columns:minmax(0,1fr) }
   .portrait { aspect-ratio: 1.23; padding: 14px }
   .cue { padding: 14px; font-size: min(5.6vw,25px) }
   .cue small { font-size: 12px }
@@ -214,3 +239,9 @@ dialog form .circle { display: grid; place-items: center }
   color: var(--night);
 }
 .correct-marker svg { width: 16px; height: 16px; stroke-width: 2 }
+
+@media (max-width: 360px) {
+  .beta-action { padding-inline:10px; gap:8px; font-size:13px }
+  .site-header nav { gap:5px }
+  .logo { width:70px }
+}

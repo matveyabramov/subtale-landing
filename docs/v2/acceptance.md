@@ -3,7 +3,7 @@
 ## Scope and design
 - [ ] Current branch `redesign-v2`, V1 main untouched, historical `/wireframe/` unchanged. Figma read-only.
 - [ ] Nine sections, copy matches landing-specification; only authorized changes. No competitor logos/claims of unique market position.
-- [ ] Current Figma assets/identity, exact original footer. Original modular geometry intact. No decorative static pixel cutouts.
+- [ ] Current Figma assets and wordmark geometry, FAQ composition from 743:331, footer composition with the approved CTA and top inset. Original modular geometry intact. No decorative static pixel cutouts.
 - [ ] Desktop 1440×900, 1280×800, 1440×810: hero includes nav, headline, description, CTAs, visual and benefits in first viewport when feasible; readable hierarchy. If viewport too small, natural scroll. Mobile 390×844, tablet 768×1024, intermediate widths: no clipping/overflow.
 - [ ] Clean original media, appropriate crops, no baked-in UI/artefacts, correct scene-caption attribution or honest illustrative labels. No inaccessible content while media loads.
 - [ ] No dev-only labels, no fake app progress, no fabricated AI or claims. Demonstrative statistics clearly labeled, not CEFR assessment. No fake real signup.

@@ -47,37 +47,43 @@
 .flashcard b { color:white }
 .flashcard strong { padding:5cqw 0; font-size:4cqw }
 .connected { background:var(--yellow); color:var(--night); border-radius:var(--media); padding:4%; display:grid; gap:14px }
-.connected img { width:30%; filter:brightness(0); margin:1% 0 3% }
-.connected article { padding:4.5%; border-radius:var(--card); background:#0001 }
+.connected img { width:30%; margin:1% 0 3% }
+.connected article { padding:4.5%; border-radius:var(--card); background:#ffe58a; box-shadow:inset 0 0 0 1px #7f550339 }
 .connected article.panel { background:linear-gradient(115deg,#393939,#151516); box-shadow:0 8px 18px #41290020 }
 .connected svg { width:30px; height:30px; margin-bottom:16px; stroke-width:1.5 }
 .connected .panel svg { color:var(--yellow) }
 #difference .connected article:last-child p { color:#393014 }
 
 /* Open editorial FAQ */
-#faq .wrap { display:grid; grid-template-columns:40% 1fr; gap:24px }
-#faq h2 { max-width:6em }
+#faq { background:#dcdcdc; color:#000; padding-block:clamp(32px,3.5vw,50px); font-optical-sizing:none }
+#faq .wrap { display:grid; grid-template-columns: minmax(0,1fr) minmax(0, .97fr); gap:0 }
+#faq h2 { font-size:clamp(38px,4.17vw,60px); font-weight:400; line-height:1; letter-spacing:-.04em }
 #faq h2::after {
   content:"";
   display:block;
-  margin-top:50px;
-  width:3.6em;
-  aspect-ratio:6/9;
+  width: min(78%,462px);
+  aspect-ratio:462/499;
+  margin: clamp(24px,2.1vw,30px) 0 0 clamp(16px,4.51vw,65px);
   background:url(assets/graphics/faq-question.svg) center/contain no-repeat;
 }
-#faq article { border-top:1px solid #14141438; padding:30px 0 }
-#faq article:last-child { padding-bottom:0 }
-#faq h3 { font-size:clamp(21px,1.85vw,28px); text-wrap:pretty }
-#faq article p { color:#484849 }
+#faq article {
+  display:grid;
+  grid-template-columns:clamp(42px,4.58vw,66px) minmax(0,1fr);
+  border-bottom:1px solid #bfbfbf;
+  padding:clamp(21px,2.22vw,32px) 0;
+}
+#faq article:first-child { padding-top:0 }
+#faq article:last-child { padding-bottom:0; border-bottom:0 }
+.faq-number { align-self:start; color:#626262; letter-spacing:normal; font-size:clamp(13px,1.12vw,16px) }
+#faq h3 { max-width:314px; font-size:clamp(22px,2.08vw,30px); font-weight:400; line-height:1; letter-spacing:-.04em; text-wrap:pretty }
+#faq article p { grid-column:2; max-width:348px; color:#595959; font-size:16px; margin-top:18px; letter-spacing:normal }
 
 /* Figma 743:377 */
-#beta { background:black; color:white; letter-spacing:normal; padding:20px 0 20.5px }
+#beta { background:black; color:white; letter-spacing:normal; padding:clamp(32px,3.48vw,50px) 0 20.5px }
 .invitation { display:grid; grid-template-columns:2fr 1fr; row-gap:33px }
 .invitation h2 { font:400 min(5.556vw,80px)/1 Inter,sans-serif; letter-spacing:-.041em }
 .invitation p { color:#bfbfbf; margin-top:7px; font-size:clamp(16px,1.389vw,20px) }
-.invitation button { display:flex; justify-content:space-between; align-items:center; width:min(338px,100%); background:var(--yellow); color:black; font:500 20px Inter,sans-serif; letter-spacing:-.04em; border:none; padding:5px 5px 5px 20px; border-radius:8px }
-.invitation button:not(.ready) { display:none }
-.invitation button:hover { background:#ffdf60 }
+.invitation .beta-action { justify-self:start }
 .credits-logo { display:block; width:100%; height:auto; aspect-ratio:4.5; margin: min(4.45vw,64px) 0 min(4.46vw,64.22px) }
 .credits { border-top:1px solid #bfbfbf; padding-top:20px; display:flex; align-items:end; gap:40px; color:#c1c1c1; line-height:22px }
 .credits div + div { line-height:27px; margin-bottom:-3px }
@@ -97,7 +103,6 @@
   .life-note b { font-size:14px }
   .credits { gap:20px; font-size:14px }
   .school { width:130px }
-  #faq .wrap { grid-template-columns:34% 1fr }
 }
 @media(max-width:740px) {
   .choices,.invitation,#faq .wrap { grid-template-columns:1fr }
@@ -110,15 +115,15 @@
   .credits-logo { margin:36px 0 }
   .connected { padding:16px }
   .connected img { width:40% }
-  #faq h2 { position:relative; max-width:none; padding-right:72px }
-  #faq h2::after { position:absolute; right:0; top:0; margin:0; width:48px }
+  #faq h2 { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px }
+  #faq h2::after { width:74px; flex:none; margin:0 }
+  #faq article p { max-width:42ch }
   .invitation { gap:18px }
   .invitation h2 { font-size:10.7vw }
-  .invitation button { font-size:clamp(16px,4.8vw,20px); padding-left:14px }
   .credits { flex-wrap:wrap; gap:16px; font-size:clamp(12px,3.3vw,14px) }
   .school { width:34% }
   .credits span { margin-left:0; width:100% }
 }
 
 /* Figma uses the text cut of Inter even at display sizes. */
-#beta, #beta h2, #beta button { font-optical-sizing:none }
+#beta, #beta h2 { font-optical-sizing:none }

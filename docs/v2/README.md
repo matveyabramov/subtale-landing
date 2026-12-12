@@ -1,7 +1,15 @@
 # SUBTALE Landing V2 — Developer Handoff
 12 декабря 2026 · Matvey Abramov · redesign-v2
 
-This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. Foundation, the visual system and 01–05 are approved. Stage 4 is ready for review. Wait for approval before Motion & Final Polish.
+This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. Foundation, the visual system and 01–05 are approved. Stage 4 and the scoped visual and UX iteration are ready for review. Wait for approval before Motion & Final Polish.
+
+## Итерация визуальной системы и UX · 12 декабря 2026
+
+- Фиксированный графитовый хедер ведёт к 02, 03, 07 и 08. На узком экране логотип и CTA образуют верхнюю строку, четыре ссылки помещаются ниже. Якоря учитывают высоту панели. CTA появляется при переходе к блоку 02, при возврате на Hero скрывается.
+- Хедер и футер используют оригинальный шумовой логотип из узла 743:393. Тёмный SVG для жёлтой карточки 07 сохраняет те же координаты и четыре тональные ступени. Вторая внутренняя карточка 07 получила светло-жёлтую подложку. Вторая карточка 06 использует утверждённый текст о разборе после просмотра.
+- FAQ следует узлу 743:331 по пропорциям колонок, знаку, нумерации и разделителям. Все шесть текущих вопросов и ответов сохранены. Хедер, Hero и футер используют общую жёлтую кнопку с геометрией Hero. Отступ футера на десктопе 50 px.
+- Chromium проверен в 12 размерах от 320×680 до 1440×900, включая обе стороны брейкпоинта хедера. Проверены четыре якоря с отступом, CTA при прокрутке и возврате, ввод с клавиатуры и эмуляция касания, Escape и возврат фокуса. Проверены static=1, reduced motion, FAQ без JavaScript, Pixel Dissolve, сборка коллажа и сценарии 03–05. WebKit в установленном Playwright отсутствует.
+- Скриншоты итерации хранятся локально в screenshots/system-review/. Параметры футера из отчёта Brand Experience ниже описывают предыдущую версию.
 
 ## Brand Experience · 12 декабря 2026
 
@@ -40,10 +48,10 @@ This package contains the agreed landing concept, copy, compositions, UX require
 ## Read order / precedence
 1. Root `AGENTS.md`, `CODEX_TASK.md` — current task, scope and constraints.
 2. `landing-specification.md` and `prototype-feedback.md` — approved content/UX; feedback overrides prototype bugs.
-3. `art-direction.md`, `motion-specification.md` — visual rules and motion; Wealthcore / Meridial is the primary component/style reference for 01–08, with explicit design freedom. Exact footer 09 remains unchanged; values are implementation starting points, not unchangeable pixel-perfect requirements. The latest Lifestyle Pixel Dissolve decision is incorporated.
+3. `art-direction.md`, `motion-specification.md` — visual rules and motion; Wealthcore / Meridial is the primary component/style reference for 01–08, with explicit design freedom. The scoped FAQ and footer updates are described above; values are implementation starting points, not unchangeable pixel-perfect requirements. The latest Lifestyle Pixel Dissolve decision is incorporated.
 4. `product-concept.md`, `reference-map.md`, `acceptance.md`.
 5. Local HTML prototype and clips — exact composition reference and interaction examples, not visual polish standard.
-6. Latest Figma section 744:1020 — identity/assets and exact footer; V1 root code and historical docs — reusable implementation only.
+6. Latest Figma section 744:1020 — identity, assets and baseline FAQ/footer compositions; V1 root code and historical docs — reusable implementation only.
 
 ## Local-only references (paths from repository root)
 `references/motion-prototypes/v2/prototype/` — approved HTML prototype and overview JPEG.
