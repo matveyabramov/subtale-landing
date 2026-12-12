@@ -38,3 +38,6 @@ Pixel Dissolve — квадратная сетка, переход между с
 
 ## Ритм фонов
 01 dark → 02 paper → 03 paper → 04 dark → 05 cinematic dark → 06 тёплое фото на dark → 07 dark → 08 paper → 09 исходный black. Тёмная последовательность 04–07 потенциально монотонна; разрешено показать светлую внешнюю подложку 06 как A/B на визуальной проверке, не менять утверждённую D.1 без согласования. Никаких случайных пиксельных орнаментов. CTA и интерактивные зоны должны быть очевидны даже без анимации.
+
+## Latest geometry and data-visualization refinement
+See `visual-system-and-prompting.md` for the user-approved direction of contrasting slightly rounded rectangular controls, softer widget corners, and selective circles, plus chart style. Its proposed role-based ranges replace the generic radius suggestions above as the latest starting point; validate them at Foundation gate. Exact footer and pixel geometry stay unchanged.

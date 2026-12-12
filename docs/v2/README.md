@@ -23,3 +23,6 @@ From the existing local repo, ensure no conflicting changes, `git fetch origin`,
 
 ## Source limitations
 The actual six videos were available and sampled directly. Original full text of the Nuvo/Prisma prompts was not recovered; reference-map contains only a clearly labeled summary of their known design ideas, not a fabricated original prompt. No claim that V2 functionality is unique or already implemented. Some movie examples in the wireframe are illustrative, not verified quotes; clean assets and correct dialogue are required before publication. No rights clearance is implied by inclusion of references.
+
+## Latest addendum
+Read `visual-system-and-prompting.md` alongside art-direction and before Foundation. It records Wealthcore shape hierarchy, chart/widget design, source provenance and the adapted MotionSites prompting and visual review workflow. It supersedes earlier generic radius guidance where inconsistent, without modifying approved sections or implementation scope.

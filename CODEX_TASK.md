@@ -14,3 +14,6 @@
 
 ## Definition of done for full V2
 Nine approved sections, exact copy (except explicitly authorized edits), no legacy technical labels, working local interactions, consistent identity, correct scene matching or clear illustrative labeling, no fake signup, no static decorative pixel cutouts, functional without motion, no console errors or overflow at tested sizes, documented asset provenance and QA results. Visual approval is required at milestones. Use `docs/v2/acceptance.md` for detailed checklist.
+
+## Additional Foundation deliverable (latest)
+Apply `docs/v2/visual-system-and-prompting.md`: establish role-based shape tokens (near-rectangular actions, softer large widgets, selective circular controls), demonstrate an original SUBTALE chart/widget specimen in the component preview, and use the concrete implementation brief + screenshot review protocol. The chart specimen is a design-system test, not permission to implement block 05. Review actual desktop/mobile screenshots, correct all blockers and the two weakest visual areas, then stop for the existing approval gate. Do not install external skills or migrate stack solely for this method.
