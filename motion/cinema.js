@@ -9,10 +9,40 @@ for (const button of document.querySelectorAll("[data-beta]")) {
 }
 
 const siteHeader = document.querySelector(".site-header");
-const headerCta = siteHeader.querySelector("[data-beta]");
+const headerCta = siteHeader.querySelector(".header-beta");
+const menuToggle = siteHeader.querySelector(".menu-toggle");
+const headerNavigation = siteHeader.querySelector("nav");
+const compactHeader = matchMedia("(max-width: 860px)");
 const example = document.querySelector("#example");
 const anchorGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--anchor-gap"));
 let pendingHeaderUpdate = false;
+
+function setHeaderMenu(open) {
+  siteHeader.classList.toggle("menu-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  headerNavigation.inert = compactHeader.matches && !open;
+}
+
+menuToggle.addEventListener("click", () => {
+  setHeaderMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+});
+compactHeader.addEventListener("change", () => setHeaderMenu(false));
+siteHeader.addEventListener("click", event => {
+  if (compactHeader.matches && event.target.closest("a[href^='#']")) setHeaderMenu(false);
+});
+document.addEventListener("click", event => {
+  if (siteHeader.classList.contains("menu-open") && !siteHeader.contains(event.target) && !dialog.open) {
+    setHeaderMenu(false);
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && siteHeader.classList.contains("menu-open") && !dialog.open) {
+    setHeaderMenu(false);
+    menuToggle.focus();
+  }
+});
+setHeaderMenu(false);
+document.documentElement.classList.add("header-menu-ready");
 
 function updateHeader() {
   const headerBottom = siteHeader.getBoundingClientRect().bottom;

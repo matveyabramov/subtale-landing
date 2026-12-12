@@ -18,13 +18,18 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="header-home" href="#top"><img class="logo" src="assets/graphics/footer-wordmark.svg" alt="SUBTALE" width="1340" height="298"></a>
-      <nav aria-label="Основная навигация">
+      <button class="menu-toggle" type="button" aria-controls="header-navigation" aria-expanded="false" aria-label="Меню">
+        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="menu-close" aria-hidden="true"><use href="#close"/></svg>
+      </button>
+      <nav id="header-navigation" aria-label="Основная навигация">
         <a href="#example">Попробовать</a>
         <a href="#journey">Как работает</a>
         <a href="#difference">В чём отличие</a>
         <a href="#faq">Вопросы</a>
+        <button class="action beta-action menu-beta" data-beta>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </nav>
-      <button class="action beta-action" data-beta hidden>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="action beta-action header-beta" data-beta hidden>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </header>
   <main>
