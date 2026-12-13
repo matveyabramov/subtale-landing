@@ -30,7 +30,7 @@ compactHeader.addEventListener("change", () => setHeaderMenu(false));
 siteHeader.addEventListener("click", event => {
   if (compactHeader.matches && event.target.closest("a[href^='#']")) setHeaderMenu(false);
 });
-document.addEventListener("click", event => {
+document.addEventListener("pointerdown", event => {
   if (siteHeader.classList.contains("menu-open") && !siteHeader.contains(event.target) && !dialog.open) {
     setHeaderMenu(false);
   }

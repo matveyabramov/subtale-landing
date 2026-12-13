@@ -416,7 +416,9 @@ saveContext.onclick = () => {
 };
 
 if (!staticMode) {
-  onEntry(all(".demo"), .18, node => enter(node, 450));
+  onEntry(all(".demo"), .18, node => {
+    if (!node.closest(".depth-stack")) enter(node, 450);
+  });
   reducedMotion.addEventListener("change", () => {
     if (reducedMotion.matches) {
       all(".product *").forEach(node => effects.get(node)?.cancel());

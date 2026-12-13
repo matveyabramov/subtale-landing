@@ -1,7 +1,18 @@
 # SUBTALE Landing V2 — Developer Handoff
-12 декабря 2026 · Matvey Abramov · redesign-v2
+13 декабря 2026 · Matvey Abramov · redesign-v2
 
-This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. Foundation, the visual system and 01–05 are approved. Stage 4 and the scoped visual and UX iteration are ready for review. Wait for approval before Motion & Final Polish.
+This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. All nine sections and compact navigation are approved. Motion Pass M1 is ready for visual review. Stop before M2.
+
+## Motion Pass M1 · 13 декабря 2026
+
+Для просмотра запустите `python3 -m http.server 8000 --bind 127.0.0.1` из корня репозитория и откройте [Больше от каждого фильма](http://127.0.0.1:8000/#journey). Для сравнения доступен [обычный поток](http://127.0.0.1:8000/?static=1#journey). Кадры фильмов по-прежнему нужны локально в assets/local/.
+
+- [Механика и параметры M1](motion-specification.md#m1--scroll-architecture--13122026) описывают сглаживание колеса и закрепление 03. Новый модуль `motion/scroll.js` подключён в index.html. В product.css описаны слои и компактные отступы для раскрытых карточек. В motion/product.js исключён второй эффект входа. В cinema.css добавлены плавные якоря и блокировка фона диалога. В motion/cinema.js касание вне меню обрабатывается через pointerdown, поскольку WebKit мог пропустить click по фотографии.
+- В Chromium 158 и WebKit 26.5 через Playwright проверены размеры 1440×900, 1280×800, 1440×810, 1366×768, 1920×1080, 1024×768, 960×760, 959×820, 861×900, 860×910, 1280×720, 768×1024, 390×844, 375×812 и 320×680. На проверенных размерах нет горизонтальной прокрутки, пропавших изображений и ошибок в консоли. Проверены заголовки и шесть открытых ответов.
+- На 1440×900, 1280×800, 768×1024 и 375×812 проверены шесть шкал профиля, три вкладки словаря, закрытие по Escape и кнопке, сохранение без дублей, фильтр частичного просмотра, стрелки, обе оценки разбора и все три оценки повторения. Проверены возврат к открытым состояниям и счётчик. На десктопе клики выполнены по экранным координатам с проверкой цели и неизменности scrollY. При автоматизации следует учитывать, что Playwright locator.click() может сам прокрутить закреплённый блок перед кликом.
+- На 1440, 768 и 375 px проверены четыре якоря, возврат к Hero, CTA, диалог и раскрытие scratch с клавиатуры. На компактных экранах проверено меню. На десктопе проверены закрепление FAQ, Contextual Memory, смена кадра и исчезновение масок всех трёх фотографий Lifestyle. В обоих движках отдельно проверены прямой вход, static, reduced motion и базовый режим без JavaScript. В Chromium дополнительно проверены переходы Tab и Shift+Tab между этапами, смена режима и размера окна, сенсорное стирание, горизонтальный свайп по разбору и вертикальная прокрутка поверх него.
+- В отдельном прогоне на 1440×900 в каждом движке подано 254 события колеса. При медленной и быстрой прокрутке в обе стороны пройдены все четыре этапа по порядку. Импульс 120 px дал смещение 120 px. Проверена смена направления до затухания. В Chromium интервал между вызовами requestAnimationFrame составил 16,8 мс на 95-м процентиле и 33,4 мс в максимуме. В WebKit получены 18 и 40 мс соответственно. Chromium не зарегистрировал longtask или layout-shift в этом проходе. Это локальные замеры без записи экрана. Мобильные проверки проводились в эмуляции, физические устройства и системный Safari не тестировались.
+- Локальная запись `screenshots/m1/depth-stack.mp4` длится 28 секунд, 1440×900, 25 кадров/с. Показаны вход, четыре взаимодействия, переход к 04 и возврат. В той же папке лежат `preview.jpg` и снимки по движкам и размерам, например `chromium-1440-900-overlap.jpg` и `webkit-375-812-dictionary.jpg`. Медиа игнорируются Git. M2 и следующие итерации ожидают отдельного согласования.
 
 ## Итерация визуальной системы и UX · 12 декабря 2026
 
@@ -44,7 +55,7 @@ This package contains the agreed landing concept, copy, compositions, UX require
 
 - В 03 этапы обозначены [01]–[04] и линейными иконками. Компактный разбор показывает щит при частичном просмотре и галочку после окончания фильма.
 - В 04 раскрытое сравнение внутри жёлтой карточки показывает предыдущий и текущий контекст в двух колонках с определениями и примерами. Сохранение и Pixel Dissolve работают по прежнему сценарию.
-- Sticky Card Stacking и Scroll-driven Word Reveal описаны в Motion Specification для финального этапа.
+- На этом этапе Sticky Card Stacking и Scroll-driven Word Reveal были запланированы. Статус M1 приведён выше.
 - Локальные скриншоты UX-итерации находятся в игнорируемой папке `screenshots/product-ux/`.
 
 

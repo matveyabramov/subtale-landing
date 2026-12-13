@@ -320,3 +320,8 @@ dialog form .circle { display: grid; place-items: center }
   .header-menu-ready .logo { width:62px }
   .header-menu-ready .header-beta { padding-inline:8px; gap:6px; font-size:11px }
 }
+
+html:has(dialog[open]) { overflow:hidden }
+@media (prefers-reduced-motion:no-preference) {
+  html.smooth-links { scroll-behavior:smooth }
+}

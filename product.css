@@ -241,3 +241,64 @@
 @keyframes highlight {
   45% { background:#fed12836; box-shadow:0 0 0 7px #fed12836 }
 }
+
+/* M1. The spacer sets scroll distance. Only the original rows move. */
+#journey.depth-stack { padding-top:0; overflow:clip; overflow-anchor:none }
+.depth-stack::after { content:""; display:block; height:var(--travel) }
+.depth-stack .wrap {
+  position:sticky;
+  top:calc(var(--header-height) + var(--anchor-gap));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto 1fr;
+  min-height:calc(100svh - var(--header-height) - var(--anchor-gap));
+  padding-top:clamp(12px,4svh,40px);
+  row-gap:48px;
+}
+.depth-stack .stage {
+  grid-area:2/1;
+  margin:0;
+  padding:16px 0;
+  background:var(--paper);
+  transform-origin:top center;
+}
+.depth-stack .stage + .stage::before {
+  content:"";
+  position:absolute;
+  inset:-16px 0 auto;
+  height:15px;
+  pointer-events:none;
+  background:linear-gradient(transparent,#1515150e);
+}
+.depth-stack .stage[inert] { pointer-events:none }
+@media (max-height:959px) {
+  .depth-stack .scales div { min-height:28px }
+}
+@media (max-height:899px) {
+  .depth-stack .wrap { padding-top:12px; row-gap:42px }
+  .depth-stack .profile, .depth-stack .recap { padding-block:18px }
+  .depth-stack .scales { padding-top:12px }
+  .depth-stack .profile details { margin-top:16px }
+  .depth-stack .profile summary { padding-top:16px }
+}
+
+@media (max-height:840px) {
+  .depth-stack .stage { padding-block:10px }
+  .depth-stack .recap { padding-block:14px }
+  .depth-stack .recap .deck { padding-block:10px; gap:5px }
+  .depth-stack .recap > h4 { margin-bottom:8px }
+}
+@media (max-height:790px) {
+  .depth-stack .cover { max-height:218px }
+  .depth-stack .recap .watch-progress .switch { margin-block:5px }
+  .depth-stack .recap .deck { margin-block:6px }
+}
+@supports (interpolate-size:allow-keywords) {
+  .depth-stack .profile details::details-content {
+    interpolate-size:allow-keywords;
+    overflow:clip;
+    height:0;
+    transition:height .28s var(--ease), content-visibility .28s allow-discrete;
+  }
+  .depth-stack .profile details[open]::details-content { height:auto }
+}

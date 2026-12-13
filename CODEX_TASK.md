@@ -1,6 +1,6 @@
 # SUBTALE Landing V2 — implementation roadmap
 
-Foundation, the visual system and 01–05 are approved. Stage 4 and its scoped visual and UX iteration are ready for review. Stop before Stage 5.
+Sections 01–09, the visual system and compact navigation are approved. Stage 5 is authorized through M1 only. Scroll Architecture is ready for visual review. Stop here until the next iteration is approved. See docs/v2/README.md for QA and docs/v2/motion-specification.md for implementation details.
 
 ## First task: Foundation and first visual gate
 1. Verify branch `redesign-v2`, read `AGENTS.md` and `docs/v2/README.md`. Inspect V1 code and run it using `python3 -m http.server 8000 --bind 127.0.0.1`. Record working local asset availability and reusable modules (especially scratch-off). Do not alter V1 history or wireframe.
