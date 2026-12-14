@@ -35,9 +35,14 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           git archive HEAD index.html foundation.css cinema.css product.css brand.css motion assets/graphics wireframe/index.html wireframe/wireframe.css wireframe/wireframe.js wireframe/scratch-off.js wireframe/fonts | tar -xf - -C _site
+          # Include committed website images, preserving their existing URLs.
+          mapfile -d '' -t images < <(git ls-files -z -- 'assets/local/*.jpg' 'assets/local/*.jpeg' 'assets/local/*.png' 'assets/local/*.webp' 'assets/local/*.avif' 'assets/local/*.gif' 'assets/local/*.svg' 'assets/local/*.JPG' 'assets/local/*.JPEG' 'assets/local/*.PNG' 'assets/local/*.WEBP' 'assets/local/*.AVIF' 'assets/local/*.GIF' 'assets/local/*.SVG')
+          if (( ${#images[@]} > 0 )); then
+            git archive HEAD "${images[@]}" | tar -xf - -C _site
+          fi
           touch _site/.nojekyll
           test -f _site/index.html
-          # Local-only media, design references, docs and agent files are excluded.
+          # Design references, private captures, raw source videos, docs and agent files are excluded.
 
       - name: Upload SUBTALE static website
         uses: actions/upload-pages-artifact@v3

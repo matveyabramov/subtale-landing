@@ -5,8 +5,7 @@ dist/
 .env.*
 !.env.example
 
-# Local-only media, design references and capture outputs
-/assets/local/
+# Design references and capture outputs (site images in assets/local/ may be tracked)
 /references/motion-prototypes/
 /screenshots/
 /playwright-report/
