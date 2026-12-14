@@ -3,10 +3,7 @@ name: Deploy SUBTALE to GitHub Pages
 on:
   push:
     branches:
-      - main
-    paths:
-      - "wireframe/**"
-      - ".github/workflows/deploy-pages.yml"
+      - redesign-v2
   workflow_dispatch:
 
 permissions:
@@ -20,6 +17,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/redesign-v2'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -31,10 +29,20 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare public static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          git archive HEAD index.html foundation.css cinema.css product.css brand.css motion assets/graphics wireframe/index.html wireframe/wireframe.css wireframe/wireframe.js wireframe/scratch-off.js wireframe/fonts | tar -xf - -C _site
+          touch _site/.nojekyll
+          test -f _site/index.html
+          # Local-only media, design references, docs and agent files are excluded.
+
       - name: Upload SUBTALE static website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./wireframe
+          path: ./_site
 
       - name: Deploy to GitHub Pages
         id: deployment
