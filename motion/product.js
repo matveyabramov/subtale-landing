@@ -1,3 +1,4 @@
+import { swipeCards } from "./recap.js";
 import { staticMode, reducedMotion, onEntry } from "./shared.js";
 
 const get = selector => document.querySelector(selector);
@@ -8,8 +9,11 @@ const effects = new WeakMap();
 const comparisonButton = ["Вспомнить", "Сравнить значения", "Сравнить нюансы"];
 const saveLabel = ["Сохранить контекст", "Сохранить новое значение", "Сохранить выражение"];
 const savedLabel = ["Контекст сохранён", "Значение сохранено", "Выражение сохранено"];
-const filmEnd = 109;
-const partial = 35;
+const watchedMinutes = 35;
+const filmTitles = {
+  "ted-lasso": "Ted Lasso", severance: "Severance", "the-studio": "The Studio",
+  "bad-sisters": "Bad Sisters", coda: "CODA", shrinking: "Shrinking", "fly-me-to-the-moon": "Fly Me to the Moon"
+};
 
 // Keep short Russian function words attached to the word that follows.
 function typeset(text) {
@@ -58,22 +62,26 @@ function switches(selector, change) {
 
 const moments = [
   {
-    phrase: "Take a rain check", kind: "Идиома", occurrenceTime: 12, safeExplanationTime: 12,
+    phrase: "Take a rain check", kind: "Идиома", question: "Знакомо ли тебе это выражение?",
+    occurrenceTime: 12, safeExplanationTime: 12,
     meaning: "Вежливо перенести предложение на другой раз.",
     example: "Can I take a rain check on dinner?", image: "ted-lasso"
   },
   {
-    phrase: "It’s my Groundhog Day.", kind: "Культурная отсылка", occurrenceTime: 22, safeExplanationTime: 22,
+    phrase: "It’s my Groundhog Day.", kind: "Культурная отсылка", question: "Понимаешь ли ты эту отсылку?",
+    occurrenceTime: 22, safeExplanationTime: 22,
     meaning: "Отсылка к фильму «День сурка». Ситуация повторяется снова и снова.",
     example: "Every Monday feels like Groundhog Day.", image: "severance"
   },
   {
-    phrase: "Well, that went brilliantly.", kind: "Ирония", occurrenceTime: 30, safeExplanationTime: 30,
+    phrase: "Well, that went brilliantly.", kind: "Ирония", question: "Понимаешь ли ты иронию?",
+    occurrenceTime: 30, safeExplanationTime: 30,
     meaning: "Если всё прошло неудачно, реплика может означать противоположное буквальному смыслу.",
     example: "We missed the train. Well, that went brilliantly.", image: "the-studio"
   },
   {
-    phrase: "The key was here all along.", kind: "Скрытый смысл", occurrenceTime: 32, safeExplanationTime: 109,
+    phrase: "The key was here all along.", kind: "Скрытый смысл", question: "Заметил ли ты подсказку?",
+    occurrenceTime: 32, safeExplanationTime: 109,
     meaning: "В финале выяснилось, что ключ всё время был рядом. Ранняя деталь оказалась подсказкой к развязке.",
     example: "I knew it all along.", image: "bad-sisters"
   }
@@ -84,30 +92,30 @@ const pickup = {
 };
 
 // Two sample cards are available before the first save. New entries live in this page only.
+const eligible = moments.filter(item =>
+  item.occurrenceTime <= watchedMinutes && item.safeExplanationTime <= watchedMinutes);
 const collection = new Set([pickup, moments[1]]);
 const reviewed = new Set();
 const initialCount = Number(get("#repeated").textContent);
 const hintCounts = [get("#previous-hints"), get("#current-hints")].map(node => Number(node.textContent));
 all(".bars i").forEach((bar, i) => {
-  bar.style.height = (88 * hintCounts[i] / Math.max(...hintCounts)) + "px";
+  bar.style.setProperty("--ratio", hintCounts[i] / Math.max(...hintCounts));
 });
 let current = moments[0];
 
 function reviewQueue() {
   return [...collection].filter(item => !item.safeExplanationTime || eligible.includes(item));
 }
-function updateTotal() {
-  get("#total").textContent = collection.has(current)
-    ? "Сохранено · " + reviewQueue().length
-    : "Пример повторения";
+function syncTerm() {
+  const stored = collection.has(moments[0]);
+  get("#save-term").textContent = stored ? "✓ В коллекции" : "＋ Сохранить выражение";
+  get("#save-term").setAttribute("aria-disabled", String(stored));
 }
 function save(item) {
+  if (collection.has(item)) return false;
   collection.add(item);
-  updateTotal();
-  if (item === moments[0]) {
-    get("#save-term").textContent = "✓ В коллекции";
-    get("#save-term").setAttribute("aria-disabled", "true");
-  }
+  if (item === moments[0]) syncTerm();
+  return true;
 }
 
 const term = get("#term");
@@ -118,14 +126,16 @@ function showDefinition(open) {
   definition.hidden = !open;
   if (open) {
     enter(definition, 200);
-    definition.querySelector(".circle").focus({ preventScroll: true });
+    definition.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
   } else term.focus({ preventScroll: true });
 }
 term.onclick = () => showDefinition(definition.hidden);
 get(".definition .circle").onclick = () => showDefinition(false);
-get(".movie").onkeydown = event => {
-  if (event.key === "Escape" && !definition.hidden) showDefinition(false);
-};
+// WebKit may return focus to the body after a pointer click on a tab.
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || definition.hidden || definition.closest("[inert]")) return;
+  if (event.target === document.body || get(".movie").contains(event.target)) showDefinition(false);
+});
 switches(".definition .switch", index => {
   all(".definition p").forEach((text, i) => {
     text.hidden = i !== index;
@@ -134,99 +144,23 @@ switches(".definition .switch", index => {
 });
 get("#save-term").onclick = () => save(moments[0]);
 
-let eligible;
-let position = 0;
-const deck = get(".deck");
-const explain = get("#explain");
-function present(offset, focus = false) {
-  const before = deck.offsetHeight;
-  effects.get(deck)?.cancel();
-  position = (position + offset + eligible.length) % eligible.length;
-  const item = eligible[position];
-  get("#kind").textContent = item.kind;
-  get("#counter").textContent = (position + 1) + " / " + eligible.length;
-  get("#line").textContent = typeset(item.phrase);
-  get("#interpretation").hidden = true;
-  get("#interpretation").textContent = "";
-  get("#judgment").hidden = true;
-  explain.hidden = false;
-  if (offset || focus) resizeCard(deck, before);
-  if (focus) explain.focus({ preventScroll: true });
-}
-function filterMoments(through) {
-  eligible = moments.filter(item => Math.max(item.occurrenceTime, item.safeExplanationTime) <= through);
-  position = 0;
-  const complete = through === filmEnd;
-  get(".watch-progress progress").value = through;
-  get("#watch-label").textContent = `Просмотрено ${through} из ${filmEnd} мин`;
-  get("#watch-percent").textContent = Math.round(100 * through / filmEnd) + "%";
-  get("#safety-status").textContent = complete ? "Весь сюжет открыт" : typeset("Защита от спойлеров");
-  get(".safety-shield").toggleAttribute("hidden", complete);
-  get(".safety-check").toggleAttribute("hidden", !complete);
-  get("#safety-detail").textContent = typeset(complete
-    ? "Доступен разбор всего фильма"
-    : "Разбор доступен только в пределах просмотренного");
-  get("#safety-detail").append(" · " + eligible.length + " материала");
-  get("#recap-note").textContent = "";
-  present(0);
-}
-filterMoments(partial);
-switches(".recap .switch", index => {
-  filterMoments(index ? filmEnd : partial);
-  if (!index) {
-    if (current.safeExplanationTime > partial) practice(moments[0]);
-    get("#practice-note").textContent = "Повторов за сеанс · " + repetitions;
-    if (get(".latest div").textContent === moments[3].phrase) get(".latest div").textContent = pickup.phrase;
-  }
-  updateTotal();
+swipeCards(get(".recap"), eligible, (item, unknown) => {
+  const added = unknown && save(item);
+  // Retire the introductory preview once the user begins choosing materials.
+  if (!collection.has(current)) nextCard();
+  return added;
+}, item => {
+  collection.delete(item);
+  syncTerm();
+  if (current === item) nextCard();
 });
-explain.onclick = () => {
-  const before = deck.offsetHeight;
-  effects.get(deck)?.cancel();
-  get("#interpretation").textContent = typeset(eligible[position].meaning);
-  get("#interpretation").hidden = false;
-  explain.hidden = true;
-  get("#judgment").hidden = false;
-  get("#recap-note").textContent = "";
-  resizeCard(deck, before);
-  get("#judgment button").focus({ preventScroll: true });
-};
-all("#judgment button").forEach((button, index) => {
-  button.onclick = () => {
-    if (!index) save(eligible[position]);
-    get("#recap-note").textContent = index ? "Отмечено как понятное" : "Выражение в коллекции";
-    present(1, true);
-  };
-});
-all(".arrows button").forEach((button, i) => button.onclick = () => present(i ? 1 : -1));
-get(".recap").addEventListener("keydown", event => {
-  if (event.defaultPrevented) return;
-  if (["ArrowLeft","ArrowRight"].includes(event.key)) {
-    event.preventDefault();
-    present(event.key === "ArrowRight" ? 1 : -1, deck.contains(document.activeElement));
-  }
-});
-let start;
-deck.onpointerdown = event => {
-  start = { x: event.clientX, y: event.clientY };
-};
-deck.onpointercancel = () => { start = null; };
-deck.onpointerup = event => {
-  if (!start) return;
-  const dx = event.clientX - start.x;
-  if (Math.abs(dx) > Math.max(45, Math.abs(event.clientY - start.y))) {
-    present(dx < 0 ? 1 : -1);
-    deck.addEventListener("click", e => e.stopPropagation(), { capture: true, once: true, signal: AbortSignal.timeout(200) });
-  }
-  start = null;
-};
 
 const flip = get("#flip");
 const reverse = get("#reverse");
 function practice(item) {
   current = item;
-  updateTotal();
-  get("#word").textContent = typeset(item.phrase);
+  get(".practice-shot .stamp").textContent = filmTitles[item.image];
+  get("#word").textContent = item.phrase;
   get(".practice-shot").style.backgroundImage = "url(" + still(item.image) + ")";
   get("#question").hidden = flip.hidden = false;
   reverse.hidden = true;
@@ -237,6 +171,7 @@ function nextCard() {
   const queue = reviewQueue();
   practice(queue[(queue.indexOf(current) + 1) % queue.length]);
   enter(get(".pair"), 280);
+  get("#practice-note").textContent = "Следующее выражение — " + current.phrase;
 }
 get("#next-word").onclick = nextCard;
 practice(current);
@@ -246,16 +181,15 @@ flip.onclick = () => {
   enter(reverse, 240);
   get(".ratings button").focus({ preventScroll: true });
 };
-let repetitions = 0;
 all(".ratings button").forEach(button => {
   button.onclick = () => {
     if (reverse.hidden) return;
-    repetitions++;
     reviewed.add(current.phrase);
-    get("#practice-note").textContent = current.phrase + " · " + button.textContent + " · Повторов за сеанс " + repetitions;
+    const rating = current.phrase + " · " + button.textContent;
     get("#repeated").textContent = initialCount + reviewed.size;
     get(".latest div").textContent = current.phrase;
     nextCard();
+    get("#practice-note").prepend(rating + ". ");
     flip.focus({ preventScroll: true });
   };
 });

@@ -66,9 +66,17 @@ function depthStack() {
   const hold = .19;
   let stacked = false;
   let travel, step, inset, rise, active, previous;
+  let flowIndex = -1;
 
   function render() {
-    if (!stacked) return;
+    if (!stacked) {
+      // Remember the row in view before switching from the narrow layout.
+      flowIndex = stages.findIndex(stage => {
+        const rect = stage.getBoundingClientRect();
+        return rect.top <= innerHeight / 2 && rect.bottom > innerHeight / 2;
+      });
+      return;
+    }
     const distance = clamp(inset - section.getBoundingClientRect().top, 0, travel);
     if (distance === previous) return;
     previous = distance;
@@ -113,7 +121,8 @@ function depthStack() {
       section.classList.add("depth-stack");
       inset = parseFloat(getComputedStyle(pin).top);
       if (pin.offsetHeight + inset <= innerHeight + 1) {
-        const fraction = pinned ? previous / step : null;
+        const returning = !stacked && flowIndex > 0;
+        const fraction = pinned ? previous / step : returning ? flowIndex + hold / 2 : null;
         step = Math.round(innerHeight * .98);
         travel = Math.round(step * (stages.length - 1 + .21));
         rise = innerHeight - inset - stages[0].offsetTop + 26;
@@ -129,6 +138,7 @@ function depthStack() {
     }
     release();
     if (pinned) window.scrollBy({ top: current.getBoundingClientRect().top - top, behavior: "instant" });
+    render();
   }
 
   // Inert rows cannot be native Tab targets. At a row boundary move the
@@ -147,13 +157,23 @@ function depthStack() {
   });
 
   window.addEventListener("scroll", render, { passive: true });
-  window.addEventListener("resize", layout);
+  // WebKit can deliver resize before updating its media query matches.
+  let layoutFrame;
+  function queueLayout() {
+    cancelAnimationFrame(layoutFrame);
+    layoutFrame = requestAnimationFrame(layout);
+  }
+  window.addEventListener("resize", queueLayout);
+  desktop.addEventListener("change", queueLayout);
   window.addEventListener("pageshow", render);
   reducedMotion.addEventListener("change", layout);
   new ResizeObserver(() => {
-    if (stacked && pin.offsetHeight + inset > innerHeight + 1) layout();
+    if (stacked && pin.offsetHeight + inset > innerHeight + 1) queueLayout();
   }).observe(pin);
   layout();
+  document.fonts.ready.then(() => {
+    if (!stacked && desktop.matches && !reducedMotion.matches) layout();
+  });
 }
 
 if (!staticMode) {

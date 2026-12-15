@@ -13,7 +13,9 @@ const headerCta = siteHeader.querySelector(".header-beta");
 const menuToggle = siteHeader.querySelector(".menu-toggle");
 const headerNavigation = siteHeader.querySelector("nav");
 const compactHeader = matchMedia("(max-width: 860px)");
-const example = document.querySelector("#example");
+const anchors = [...headerNavigation.querySelectorAll("a")].map(link => ({
+  link, section: document.querySelector(link.hash)
+}));
 const anchorGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--anchor-gap"));
 let pendingHeaderUpdate = false;
 
@@ -46,7 +48,13 @@ document.documentElement.classList.add("header-menu-ready");
 
 function updateHeader() {
   const headerBottom = siteHeader.getBoundingClientRect().bottom;
-  headerCta.hidden = example.getBoundingClientRect().top > headerBottom + anchorGap + 1;
+  const boundary = headerBottom + anchorGap + 1;
+  const active = anchors.findLast(({ section }) => section.getBoundingClientRect().top <= boundary);
+  headerCta.hidden = !active;
+  for (const anchor of anchors) {
+    if (anchor === active) anchor.link.setAttribute("aria-current", "location");
+    else anchor.link.removeAttribute("aria-current");
+  }
   pendingHeaderUpdate = false;
 }
 
@@ -60,7 +68,8 @@ window.addEventListener("scroll", queueHeaderUpdate, { passive: true });
 window.addEventListener("resize", queueHeaderUpdate);
 window.addEventListener("pageshow", queueHeaderUpdate);
 if ("ResizeObserver" in window) {
-  new ResizeObserver(queueHeaderUpdate).observe(document.querySelector("#top"));
+  const observer = new ResizeObserver(queueHeaderUpdate);
+  document.querySelectorAll("main > section").forEach(section => observer.observe(section));
 }
 updateHeader();
 silverScratch();
