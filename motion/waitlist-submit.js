@@ -1,8 +1,9 @@
-// Set only in the release with approved consent copy and links. Pages stays local.
+// Independent release gate. Publishing the documents must never start collection.
+const registrationOpen = false;
 const documentLink = document.querySelector("#consent-info a[data-consent-version][href]");
 const consentVersion = documentLink?.dataset.consentVersion;
-export const production = location.origin === "https://subtale.ru" &&
-  documentLink?.origin === location.origin && /^[0-9][A-Za-z0-9._-]{0,63}$/.test(consentVersion);
+export const production = registrationOpen && location.origin === "https://subtale.ru" &&
+  documentLink?.href === "https://subtale.ru/consent/" && /^[0-9][A-Za-z0-9._-]{0,63}$/.test(consentVersion);
 let failNext = new URLSearchParams(location.search).get("waitlist") === "error";
 
 export async function submitWaitlist(application, signal) {

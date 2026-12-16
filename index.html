@@ -441,7 +441,10 @@
       <div class="credits">
         <div class="school" role="img" aria-label="HSE Art and Design School"></div>
         <div>Автор: Матвей Абрамов<br>Куратор: Сергей Гриднев</div>
-        <span>Политика конфиденциальности</span>
+        <nav aria-label="Персональные данные">
+          <a href="privacy/">Политика конфиденциальности</a>
+          <a href="consent/">Согласие на обработку данных</a>
+        </nav>
       </div>
     </div>
   </footer>
@@ -450,7 +453,7 @@
     <form method="dialog" novalidate autocomplete="off" spellcheck="false">
       <h2 id="beta-title" tabindex="-1" autofocus>Бета-тест SUBTALE</h2>
       <p>Оставь свои контакты — напишем, когда начнём приглашать участников бета-теста.</p>
-      <p class="demo-note" id="beta-demo">Запись пока не открыта. Используй тестовые данные.</p>
+      <p class="demo-note" id="beta-demo">Демо. Запись закрыта, данные никуда не отправляются. Используй вымышленные контакты.</p>
       <div class="sr" aria-hidden="true">
         <input name="website" tabindex="-1" autocomplete="off" aria-label="Оставь поле пустым">
       </div>
@@ -470,10 +473,12 @@
       <hr>
       <div class="consent">
         <input id="beta-consent" type="checkbox" name="consent" required aria-labelledby="consent-label consent-link" aria-describedby="consent-error">
-        <div><label id="consent-label" for="beta-consent">Даю согласие на</label> <button id="consent-link" type="button" aria-controls="consent-info" aria-expanded="false">обработку персональных данных</button>
+        <div id="consent-info">
+          <label id="consent-label" for="beta-consent">Даю согласие на</label>
+          <a id="consent-link" href="consent/" data-consent-version="1.0" target="_blank" rel="noopener noreferrer">обработку персональных данных</a>
+          <a href="privacy/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
         </div>
       </div>
-      <p id="consent-info" hidden><span class="demo-consent">Документ ещё готовится. В демоверсии галочка не имеет юридической силы. Данные никуда не отправляются.</span></p>
       <p class="error" id="consent-error"></p>
       <p class="error" id="submit-error" role="alert"></p>
       <button class="action beta-action ready" type="submit">Записаться на бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>

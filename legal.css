@@ -1,0 +1,20 @@
+body {
+  width: min(760px, 100% - 40px);
+  margin: 0 auto 80px;
+  overflow-wrap: anywhere;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: clamp(36px, 7vw, 72px);
+}
+h1 { font-size: clamp(28px, 6vw, 50px); hyphens: auto }
+h2 { margin-top: 2em; font-size: clamp(23px, 4vw, 30px); line-height: 1.18 }
+p { margin-top: 1.15em; color: #d6d6db; font-size: clamp(16px, 2vw, 18px); line-height: 1.65; letter-spacing: -.012em }
+strong { color: white; font-weight: 600 }
+a { text-decoration: underline; text-underline-offset: .2em }
+a:hover, .draft { color: var(--yellow) }
+.draft { margin-bottom: 20px; font-size: 15px }

@@ -33,13 +33,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p _site
-          git archive HEAD index.html foundation.css cinema.css product.css brand.css motion assets/graphics wireframe/index.html wireframe/wireframe.css wireframe/wireframe.js wireframe/scratch-off.js wireframe/fonts | tar -xf - -C _site
-          # Include committed website images, preserving their existing URLs.
-          mapfile -d '' -t images < <(git ls-files -z -- 'assets/local/*.jpg' 'assets/local/*.jpeg' 'assets/local/*.png' 'assets/local/*.webp' 'assets/local/*.avif' 'assets/local/*.gif' 'assets/local/*.svg' 'assets/local/*.JPG' 'assets/local/*.JPEG' 'assets/local/*.PNG' 'assets/local/*.WEBP' 'assets/local/*.AVIF' 'assets/local/*.GIF' 'assets/local/*.SVG')
-          if (( ${#images[@]} > 0 )); then
-            git archive HEAD "${images[@]}" | tar -xf - -C _site
-          fi
+          python3 .github/timeweb/package.py _site
+          git archive HEAD wireframe/index.html wireframe/wireframe.css wireframe/wireframe.js wireframe/scratch-off.js | tar -xf - -C _site
           touch _site/.nojekyll
           test -f _site/index.html
           # Design references, private captures, raw source videos, docs and agent files are excluded.

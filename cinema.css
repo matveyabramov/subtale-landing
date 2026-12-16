@@ -398,9 +398,9 @@ html:has(dialog[open]) { overflow:hidden }
 .waitlist .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #d6d6db }
 .waitlist .consent label { font-weight: 400 }
 .consent input { margin: 1px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--yellow); cursor: pointer }
-.consent button { padding: 0; background: none; border: none; text-align: left; text-decoration: underline; text-underline-offset: 3px }
-.consent button:hover { color: var(--yellow) }
-#consent-info { margin-top: 10px; font-size: 14px }
+.consent a { text-decoration: underline; text-underline-offset: 3px }
+.consent a:hover { color: var(--yellow) }
+.consent a + a { display: block; width: fit-content; margin-top: 8px }
 .waitlist .action { width: 100%; margin-top: 20px; white-space: normal; text-wrap: balance; font-size: 16px }
 .waitlist .action:disabled { opacity: .8; cursor: wait }
 .waitlist .action:disabled svg { display: none }

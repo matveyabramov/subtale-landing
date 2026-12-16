@@ -27,15 +27,12 @@ export function initWaitlist(dialog) {
   const failure = form.querySelector("#submit-error");
   const result = dialog.querySelector(".beta-result");
   const title = result.querySelector("h2");
-  const info = form.querySelector("#consent-info");
-  const details = form.querySelector("[aria-controls]");
   const viewport = window.visualViewport;
   const preview = new URLSearchParams(location.search).get("waitlist") === "preview";
   if (production) {
     for (const note of dialog.querySelectorAll(".demo-note")) note.remove();
     dialog.removeAttribute("aria-describedby");
     title.removeAttribute("aria-describedby");
-    info.querySelector(".demo-consent")?.remove();
   } else if (preview && ["localhost", "127.0.0.1"].includes(location.hostname)) {
     for (const note of dialog.querySelectorAll(".demo-note")) note.classList.add("sr");
   }
@@ -124,8 +121,7 @@ export function initWaitlist(dialog) {
     attempted = false;
     for (const input of form.querySelectorAll("[aria-invalid]")) input.removeAttribute("aria-invalid");
     for (const node of form.querySelectorAll(".error")) node.textContent = "";
-    info.hidden = result.hidden = true;
-    details.setAttribute("aria-expanded", "false");
+    result.hidden = true;
     title.querySelector("span").textContent = "";
     form.hidden = false;
     dialog.setAttribute("aria-labelledby", "beta-title");
@@ -134,11 +130,6 @@ export function initWaitlist(dialog) {
     if (window.scrollY !== pageTop) window.scrollTo({ top: pageTop, behavior: "instant" });
   });
 
-  details.onclick = () => {
-    info.hidden = !info.hidden;
-    details.setAttribute("aria-expanded", String(!info.hidden));
-    if (!info.hidden) info.scrollIntoView({ block: "nearest" });
-  };
   form.addEventListener("input", () => {
     failure.textContent = "";
     if (attempted) showErrors(application());

@@ -1,6 +1,7 @@
 """Export the reviewed public files from HEAD into a new directory."""
 
 import argparse
+import posixpath
 import re
 import subprocess
 from html.parser import HTMLParser
@@ -9,6 +10,9 @@ from pathlib import Path
 
 FILES = frozenset("""
 index.html
+privacy/index.html
+consent/index.html
+legal.css
 foundation.css
 cinema.css
 product.css
@@ -59,12 +63,21 @@ class Page(HTMLParser):
                 self.urls.update(item.split()[0] for item in value.split(","))
 
 
-def verify(site):
-    page = Page()
-    page.feed((site / "index.html").read_text())
-    required = page.urls | {"index.html", "wireframe/fonts/OFL.txt"}
+def verify(site, preview=False):
+    required = {"index.html", "wireframe/fonts/OFL.txt"}
     for name in FILES:
         path = site / name
+        if path.suffix == ".html":
+            source = path.read_text()
+            if name != "index.html" and not preview and ('class="draft"' in source or '[' in source):
+                raise SystemExit(f"Unapproved legal document: {name}")
+            page = Page()
+            page.feed(source)
+            for url in page.urls:
+                if url.startswith("mailto:"):
+                    continue
+                target = url + "index.html" if url.endswith("/") else url
+                required.add(posixpath.normpath(posixpath.join(posixpath.dirname(name), target)))
         if path.suffix in (".html", ".css"):
             required.update(re.findall(r"""url\(\s*["']?([^"')\s]+)""", path.read_text()))
         if path.suffix == ".js":
@@ -112,6 +125,16 @@ def package(site, backend=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path)
-    parser.add_argument("--backend", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--backend", type=Path)
+    mode.add_argument("--preview", action="store_true", help="Local frontend only, including working drafts")
     args = parser.parse_args()
-    package(args.site, args.backend)
+    if args.preview:
+        args.site.mkdir()
+        for name in FILES:
+            target = args.site / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(Path(name).read_bytes())
+        verify(args.site, preview=True)
+    else:
+        package(args.site, args.backend)

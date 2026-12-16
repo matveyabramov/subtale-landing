@@ -16,11 +16,14 @@ async function check(browser, engine, [width, height], mode) {
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", e => { if (e.type() === "error") errors.push(e.text()); });
   const origin = mode === "pages" ? "https://demo.invalid" : "https://subtale.ru";
-  await page.route("**/*", route => {
+  const base = origin + (mode === "pages" ? "/subtale-landing/" : "/");
+  await page.context().route("**/*", route => {
     const req = route.request();
     const url = new URL(req.url());
     assert.equal(url.origin, origin);
-    const file = url.pathname.slice(1) || "index.html";
+    assert(req.url().startsWith(base));
+    const relative = url.pathname.slice(new URL(base).pathname.length);
+    const file = !relative || relative.endsWith("/") ? relative + "index.html" : relative;
     if (file === "api/waitlist.php") {
       assert.equal(mode, "production");
       assert.equal(req.method(), "POST");
@@ -28,16 +31,15 @@ async function check(browser, engine, [width, height], mode) {
       return route.fulfill({ json: { status: requests.length === 1 ? "unavailable" : "received" } });
     }
     assert.equal(req.method(), "GET");
-    assert.match(file, /^(index\.html|[a-z]+\.css|(assets|motion|wireframe)\/[\w./-]+)$/);
-    if (file === "index.html" && mode !== "closed") {
-      const body = fs.readFileSync(file, "utf8").replace('<p id="consent-info" hidden>',
-        '<p id="consent-info" hidden><a href="/fixture" data-consent-version="1.0">Тест</a>');
-      return route.fulfill({ body, contentType: "text/html" });
+    assert.match(file, /^(index\.html|[a-z]+\.css|(consent|privacy|assets|motion|wireframe)\/[\w./-]+)$/);
+    if (file === "motion/waitlist-submit.js" && mode !== "closed") {
+      const body = fs.readFileSync(file, "utf8").replace("const registrationOpen = false", "const registrationOpen = true");
+      return route.fulfill({ body, contentType: "text/javascript" });
     }
     return route.fulfill({ path: file });
   });
   try {
-    await page.goto(origin + (width === 1120 ? "/?static=1" : "/"));
+    await page.goto(base + (width === 1120 ? "?static=1" : "?waitlist=preview"));
     await page.evaluate(() => document.fonts.ready);
     const trigger = page.locator(".hero [data-beta]");
     if (hasTouch) await trigger.tap();
@@ -53,13 +55,35 @@ async function check(browser, engine, [width, height], mode) {
       [...document.images].every(img => !img.complete || img.naturalWidth > 0) &&
       document.querySelectorAll("h1").length === 1));
     if ([1440,390].includes(width)) {
-      await page.screenshot({path: `screenshots/m63/${engine}-${width}x${height}-${mode}.png`});
+      await page.screenshot({path: `screenshots/m64/${engine}-${width}x${height}-${mode}.png`});
     }
     const submit = page.locator("dialog [type=submit]");
     await submit.click();
     assert.equal(await page.evaluate(() => document.activeElement.id), "beta-name");
     await page.fill("#beta-name", "Тест");
     await page.fill("#beta-email", "fixture@example.invalid");
+    assert.equal(await page.isChecked("#beta-consent"), false);
+    if (mode !== "production") {
+      assert(await page.locator("#beta-demo").evaluate(el => el.offsetWidth > 10));
+      for (const slug of ["consent", "privacy"]) {
+        const link = page.locator(`#consent-info a[href="${slug}/"]`);
+        assert.equal(await page.locator(`.credits a[href="${slug}/"]`).count(), 1);
+        const popup = page.waitForEvent("popup");
+        if (hasTouch) await link.tap();
+        else { await link.focus(); await page.keyboard.press("Enter"); }
+        const doc = await popup;
+        await doc.waitForLoadState();
+        assert.equal(doc.url(), base + slug + "/");
+        assert(await doc.evaluate(async () => {
+          await document.fonts.ready;
+          return document.documentElement.scrollWidth <= innerWidth && document.images[0].naturalWidth &&
+            document.querySelectorAll("h1").length === 1 && document.querySelector("header a").href === new URL("../", location).href;
+        }));
+        if (mode === "pages") await doc.screenshot({path: `screenshots/m64/${engine}-${width}-${slug}.png`,fullPage:true});
+        await doc.close();
+        assert.equal(await page.inputValue("#beta-email"), "fixture@example.invalid");
+      }
+    }
     await page.check("#beta-consent");
     if (mode === "production") {
       await submit.click();
@@ -80,7 +104,7 @@ async function check(browser, engine, [width, height], mode) {
     await page.waitForSelector("dialog:not([open])", {state:"attached"});
     await page.waitForFunction(() => document.activeElement.matches(".hero [data-beta]"));
     assert.deepEqual(errors, []);
-  } finally { await page.close(); }
+  } finally { await page.context().close(); }
 }
 
 (async () => {

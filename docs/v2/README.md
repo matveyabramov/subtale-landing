@@ -3,9 +3,15 @@
 
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. All nine sections and compact navigation are approved. The most recent milestone below supersedes older development notes.
 
+## M6.4 · Локальное ревью · 16 декабря 2026
+
+[Политика](../../privacy/index.html) и [согласие](../../consent/index.html) совпадают с текстами [Issue №1](https://github.com/matveyabramov/subtale-landing/issues/1). Рабочая сборка для ревью — `python3 .github/timeweb/package.py dist --preview` в новый каталог, затем `python3 -m http.server 8064 --bind 127.0.0.1 --directory dist`. Публикация черновиков заблокирована в обеих сборках. Не отправлять их в публичный Git. Список условий — [в инструкции](waitlist.md#до-публикации-документов).
+
+На восьми размерах Chromium и WebKit проверены форма и документы, сохранение значений при открытии ссылок в новой вкладке, отсутствие горизонтального переполнения. На 1440×900 и 390×844 дополнительно проверены префикс Pages, отсутствие отправки в демо и имитация API версии 1.0. Снимки в `screenshots/m64/`. Проверены локальные HTTP 200 и отказ сборки с черновиками.
+
 ## M6.3 · Запись на бета-тест · 16 декабря 2026
 
-[Инструкция по Timeweb](waitlist.md) · [Roadmap](../../CODEX_TASK.md). Владелец подтвердил настройку трёх таблиц, PHP 8.3 и 8.5, Telegram и закрытой конфигурации. Фронтенд 84ac7e3 прошёл проверку SHA-256 через production, Pages опубликован. Перед загрузкой API workflow проверяет выключенную регистрацию и SMTP, три пустые таблицы и запуск worker. Реальная доставка в Telegram и Crontab ещё не проверены. Регистрация и SMTP выключены. Новые и повторные запросы с валидными данными в локальном тесте возвращают одинаковый ответ без изменения существующих заявок.
+[Инструкция по Timeweb](waitlist.md) · [Roadmap](../../CODEX_TASK.md). Владелец подтвердил настройку трёх таблиц, PHP 8.3 и 8.5, Telegram и закрытой конфигурации. Фронтенд 84ac7e3 прошёл проверку SHA-256 через production, Pages опубликован. [Timeweb 0025495](https://github.com/matveyabramov/subtale-landing/actions/runs/49842327727) подтвердил закрытый API (GET 405, POST 503 closed), выключенный SMTP, три пустые таблицы и запуск worker. [Pages](https://github.com/matveyabramov/subtale-landing/actions/runs/49842327669) прошёл после повтора. Реальная доставка в Telegram и Crontab ещё не проверены. Регистрация и SMTP выключены. Новые и повторные запросы с валидными данными в локальном тесте возвращают одинаковый ответ без изменения существующих заявок.
 
 - На временной MySQL 8.4 и PHP 8.3 проверены закрытый режим, валидация, лимит, одновременная отправка, откат, независимые повторы уведомлений, удаление и восстановление дампа. Для HTTPS Telegram и SMTPS использованы локальные TLS-серверы. Реальных сообщений не отправляли.
 - Chromium и WebKit через Playwright, 1440×900, 1440×810, 1280×800, 1120×830, 960×760, 768×1024, 390×844 и 320×680. Проверены открытие формы, клавиатура, фокус, эмуляция касаний, статический режим, reduced motion и переполнение. На 1440×900 и 390×844 дополнительно проверены Pages и будущий production с локальными ответами API, включая ошибку и повтор. Снимки в `screenshots/m63/`. Физические устройства не проверялись.

@@ -9,8 +9,8 @@ Sections 01–09, the visual system and compact navigation are approved. See doc
 - M6.3.2 · PHP API and form integration tested locally. Collection stays closed. No approved consent link or production configuration is included.
 - M6.3.3 · Personal chat configured. Delivery test pending. Crontab is unavailable on the trial plan. Test manually after deployment and verify scheduled execution before registration.
 - M6.3.4 · SMTP deferred until corporate mail is available. Email enqueueing and delivery are disabled by default. Keep the temporary public contact separate from notifications.
-- M6.3.5 · Review [infrastructure, workflow, secret migration and rollback](docs/v2/waitlist.md) with the owner before first backend deployment. No push with the backend enabled before approval. Owner approved closed backend after frontend verification with production environment secrets.
-- M6.4 · Separate approval for the privacy policy, standalone consent, retention and legal settings, then a distinct owner decision to open registration. No real data during M6.3.
+- M6.3.5 · [Closed production deployment](docs/v2/waitlist.md) verified in 0025495. Old repository secrets retained.
+- M6.4 · Local drafts from Issue #1 pending owner approval of operator details, dates, retention and processing. Do not push drafts. Registration requires a separate decision.
 
 Earlier stage instructions below are historical.
 
