@@ -82,6 +82,22 @@ export function initWaitlist(dialog) {
     });
   }
 
+  function onBackdrop(event) {
+    if (event.target !== dialog) return false;
+    const rect = dialog.getBoundingClientRect();
+    return event.clientX < rect.left || event.clientX >= rect.right ||
+      event.clientY < rect.top || event.clientY >= rect.bottom;
+  }
+
+  let startedOutside = false;
+  dialog.addEventListener("pointerdown", event => {
+    startedOutside = !pending && onBackdrop(event);
+  });
+  dialog.addEventListener("click", event => {
+    if (startedOutside && !pending && onBackdrop(event)) dialog.close();
+    startedOutside = false;
+  });
+
   dialog.querySelector(".circle").onclick = result.querySelector("button").onclick = () => dialog.close();
   dialog.addEventListener("close", () => {
     viewport?.removeEventListener("resize", fitViewport);
@@ -89,7 +105,7 @@ export function initWaitlist(dialog) {
     pending?.abort();
     pending = null;
     busy(false);
-    form.reset();
+    startedOutside = false;
     attempted = false;
     for (const input of form.querySelectorAll("[aria-invalid]")) input.removeAttribute("aria-invalid");
     for (const node of form.querySelectorAll(".error")) node.textContent = "";
@@ -139,6 +155,8 @@ export function initWaitlist(dialog) {
       return;
     }
     if (signal.aborted || !dialog.open) return;
+    pending = null;
+    form.reset();
     title.querySelector("span").textContent = data.name;
     dialog.setAttribute("aria-labelledby", title.id);
     dialog.setAttribute("aria-describedby", "beta-disclaimer");
