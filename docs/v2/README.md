@@ -3,6 +3,12 @@
 
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. All nine sections and compact navigation are approved. Motion Pass M1 is ready for visual review. Stop before M2.
 
+## M5.1 · Композиция Hero · 16 декабря 2026
+
+- В `index.html` и `cinema.css` немного расширен кадр, а CTA опущена до его нижней границы. От 1120 px левая граница кадра делит карточку реплики пополам, и все три элемента выровнены по нижнему краю в исходном состоянии. При меньшей ширине карточка остаётся внутри кадра. Маска появления открывает фотографию, карточка проявляется своим слоем.
+- В Chromium и WebKit через Playwright проверены 16 размеров от 320×680 до 1920×1080, включая 1440×900, 1440×810, 1280×800, 768×1024, 390×844 и обе стороны брейкпоинта 1120 px. Проверены геометрия, загрузка изображений, отсутствие горизонтальной прокрутки и ошибок консоли, hover, клавиатура, эмуляция касаний, диалог записи, переход к Scratch-off и раскрытие объяснения, `?static=1`, reduced motion и режим без JavaScript.
+- Локальный запуск `python3 -m http.server 8000 --bind 127.0.0.1`. Скриншоты для визуальной проверки находятся в игнорируемой папке `screenshots/m51-hero/`.
+
 ## Финальные правки дизайна · 15 декабря 2026
 
 Для локального просмотра запустите `python3 -m http.server 8000 --bind 127.0.0.1` из корня проекта и откройте [лендинг](http://127.0.0.1:8000/). Эта итерация уточняет предыдущие описания секций. Она сохраняет механику M1.
