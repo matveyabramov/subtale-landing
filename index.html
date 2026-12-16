@@ -28,9 +28,9 @@
         <a href="#journey">Как работает</a>
         <a href="#memory">Преимущества</a>
         <a href="#faq">Вопросы</a>
-        <button class="action beta-action menu-beta" data-beta>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="action beta-action menu-beta" data-beta data-source="mobile_menu">Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </nav>
-      <button class="action beta-action header-beta" data-beta hidden>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="action beta-action header-beta" data-beta data-source="header" hidden>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </header>
   <aside class="panel cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
@@ -43,7 +43,8 @@
       Немного о cookie
     </h2>
     <button class="cookie-close" type="button" aria-label="Закрыть без изменения настроек"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <p>Мы используем cookie и Яндекс Метрику, чтобы понимать, как ты пользуешься сайтом, и делать SUBTALE лучше.</p>
+    <p>Мы используем cookie, Яндекс Метрику и Вебвизор для анализа посещений и улучшения сайта. Вебвизор записывает взаимодействия с интерфейсом. С твоего согласия включим аналитику; при отказе сайт продолжит работать.</p>
+    <a href="analytics-consent/" target="_blank" rel="noopener noreferrer">Согласие на аналитику</a><br>
     <a href="privacy/#cookies" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
     <div class="cookie-actions">
       <button type="button" class="action compact" data-choice="denied">Отклонить</button>
@@ -57,7 +58,7 @@
           <h1 id="headline"><span>Кино в&nbsp;оригинале</span> <span>становится ближе</span></h1>
           <p>SUBTALE помогает понимать живую речь, замечать скрытые смыслы и&nbsp;использовать выражения из&nbsp;кино в&nbsp;повседневном общении</p>
           <div class="actions">
-            <button class="action beta-action" data-beta>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="action beta-action" data-beta data-source="hero">Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
           </div>
           <noscript>SUBTALE в&nbsp;разработке. Запись пока закрыта</noscript>
         </div>
@@ -98,9 +99,9 @@
 
             <fieldset autocomplete="off">
               <legend>Что&nbsp;герой имеет в&nbsp;виду?</legend>
-              <label><input type="radio" name="scene-choice" autocomplete="off" value="weather">Он хочет проверить погоду</label>
-              <label><input type="radio" name="scene-choice" autocomplete="off" value="later"><span class="choice-text">Он вежливо переносит предложение на&nbsp;другой раз</span><span class="correct-marker" hidden><svg aria-hidden="true"><use href="#check"/></svg><span class="sr">Верный вариант</span></span></label>
-              <label><input type="radio" name="scene-choice" autocomplete="off" value="never">Он окончательно отказывается</label>
+              <label><input class="ym-disable-keys" type="radio" name="scene-choice" autocomplete="off" value="weather">Он хочет проверить погоду</label>
+              <label><input class="ym-disable-keys" type="radio" name="scene-choice" autocomplete="off" value="later"><span class="choice-text">Он вежливо переносит предложение на&nbsp;другой раз</span><span class="correct-marker" hidden><svg aria-hidden="true"><use href="#check"/></svg><span class="sr">Верный вариант</span></span></label>
+              <label><input class="ym-disable-keys" type="radio" name="scene-choice" autocomplete="off" value="never">Он окончательно отказывается</label>
             </fieldset>
             <div class="foil">
               <img class="foil-image" src="assets/graphics/scene-foil.svg" alt="">
@@ -451,7 +452,7 @@
       <div class="invitation">
         <h2 id="credits-title">Попробуй Subtale<br> одним из первых</h2>
         <p>Оставь заявку — напишем, когда начнём приглашать участников бета-теста</p>
-        <button class="action beta-action" data-beta>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="action beta-action" data-beta data-source="footer">Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <noscript>Запись на бета-тест пока не открыта</noscript>
       </div>
       <img class="credits-logo" src="assets/graphics/footer-wordmark.svg" alt="SUBTALE" width="1340" height="298">
@@ -466,53 +467,53 @@
       </div>
     </div>
   </footer>
-  <dialog class="panel waitlist" aria-labelledby="beta-title" aria-describedby="beta-demo">
+  <dialog class="panel waitlist ym-hide-content" aria-labelledby="beta-title" aria-describedby="beta-demo">
     <button class="circle" type="button" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
     <form method="dialog" novalidate autocomplete="off" spellcheck="false">
       <h2 id="beta-title" tabindex="-1" autofocus>Бета-тест SUBTALE</h2>
       <p>Оставь свои контакты — напишем, когда начнём приглашать участников бета-теста.</p>
       <p class="demo-note" id="beta-demo">Демо. Запись закрыта, данные никуда не отправляются. Используй вымышленные контакты.</p>
       <div class="sr" aria-hidden="true">
-        <input name="website" tabindex="-1" autocomplete="off" aria-label="Оставь поле пустым">
+        <input class="ym-disable-keys" name="website" tabindex="-1" autocomplete="off" aria-label="Оставь поле пустым">
       </div>
 
       <label for="beta-name">Имя</label>
-      <input id="beta-name" name="name" required maxlength="100" placeholder="Как тебя зовут?" aria-describedby="name-error">
-      <p class="error" id="name-error"></p>
+      <input class="ym-disable-keys" id="beta-name" name="name" required maxlength="100" placeholder="Как тебя зовут?" aria-describedby="name-error">
+      <p class="error ym-hide-content" id="name-error"></p>
       <fieldset aria-label="Контакты">
         <label for="beta-social">Telegram или другая соцсеть</label>
-        <input id="beta-social" name="social" maxlength="255" placeholder="@username или ссылка" autocapitalize="off" aria-describedby="contact-hint contact-error">
+        <input class="ym-disable-keys" id="beta-social" name="social" maxlength="255" placeholder="@username или ссылка" autocapitalize="off" aria-describedby="contact-hint contact-error">
         <label for="beta-email">Электронная почта</label>
-        <input id="beta-email" type="email" name="email" maxlength="254" placeholder="example@mail.com" aria-describedby="contact-hint contact-error email-error">
-        <p class="error" id="email-error"></p>
+        <input class="ym-disable-keys" id="beta-email" type="email" name="email" maxlength="254" placeholder="example@mail.com" aria-describedby="contact-hint contact-error email-error">
+        <p class="error ym-hide-content" id="email-error"></p>
         <p id="contact-hint">Достаточно указать один способ связи</p>
-        <p class="error" id="contact-error"></p>
+        <p class="error ym-hide-content" id="contact-error"></p>
       </fieldset>
       <hr>
       <div class="consent">
-        <input id="beta-consent" type="checkbox" name="consent" required aria-labelledby="consent-label consent-link" aria-describedby="consent-error">
+        <input class="ym-disable-keys" id="beta-consent" type="checkbox" name="consent" required aria-labelledby="consent-label consent-link" aria-describedby="consent-error">
         <div id="consent-info">
           <label id="consent-label" for="beta-consent">Даю согласие на</label>
           <a id="consent-link" href="consent/" data-consent-version="1.0" target="_blank" rel="noopener noreferrer">обработку персональных данных</a>
           <a href="privacy/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
         </div>
       </div>
-      <p class="error" id="consent-error"></p>
+      <p class="error ym-hide-content" id="consent-error"></p>
       <div class="consent age">
-        <input id="beta-adult" type="checkbox" name="adult" required aria-describedby="adult-error">
+        <input class="ym-disable-keys" id="beta-adult" type="checkbox" name="adult" required aria-describedby="adult-error">
         <label for="beta-adult">Мне исполнилось 18 лет</label>
       </div>
-      <p class="error" id="adult-error"></p>
-      <p class="error" id="submit-error" role="alert"></p>
+      <p class="error ym-hide-content" id="adult-error"></p>
+      <p class="error ym-hide-content" id="submit-error" role="alert"></p>
       <button class="action beta-action ready" type="submit">Записаться на бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </form>
-    <div class="beta-result" hidden>
+    <div class="beta-result ym-hide-content" hidden>
       <svg class="recap-check" viewBox="0 0 36 28" aria-hidden="true">
         <path d="M0 10h6v6H0zM5 15h6v6H5z"/>
         <path d="M10 20h6v6h-6zM15 15h6v6h-6z"/>
         <path d="M20 10h6v6h-6zM25 5h6v6h-6zM30 0h6v6h-6z"/>
       </svg>
-      <h2 id="beta-success" tabindex="-1" aria-describedby="beta-disclaimer">Спасибо, <span></span>!</h2>
+      <h2 class="ym-hide-content" id="beta-success" tabindex="-1" aria-describedby="beta-disclaimer">Спасибо, <span></span>!</h2>
       <p>Если контакт уже есть в списке, прежняя заявка останется без изменений.</p>
       <p class="demo-note" id="beta-disclaimer">Демо. Заявка не сохранена, уведомлений не будет.</p>
       <button class="action beta-action ready" type="button">Продолжить знакомство с SUBTALE</button>

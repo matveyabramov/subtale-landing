@@ -1,3 +1,4 @@
+import { goal } from "./analytics.js";
 import { closed, production, submitWaitlist } from "./waitlist-submit.js";
 
 function failureMessage(error) {
@@ -92,6 +93,7 @@ export function initWaitlist(dialog) {
       opener = button;
       pageTop = window.scrollY;
       dialog.showModal();
+      if (production) goal("beta_open", button.dataset.source);
       dialog.scrollTop = 0;
       if (viewport) {
         fitViewport();

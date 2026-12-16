@@ -1,3 +1,4 @@
+import { goal } from "./analytics.js";
 import { clamp, reducedMotion, staticMode, onEntry } from "./shared.js";
 
 export function silverScratch() {
@@ -134,6 +135,7 @@ export function silverScratch() {
 
   function reveal() {
     open = true;
+    goal("scratch_complete");
     endStroke();
     foil.classList.add("is-revealed");
     answer.setAttribute("aria-hidden", "false");

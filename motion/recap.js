@@ -1,3 +1,4 @@
+import { pendingGoal } from "./analytics.js";
 import { clamp, reducedMotion, staticMode } from "./shared.js";
 
 const plural = new Intl.PluralRules("ru");
@@ -53,6 +54,7 @@ export function swipeCards(recap, items, decide, undoDecision) {
     leaving = true;
     const added = decide(item, unknown);
     history.push({ item, added });
+    const completed = history.length === items.length && pendingGoal("recap_complete");
     const sign = unknown ? -1 : 1;
     const slide = animate({ transform: deck.style.transform || "none" }, {
       transform: `translateX(${sign * 114}%) rotate(${sign * 10}deg)`, opacity: 0
@@ -61,6 +63,7 @@ export function swipeCards(recap, items, decide, undoDecision) {
       leaving = false;
       deck.style.removeProperty("transform");
       present(recap.contains(document.activeElement));
+      if (completed) completed();
       animate({ transform: "translateY(-7px) scale(.96)", opacity: .8 }, { transform: "none", opacity: 1 }, 165);
     }
     if (slide) slide.finished.then(finish, finish);

@@ -1,3 +1,4 @@
+import { pendingGoal } from "./analytics.js";
 // Independent release gate. Publishing the documents must never start collection.
 const registrationOpen = false;
 const documentLink = document.querySelector("#consent-info a[data-consent-version][href]");
@@ -10,6 +11,7 @@ let failNext = new URLSearchParams(location.search).get("waitlist") === "error";
 export async function submitWaitlist(application, signal) {
   if (closed) throw new Error("closed");
   if (production) {
+    const received = pendingGoal("beta_received");
     const controller = new AbortController();
     const cancel = () => controller.abort();
     signal.throwIfAborted();
@@ -29,6 +31,7 @@ export async function submitWaitlist(application, signal) {
       if (response.status !== 200 || result?.status !== "received") {
         throw new Error(result?.status || "unavailable");
       }
+      if (!signal.aborted) received();
     } finally {
       clearTimeout(timer);
       signal.removeEventListener("abort", cancel);

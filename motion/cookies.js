@@ -1,8 +1,7 @@
-const version = "1.0";
+const version = "2.0";
 const preview = ["localhost", "127.0.0.1"].includes(location.hostname) &&
   new URLSearchParams(location.search).get("cookies") === "preview";
 
-// A future adapter must load analytics lazily in start() and revoke it in stop().
 export function initCookieConsent(analytics = null) {
   const live = analytics && location.origin === "https://subtale.ru";
   if (!preview && !live) return;
@@ -11,7 +10,7 @@ export function initCookieConsent(analytics = null) {
   const banner = document.querySelector("#cookie-banner");
   const settings = document.querySelector("#cookie-settings");
   let fromFooter = false;
-  let running = false;
+  let running;
 
   function read() {
     try {
@@ -61,6 +60,9 @@ export function initCookieConsent(analytics = null) {
   }
   window.addEventListener("storage", event => {
     if (event.key === key || event.key === null) apply(read());
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) apply(read());
   });
   apply(read());
 }

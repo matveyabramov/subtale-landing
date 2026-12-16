@@ -1,3 +1,4 @@
+import { goal, pendingGoal } from "./analytics.js";
 import { swipeCards } from "./recap.js";
 import { staticMode, reducedMotion, onEntry } from "./shared.js";
 
@@ -134,6 +135,7 @@ function showDefinition(open) {
   term.setAttribute("aria-expanded", String(open));
   definition.hidden = !open;
   if (open) {
+    goal("dictionary_open");
     enter(definition, 200);
     definition.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
   } else term.focus({ preventScroll: true });
@@ -199,6 +201,7 @@ flip.onclick = () => {
 all(".ratings button").forEach(button => {
   button.onclick = () => {
     if (reverse.hidden) return;
+    goal("practice_rate");
     reviewed.add(current.phrase);
     const rating = current.phrase + " · " + button.textContent;
     get("#repeated").textContent = initialCount + reviewed.size;
@@ -333,6 +336,7 @@ switches("#memory .switch", memory);
 memory(0);
 recall.onclick = () => {
   if (active === 0) {
+    goal("memory_reveal");
     recalled = true;
     get("#sense").textContent = typeset(cases[active].item.meaning);
     updateContextActions();
@@ -345,6 +349,7 @@ recall.onclick = () => {
   effects.get(card)?.cancel();
   contrast.hidden = !contrast.hidden;
   if (!contrast.hidden) {
+    goal("memory_reveal");
     const { previous, item } = cases[active];
     [previous, item].forEach((entry, index) => {
       const column = contrast.children[index];
@@ -385,10 +390,18 @@ if (!staticMode) {
     enter(get(".latest"), 700, 1250);
     all(".bars i").forEach(bar => enter(bar, 800, 1050, "scaleY(0)"));
   });
-  get(".profile details").ontoggle = event => {
-    if (event.target.open) enter(get(".scales"), 320);
-  };
 }
+let profileOpened;
+get(".profile summary").addEventListener("click", event => {
+  profileOpened = event.currentTarget.parentElement.open ? null : pendingGoal("film_profile_open");
+});
+get(".profile details").ontoggle = event => {
+  if (event.target.open) {
+    profileOpened?.();
+    if (!staticMode) enter(get(".scales"), 320);
+  }
+  profileOpened = null;
+};
 
 // An optional local data-src enables muted background video on supported devices.
 const video = get(".progress-media video");

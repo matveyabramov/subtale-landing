@@ -12,11 +12,13 @@ FILES = frozenset("""
 index.html
 privacy/index.html
 consent/index.html
+analytics-consent/index.html
 legal.css
 foundation.css
 cinema.css
 product.css
 brand.css
+motion/analytics.js
 motion/brand.js
 motion/cinema.js
 motion/cookies.js
@@ -75,7 +77,12 @@ def verify(site, preview=False):
             page = Page()
             page.feed(source)
             for url in page.urls:
-                if url.startswith("mailto:"):
+                if url.startswith("mailto:") or (name in {"privacy/index.html", "analytics-consent/index.html"} and url in {
+                    "https://yandex.ru/legal/confidential/",
+                    "https://yandex.ru/legal/metrica_termsofuse/ru/",
+                    "https://yandex.ru/support/metrica/ru/general/cookie-usage",
+                    "https://yandex.ru/support/metrica/ru/webvisor/requirements",
+                }):
                     continue
                 url = url.partition("#")[0]
                 target = url + "index.html" if url.endswith("/") else url
