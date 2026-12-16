@@ -1,5 +1,12 @@
 import { clamp, reducedMotion, staticMode } from "./shared.js";
 
+const plural = new Intl.PluralRules("ru");
+function summary(total, added) {
+  const materials = { one: "материал", few: "материала", many: "материалов" };
+  const expressions = { one: "новое выражение", few: "новых выражения", many: "новых выражений" };
+  return `Ты разобрал ${total} ${materials[plural.select(total)]} и добавил ${added} ${expressions[plural.select(added)]} в свою коллекцию`;
+}
+
 export function swipeCards(recap, items, decide, undoDecision) {
   const find = selector => recap.querySelector(selector);
   const stack = find(".deck-stack");
@@ -7,6 +14,7 @@ export function swipeCards(recap, items, decide, undoDecision) {
   const line = find("#line");
   const prompt = find("#interpretation");
   const explain = find("#explain");
+  const repeat = find("#repeat-words");
   const undo = find("#undo");
   const history = [];
   let drag, effect, leaving = false;
@@ -18,15 +26,18 @@ export function swipeCards(recap, items, decide, undoDecision) {
     stack.dataset.layers = Math.min(2, Math.max(0, remaining - 1));
     find("#kind").textContent = item?.kind ?? "";
     find("#counter").textContent = Math.min(history.length + 1, items.length) + " / " + items.length;
+    find(".bar").hidden = !item;
+    find(".recap-check").toggleAttribute("hidden", !!item);
+    repeat.hidden = !!item;
     line.lang = item ? "en" : "ru";
     line.textContent = item?.phrase ?? "Разбор завершён";
-    prompt.textContent = item?.question ?? "Добавлено в коллекцию — " + added;
-    explain.textContent = item ? "Посмотреть значение" : "Попробовать ещё раз";
+    prompt.textContent = item?.question ?? summary(history.length, added);
+    explain.textContent = item ? "Посмотреть значение" : "Пройти ещё раз";
     explain.hidden = false;
     find("#judgment").hidden = !item;
     find("#recap-note").textContent = item ? "Добавлено в коллекцию — " + added : "";
     undo.hidden = !history.length;
-    if (focus) explain.focus({ preventScroll: true });
+    if (focus) (item ? explain : repeat).focus({ preventScroll: true });
   }
 
   function animate(from, to, duration) {

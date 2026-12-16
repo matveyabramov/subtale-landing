@@ -116,6 +116,19 @@
 .deck h4 { font-size:clamp(26px,2.65vw,40px) }
 .deck p { margin:0; color:#49494c; max-width:32em }
 #explain, #undo { font-size:15px; background:none; padding:0; min-height:44px; border:0; text-decoration:underline; text-underline-offset:4px }
+.recap-check { width:46px; height:40px; padding:7px; background:var(--yellow); border-radius:10px; fill:var(--night); stroke:none }
+.deck-content:has(#repeat-words:not([hidden])) { padding:0; gap:4px }
+.deck .recap-check:not([hidden]) ~ p { max-width:24em; text-wrap:balance; margin:4px 0 10px }
+#repeat-words { background:var(--yellow); font-size:16px; padding:10px 18px; min-height:46px }
+#repeat-words:hover { background:#ffdf60 }
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.static) .recap-check:not([hidden]) path { animation:assemble-check .24s var(--ease) var(--delay, 0ms) both }
+  .recap-check path:nth-child(2) { --delay:65ms }
+  .recap-check path:nth-child(3) { --delay:130ms }
+}
+@keyframes assemble-check {
+  from { opacity:0; transform:translateY(-5px) }
+}
 #explain:hover { text-decoration-color:#c99500 }
 #undo:hover { color:var(--yellow) }
 .deck :where(#judgment) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; border-top:1px solid #0002; padding-top:16px }

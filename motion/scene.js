@@ -140,11 +140,12 @@ export function silverScratch() {
     button.setAttribute("aria-expanded", "true");
     buttonLabel.textContent = "Попробовать ещё раз";
     const selected = choices.find(input => input.checked);
-    result.textContent = selected === correctChoice ? "Верно" :
-      selected ? "Неверно" : "Верный вариант отмечен";
+    const outcome = selected === correctChoice ? "correct" : selected ? "other" : "skipped";
+    const feedback = result.querySelector(`[data-answer="${outcome}"]`);
+    feedback.classList.add("is-current");
     correctMarker.hidden = false;
     const correctText = correctChoice.labels[0].querySelector(".choice-text").textContent;
-    status.textContent = [result.textContent, "Верный вариант: " + correctText, answer.querySelector(".meaning-text").textContent.trim()].join(". ");
+    status.textContent = [feedback.textContent, "Верный вариант: " + correctText, answer.querySelector(".meaning-text").textContent.trim()].join(". ");
     choices.forEach(input => { input.disabled = true; });
     flecks.replaceChildren();
   }
@@ -157,7 +158,7 @@ export function silverScratch() {
     button.setAttribute("aria-expanded", "false");
     buttonLabel.textContent = "Показать объяснение";
     status.textContent = "";
-    result.textContent = "Верный вариант отмечен";
+    result.querySelector(".is-current")?.classList.remove("is-current");
     correctMarker.hidden = true;
     choices.forEach(input => { input.checked = false; input.disabled = false; });
     mask.fill(0);

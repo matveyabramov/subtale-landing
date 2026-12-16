@@ -58,6 +58,13 @@ function balancedWheel() {
   reducedMotion.addEventListener("change", syncWheel);
 }
 
+let showStage = stage => stage.querySelector(".demo").scrollIntoView({ block: "center" });
+document.querySelector("#repeat-words").addEventListener("click", () => {
+  const nextWord = document.querySelector("#next-word");
+  showStage(nextWord.closest(".stage"));
+  nextWord.focus({ preventScroll: true });
+});
+
 function depthStack() {
   const section = document.querySelector("#journey");
   const pin = section.querySelector(".wrap");
@@ -141,6 +148,14 @@ function depthStack() {
     render();
   }
 
+  const showInFlow = showStage;
+  showStage = stage => {
+    if (!stacked) return showInFlow(stage);
+    const next = stages.indexOf(stage);
+    window.scrollBy({ top: section.getBoundingClientRect().top - inset + (next + hold / 2) * step, behavior: "instant" });
+    render();
+  };
+
   // Inert rows cannot be native Tab targets. At a row boundary move the
   // document and focus together. Everywhere else keep normal tab order.
   pin.addEventListener("keydown", event => {
@@ -151,8 +166,7 @@ function depthStack() {
       .filter(node => node.getClientRects().length);
     if (event.target !== controls(stages[active]).at(event.shiftKey ? 0 : -1)) return;
     event.preventDefault();
-    window.scrollBy({ top: section.getBoundingClientRect().top - inset + (next + hold / 2) * step, behavior: "instant" });
-    render();
+    showStage(stages[next]);
     controls(stages[next]).at(event.shiftKey ? -1 : 0)?.focus({ preventScroll: true });
   });
 

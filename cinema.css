@@ -329,12 +329,21 @@ label:hover, label:has(:checked) { background: #00000006 }
 .benefit-description { display: block; max-width: 18em }
 dialog form .circle { display: grid; place-items: center }
 .scratch-result {
+  display: grid;
   visibility: hidden;
   color: var(--yellow);
   font-size: 13px;
   font-weight: 550;
 }
-.is-revealed .scratch-result { visibility: visible }
+/* Reserve the tallest message even when only one wraps. */
+.scratch-result span { grid-area: 1 / 1 }
+.is-revealed .scratch-result .is-current { visibility: visible }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.static) .is-revealed .scratch-result { animation: feedback-in .32s var(--ease) both }
+}
+@keyframes feedback-in {
+  from { opacity: 0; transform: translateY(4px) }
+}
 .correct-marker:not([hidden]) {
   display: grid;
   place-items: center;

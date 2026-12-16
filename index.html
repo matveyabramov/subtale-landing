@@ -89,7 +89,11 @@
             <div class="foil">
               <img class="foil-image" src="assets/graphics/scene-foil.svg" alt="">
               <div class="scratch-answer" id="meaning" aria-hidden="true">
-                <div class="scratch-result">Верный вариант отмечен</div>
+                <div class="scratch-result">
+                  <span data-answer="correct">Отлично! Ты уловил смысл реплики</span>
+                  <span data-answer="other">Теперь ты знаешь ещё одно выражение</span>
+                  <span data-answer="skipped">Ещё одно выражение стало понятнее</span>
+                </div>
                 <h3 lang="en">Take a&nbsp;rain&nbsp;check</h3>
                 <div class="meaning-text">Вежливо отказаться сейчас, оставив возможность принять предложение позже. В&nbsp;этой ситуации герой не&nbsp;отвергает приглашение окончательно</div>
               </div>
@@ -204,9 +208,15 @@
               <div class="deck">
                 <div class="bar"><span id="kind">Идиома</span><span id="counter"></span></div>
                 <div class="deck-content" aria-live="polite" aria-atomic="true">
+                  <svg class="recap-check" viewBox="0 0 36 28" aria-hidden="true" hidden>
+                    <path d="M0 10h6v6H0zM5 15h6v6H5z"/>
+                    <path d="M10 20h6v6h-6zM15 15h6v6h-6z"/>
+                    <path d="M20 10h6v6h-6zM25 5h6v6h-6zM30 0h6v6h-6z"/>
+                  </svg>
                   <h4 id="line" lang="en">Take a rain check</h4>
                   <p id="interpretation">Знакомо ли тебе это выражение?</p>
                   <noscript><details><summary>Посмотреть значение</summary>Вежливо перенести предложение на другой раз</details></noscript>
+                  <button class="action" id="repeat-words" hidden>Повторить выражения ↓</button>
                   <button id="explain">Посмотреть значение</button>
                 </div>
                 <div id="judgment">
