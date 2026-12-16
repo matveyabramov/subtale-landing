@@ -126,7 +126,7 @@
 #judgment small { display:block; font-size:13px; margin-top:6px; color:#5b5b5e; text-align:center }
 .recap-footer { min-height:44px; margin-top:6px }
 #undo { flex:none }
-.practice { background:transparent; padding:0; color:var(--night); overflow:visible; width:min(100%,680px); justify-self:center }
+.practice { background:transparent; padding:0; color:var(--night); overflow:visible; width:100%; justify-self:end }
 .practice .bar { margin-bottom:12px }
 #next-word { color:var(--night); border-color:#0003; font-size:20px }
 #next-word:hover { background:#0001 }
@@ -145,13 +145,11 @@
 .ratings button:hover { background:#fffc }
 #memory {
   text-align:center; background:radial-gradient(ellipse at center,#25262a,transparent 72%),var(--night);
-  padding-block:clamp(24px,3.8svh,48px);
 }
 #memory h2 { font-size:clamp(38px,min(4.6vw,6.6svh),66px); margin:auto }
 #memory h2 + p { max-width:53em; font-size:clamp(16px,1.25vw,19px); margin:14px auto 18px; text-wrap:balance; color:#c7c7cb }
 #memory .switch { margin:0 auto 16px; border:1px solid var(--edge) }
 #memory .switch button { padding-inline:20px; font-size:16px }
-#memory .wrap > small { display:block; font-size:13px; color:var(--muted) }
 .frames { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) }
 .frame { aspect-ratio:16/9; padding:clamp(14px,1.45vw,22px); min-width:0 }
 .frame canvas { position:absolute; inset:0; width:100%; height:100%; z-index:-2 }
@@ -160,7 +158,7 @@
 .frame p { font-size:clamp(20px,1.75vw,26px) }
 .links { width:51%; height:20px; margin:auto; border:1px solid #fed128a1; border-top:0; border-radius:0 0 12px 12px; position:relative }
 .links::after { content:""; position:absolute; top:100%; height:18px; border-left:1px solid #fed128a1 }
-.context { margin:18px auto 10px; text-align:left; display:grid; grid-template-columns:1fr auto; align-items:center; gap:20px; min-height:134px; padding:18px 24px; border-radius:var(--media) }
+.context { margin:18px auto 0; text-align:left; display:grid; grid-template-columns:1fr auto; align-items:center; gap:20px; min-height:134px; padding:18px 24px; border-radius:var(--media) }
 .context h4 { margin-top:5px; font-size:clamp(24px,2.1vw,32px) }
 .context-copy p { margin-top:6px }
 @media (min-width:960px) {
@@ -168,7 +166,6 @@
   .context { width:68% }
 }
 @media (min-width:960px) and (max-height:810px) {
-  #memory { padding-block:20px }
   #memory h2 + p { margin:10px auto 14px; font-size:16px }
   .context { min-height:122px; padding-block:14px }
 }
@@ -323,9 +320,13 @@
   pointer-events:none;
   background:linear-gradient(transparent,#1515150e);
 }
-/* Reserve both sides of the review, so flipping cannot unpin the stack. */
-.depth-stack .practice { max-width:clamp(444px, 130svh - 556px, 680px) }
-.depth-stack .pair .yellow { min-height:204px; padding:14px 20px }
+/* Fit the 16:9 shot into the pinned row after the toolbar and either side of the card. */
+.depth-stack .stage:last-child { container-type:size }
+.depth-stack .practice {
+  --review-height:204px;
+  max-width:calc((100cqh - 44px - 12px - var(--review-height)) * 16 / 9);
+}
+.depth-stack .pair .yellow { min-height:var(--review-height); padding:14px 20px }
 .depth-stack .practice h4 { font-size:26px }
 .depth-stack .stage[inert] { pointer-events:none }
 @media (max-height:959px) {

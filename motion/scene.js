@@ -108,7 +108,11 @@ export function silverScratch() {
   }
 
   function move(event) {
-    if (open || pointerId !== event.pointerId) return;
+    if (open) return;
+    if (pointerId !== event.pointerId) {
+      const hover = pointerId === undefined && event.pointerType === "mouse" && !event.buttons;
+      if (!hover || !choices.some(input => input.checked)) return;
+    }
     if (!cells) drawCover();
     if (!cells) return;
     const rect = canvas.getBoundingClientRect();
@@ -189,6 +193,9 @@ export function silverScratch() {
     move(event);
   });
   canvas.addEventListener("pointermove", move);
+  canvas.addEventListener("pointerleave", event => {
+    if (pointerId === undefined && event.pointerType === "mouse") previous = null;
+  });
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) canvas.addEventListener(name, event => {
     if (event.pointerId === pointerId) endStroke();
   });
