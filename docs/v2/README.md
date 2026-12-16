@@ -3,6 +3,12 @@
 
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. All nine sections and compact navigation are approved. Motion Pass M1 is ready for visual review. Stop before M2.
 
+## Hero · Финальная композиция · 16 декабря 2026
+
+Вместо выноса карточки в M5.1 реплика стоит внутри кадра внизу слева. Фотография и карточка остаются одной ссылкой. На десктопе текст и кнопка образуют группу по центру высоты кадра. Под общей линией сразу идут три преимущества.
+
+В Chrome и WebKit ширину кадра сравнили до и после на десяти размерах от 320×680 до 1470×956, включая 1470×810. Проверили наведение, клики, Enter, эмуляцию касаний, переход к заданию и открытие формы. Снимки в `screenshots/hero-final/`. Запуск из корня проекта `python3 -m http.server 8054 --bind 127.0.0.1`.
+
 ## M5.4 · Форма бета-теста · 16 декабря 2026
 
 Запуск из корня проекта `python3 -m http.server 8054 --bind 127.0.0.1`. Кнопки в Hero, шапке, меню и футере открывают общий диалог.
