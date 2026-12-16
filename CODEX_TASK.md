@@ -1,6 +1,17 @@
 # SUBTALE Landing V2 — implementation roadmap
 
-Sections 01–09, the visual system and compact navigation are approved. Stage 5 is authorized through M1 only. Scroll Architecture is ready for visual review. Stop here until the next iteration is approved. See docs/v2/README.md for QA and docs/v2/motion-specification.md for implementation details.
+Sections 01–09, the visual system and compact navigation are approved. See docs/v2/README.md for the current QA record and docs/v2/motion-specification.md for motion details.
+
+## M6 · Publication and registration
+
+- M6.2 · The frontend is deployed to Timeweb from redesign-v2. GitHub Pages remains a separate static demo.
+- M6.3.1 · MySQL schema, consent timestamps and version, independent contact uniqueness, deletion and backup restore tested locally. Provisioning in Timeweb remains pending.
+- M6.3.2 · PHP API and form integration tested locally. Collection stays closed. No approved consent link or production configuration is included.
+- M6.3.3–4 · Transactional notification queue, Telegram and SMTP tested with synthetic data on local TLS fixtures. Timeweb cron, credentials, DKIM and live delivery still require verification.
+- M6.3.5 · Review [infrastructure, workflow, secret migration and rollback](docs/v2/waitlist.md) with the owner before first backend deployment. No push with the backend enabled before approval. The production environment migration is a proposal.
+- Next stage · Separate approval for the privacy policy, standalone consent, retention and legal settings, then a distinct owner decision to open registration. No real data during M6.3.
+
+Earlier stage instructions below are historical.
 
 ## First task: Foundation and first visual gate
 1. Verify branch `redesign-v2`, read `AGENTS.md` and `docs/v2/README.md`. Inspect V1 code and run it using `python3 -m http.server 8000 --bind 127.0.0.1`. Record working local asset availability and reusable modules (especially scratch-off). Do not alter V1 history or wireframe.

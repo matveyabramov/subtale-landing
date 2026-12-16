@@ -10,7 +10,21 @@ fail() { echo "$1" >&2; exit 1; }
 cd -P -- "$dest"
 [[ "$PWD" == "$dest" && -w . && -x . && -O . ]] || fail "Unsafe destination or permissions"
 
-if [[ "$phase" == prepare ]]; then
+if [[ "$phase" == backend ]]; then
+  cd -P ..
+  [[ "$PWD" == "${dest%/*}" && -O . && -w . ]] || fail "Unsafe site root"
+  [[ ! -L waitlist-app ]] || fail "Refusing backend symlink"
+  if [[ ! -e waitlist-app ]]; then
+    mkdir -m 700 waitlist-app
+  fi
+  [[ -d waitlist-app && -O waitlist-app && -w waitlist-app && -x waitlist-app &&
+     "$(stat -c %a waitlist-app)" == 700 ]] || fail "Unsafe backend directory"
+  cd -P waitlist-app
+  for file in storage.php notifications.php worker.php; do
+    [[ ! -L "$file" && ( ! -e "$file" || ( -f "$file" && -O "$file" ) ) ]] || fail "Unsafe backend file"
+  done
+  exit 0
+elif [[ "$phase" == prepare ]]; then
   command -v rsync >/dev/null
   for file in "$@"; do
     [[ ! -L "$file" && ( ! -e "$file" || -f "$file" ) ]] || fail "Unsafe file: $file"

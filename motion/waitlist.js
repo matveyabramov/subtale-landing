@@ -1,4 +1,15 @@
-import { submitWaitlist } from "./waitlist-submit.js";
+import { production, submitWaitlist } from "./waitlist-submit.js";
+
+function failureMessage(error) {
+  if (!production) return "Тестовая отправка не удалась. Попробуй ещё раз.";
+  switch (error.message) {
+    case "limited": return "Слишком много попыток. Попробуй через 10 минут.";
+    case "closed": return "Запись пока закрыта.";
+    case "invalid": return "Проверь имя и контакты. Для соцсети укажи @username или ссылку на профиль.";
+    case "conflict": return "Не удалось записаться с этими контактами. Проверь их или напиши на hello@subtale.ru.";
+    default: return "Не удалось подтвердить запись. Попробуй ещё раз.";
+  }
+}
 
 function validate({ name, social, email, consent }, invalidEmail) {
   return {
@@ -6,7 +17,7 @@ function validate({ name, social, email, consent }, invalidEmail) {
     contact: social || email ? "" : "Укажи соцсеть или электронную почту.",
     email: email && (invalidEmail || !email.split("@")[1]?.includes("."))
       ? "Проверь адрес почты, например example@mail.com." : "",
-    consent: consent ? "" : "Отметь галочку для тестовой отправки."
+    consent: consent ? "" : production ? "Подтверди согласие на обработку данных." : "Отметь галочку для тестовой отправки."
   };
 }
 
@@ -21,7 +32,12 @@ export function initWaitlist(dialog) {
   const details = form.querySelector("[aria-controls]");
   const viewport = window.visualViewport;
   const preview = new URLSearchParams(location.search).get("waitlist") === "preview";
-  if (preview) {
+  if (production) {
+    for (const note of dialog.querySelectorAll(".demo-note")) note.remove();
+    dialog.removeAttribute("aria-describedby");
+    title.removeAttribute("aria-describedby");
+    info.querySelector(".demo-consent")?.remove();
+  } else if (preview) {
     for (const note of dialog.querySelectorAll(".demo-note")) note.classList.add("sr");
   }
   let opener;
@@ -35,7 +51,7 @@ export function initWaitlist(dialog) {
       social: fields.social.value.trim(),
       email: fields.email.value.trim(),
       consent: fields.consent.checked,
-      consentVersion: "demo"
+      website: fields.website.value
     };
   }
 
@@ -114,7 +130,7 @@ export function initWaitlist(dialog) {
     title.querySelector("span").textContent = "";
     form.hidden = false;
     dialog.setAttribute("aria-labelledby", "beta-title");
-    dialog.setAttribute("aria-describedby", "beta-demo");
+    if (!production) dialog.setAttribute("aria-describedby", "beta-demo");
     opener.focus({ preventScroll: true });
     if (window.scrollY !== pageTop) window.scrollTo({ top: pageTop, behavior: "instant" });
   });
@@ -146,11 +162,11 @@ export function initWaitlist(dialog) {
     busy(true);
     try {
       await submitWaitlist(data, signal);
-    } catch {
+    } catch (error) {
       if (signal.aborted || !dialog.open) return;
       pending = null;
       busy(false);
-      failure.textContent = "Тестовая отправка не удалась. Попробуй ещё раз.";
+      failure.textContent = failureMessage(error);
       submit.focus();
       return;
     }
@@ -159,7 +175,7 @@ export function initWaitlist(dialog) {
     form.reset();
     title.querySelector("span").textContent = data.name;
     dialog.setAttribute("aria-labelledby", title.id);
-    dialog.setAttribute("aria-describedby", "beta-disclaimer");
+    if (!production) dialog.setAttribute("aria-describedby", "beta-disclaimer");
     form.hidden = true;
     result.hidden = false;
     dialog.scrollTop = 0;

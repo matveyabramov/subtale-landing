@@ -451,15 +451,18 @@
       <h2 id="beta-title" tabindex="-1" autofocus>Бета-тест SUBTALE</h2>
       <p>Оставь свои контакты — напишем, когда начнём приглашать участников бета-теста.</p>
       <p class="demo-note" id="beta-demo">Запись пока не открыта. Используй тестовые данные.</p>
+      <div class="sr" aria-hidden="true">
+        <input name="website" tabindex="-1" autocomplete="off" aria-label="Оставь поле пустым">
+      </div>
 
       <label for="beta-name">Имя</label>
-      <input id="beta-name" name="name" required placeholder="Как тебя зовут?" aria-describedby="name-error">
+      <input id="beta-name" name="name" required maxlength="100" placeholder="Как тебя зовут?" aria-describedby="name-error">
       <p class="error" id="name-error"></p>
       <fieldset aria-label="Контакты">
         <label for="beta-social">Telegram или другая соцсеть</label>
-        <input id="beta-social" name="social" placeholder="@username или ссылка" autocapitalize="off" aria-describedby="contact-hint contact-error">
+        <input id="beta-social" name="social" maxlength="255" placeholder="@username или ссылка" autocapitalize="off" aria-describedby="contact-hint contact-error">
         <label for="beta-email">Электронная почта</label>
-        <input id="beta-email" type="email" name="email" placeholder="example@mail.com" aria-describedby="contact-hint contact-error email-error">
+        <input id="beta-email" type="email" name="email" maxlength="254" placeholder="example@mail.com" aria-describedby="contact-hint contact-error email-error">
         <p class="error" id="email-error"></p>
         <p id="contact-hint">Достаточно указать один способ связи</p>
         <p class="error" id="contact-error"></p>
@@ -470,7 +473,7 @@
         <div><label id="consent-label" for="beta-consent">Даю согласие на</label> <button id="consent-link" type="button" aria-controls="consent-info" aria-expanded="false">обработку персональных данных</button>
         </div>
       </div>
-      <p id="consent-info" hidden>Документ ещё готовится. В демоверсии галочка не имеет юридической силы. Данные никуда не отправляются.</p>
+      <p id="consent-info" hidden><span class="demo-consent">Документ ещё готовится. В демоверсии галочка не имеет юридической силы. Данные никуда не отправляются.</span></p>
       <p class="error" id="consent-error"></p>
       <p class="error" id="submit-error" role="alert"></p>
       <button class="action beta-action ready" type="submit">Записаться на бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>

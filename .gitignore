@@ -10,3 +10,9 @@ dist/
 /screenshots/
 /playwright-report/
 /test-results/
+
+# Private Timeweb settings and database backups
+/private/
+waitlist.json
+*.sql.gz
+*.dump

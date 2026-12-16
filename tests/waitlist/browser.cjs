@@ -1,0 +1,97 @@
+// Playwright routes every request to local files or synthetic API responses.
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const playwright = require("playwright");
+const sizes = [[1440,900], [1440,810], [1280,800], [1120,830], [960,760], [768,1024], [390,844], [320,680]];
+
+async function check(browser, engine, [width, height], mode) {
+  const hasTouch = width <= 768;
+  const page = await browser.newPage({
+    viewport: { width, height }, hasTouch, serviceWorkers: "block",
+    reducedMotion: width === 960 ? "reduce" : "no-preference"
+  });
+  page.setDefaultTimeout(6000);
+  const errors = [];
+  const requests = [];
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("console", e => { if (e.type() === "error") errors.push(e.text()); });
+  const origin = mode === "pages" ? "https://demo.invalid" : "https://subtale.ru";
+  await page.route("**/*", route => {
+    const req = route.request();
+    const url = new URL(req.url());
+    assert.equal(url.origin, origin);
+    const file = url.pathname.slice(1) || "index.html";
+    if (file === "api/waitlist.php") {
+      assert.equal(mode, "production");
+      assert.equal(req.method(), "POST");
+      requests.push(req.postDataJSON());
+      return route.fulfill({ json: { status: requests.length === 1 ? "unavailable" : "saved" } });
+    }
+    assert.equal(req.method(), "GET");
+    assert.match(file, /^(index\.html|[a-z]+\.css|(assets|motion|wireframe)\/[\w./-]+)$/);
+    if (file === "index.html" && mode !== "closed") {
+      const body = fs.readFileSync(file, "utf8").replace('<p id="consent-info" hidden>',
+        '<p id="consent-info" hidden><a href="/fixture" data-consent-version="2026-test">Тест</a>');
+      return route.fulfill({ body, contentType: "text/html" });
+    }
+    return route.fulfill({ path: file });
+  });
+  try {
+    await page.goto(origin + (width === 1120 ? "/?static=1" : "/"));
+    await page.evaluate(() => document.fonts.ready);
+    const trigger = page.locator(".hero [data-beta]");
+    if (hasTouch) await trigger.tap();
+    else {
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+    }
+    await page.waitForSelector("dialog[open]");
+    assert.equal(await page.locator(".demo-note").count(), mode === "production" ? 0 : 2);
+    assert(await page.evaluate(() =>
+      document.documentElement.scrollWidth <= innerWidth &&
+      document.querySelector("dialog").scrollWidth <= document.querySelector("dialog").clientWidth &&
+      [...document.images].every(img => !img.complete || img.naturalWidth > 0) &&
+      document.querySelectorAll("h1").length === 1));
+    if ([1440,390].includes(width)) {
+      await page.screenshot({path: `screenshots/m63/${engine}-${width}x${height}-${mode}.png`});
+    }
+    const submit = page.locator("dialog [type=submit]");
+    await submit.click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "beta-name");
+    await page.fill("#beta-name", "Тест");
+    await page.fill("#beta-email", "fixture@example.invalid");
+    await page.check("#beta-consent");
+    if (mode === "production") {
+      await submit.click();
+      await page.waitForSelector("#submit-error:not(:empty)");
+      assert.equal(await page.locator("#beta-email").inputValue(), "fixture@example.invalid");
+      assert.equal(await page.locator(".beta-result").isVisible(), false);
+    }
+    if (mode !== "closed" || width === 390) {
+      await submit.click();
+      await page.waitForSelector(".beta-result");
+    }
+    if (mode === "production") {
+      assert.equal(requests.length, 2);
+      assert.deepEqual(requests[0], { name: "Тест", social: "", email: "fixture@example.invalid",
+        website: "", consent: true, consentVersion: "2026-test" });
+    } else assert.equal(requests.length, 0);
+    await page.keyboard.press("Escape");
+    await page.waitForSelector("dialog:not([open])", {state:"attached"});
+    await page.waitForFunction(() => document.activeElement.matches(".hero [data-beta]"));
+    assert.deepEqual(errors, []);
+  } finally { await page.close(); }
+}
+
+(async () => {
+  for (const engine of ["chromium","webkit"]) {
+    const browser = await playwright[engine].launch(engine === "chromium" ? {channel: "chrome"} : {});
+    try {
+      for (const size of sizes) await check(browser, engine, size, "closed");
+      for (const mode of ["production", "pages"]) {
+        for (const size of [[1440,900],[390,844]]) await check(browser, engine, size, mode);
+      }
+      console.log(engine, "PASS: 8 sizes, closed, production retry, Pages demo");
+    } finally { await browser.close(); }
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

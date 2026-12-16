@@ -1,7 +1,15 @@
 # SUBTALE Landing V2 — Developer Handoff
-15 декабря 2026 · Matvey Abramov · redesign-v2
+16 декабря 2026 · Matvey Abramov · redesign-v2
 
-This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. All nine sections and compact navigation are approved. Motion Pass M1 is ready for visual review. Stop before M2.
+This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. All nine sections and compact navigation are approved. The most recent milestone below supersedes older development notes.
+
+## M6.3 · Запись на бета-тест · 16 декабря 2026
+
+[Пакет для ручного ревью и инструкция по Timeweb](waitlist.md) · [Roadmap](../../CODEX_TASK.md). Код подготовлен локально. Публикация backend, настройка хостинга и проверка внешней доставки ожидают согласования и доступа владельца. Сбор данных закрыт. На сайте и Pages по-прежнему работает демонстрация M5.4. Ссылка на утверждённое согласие, политика и открытие записи относятся к следующему этапу.
+
+- На временной MySQL 8.4 и PHP 8.3 проверены закрытый режим, валидация, лимит, одновременная отправка, откат, независимые повторы уведомлений, удаление и восстановление дампа. Для HTTPS Telegram и SMTPS использованы локальные TLS-серверы. Реальных сообщений не отправляли.
+- Chromium и WebKit через Playwright, 1440×900, 1440×810, 1280×800, 1120×830, 960×760, 768×1024, 390×844 и 320×680. Проверены открытие формы, клавиатура, фокус, эмуляция касаний, статический режим, reduced motion и переполнение. На 1440×900 и 390×844 дополнительно проверены Pages и будущий production с локальными ответами API, включая ошибку и повтор. Снимки в `screenshots/m63/`. Физические устройства не проверялись.
+- Запуск демонстрации из чистой копии проекта без серверных настроек — `python3 -m http.server 8063 --bind 127.0.0.1`. Для изолированного статического предпросмотра из HEAD см. [сборку фронтенда](waitlist.md#повторяемые-локальные-проверки).
 
 ## M6.2 · Публикация на Timeweb · 16 декабря 2026
 

@@ -40,6 +40,10 @@ wireframe/fonts/Inter-variable.ttf
 wireframe/fonts/OFL.txt
 """.split())
 
+API = "api/waitlist.php"
+PRIVATE = frozenset({"waitlist-app/storage.php", "waitlist-app/notifications.php",
+                     "waitlist-app/worker.php"})
+
 
 class Page(HTMLParser):
     def __init__(self):
@@ -77,30 +81,37 @@ def verify(site):
                          f"unused {sorted(FILES - required)}")
 
 
-def package(site):
-    entries = subprocess.check_output(["git", "ls-tree", "-r", "HEAD", "--", *sorted(FILES)])
+def package(site, backend=None):
+    manifest = FILES | {API} | PRIVATE if backend else FILES
+    entries = subprocess.check_output(["git", "ls-tree", "-r", "HEAD", "--", *sorted(manifest)])
     blobs = {}
     for line in entries.decode().splitlines():
         mode, kind, oid, name = line.split()
-        if mode != "100644" or kind != "blob" or name not in FILES:
+        if mode != "100644" or kind != "blob" or name not in manifest:
             raise SystemExit(f"Unexpected Git entry: {name}")
         blobs[name] = oid
-    if FILES - blobs.keys():
-        raise SystemExit(f"Missing in HEAD: {sorted(FILES - blobs.keys())}")
+    if manifest - blobs.keys():
+        raise SystemExit(f"Missing in HEAD: {sorted(manifest - blobs.keys())}")
 
     site.mkdir()
+    if backend:
+        if site.resolve().is_relative_to(backend.resolve()) or backend.resolve().is_relative_to(site.resolve()):
+            raise SystemExit("Private package must be separate from public files")
+        backend.mkdir()
     for name, oid in blobs.items():
         data = subprocess.check_output(["git", "cat-file", "blob", oid])
         if not data or data.startswith(b"version https://git-lfs.github.com/spec/"):
             raise SystemExit(f"Invalid file: {name}")
-        target = site / name
+        target = backend / Path(name).name if name in PRIVATE else site / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     verify(site)
-    print(f"Verified {len(FILES)} public files from HEAD")
+    print(f"Verified {len(manifest)} files from HEAD")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path)
-    package(parser.parse_args().site)
+    parser.add_argument("--backend", type=Path)
+    args = parser.parse_args()
+    package(args.site, args.backend)

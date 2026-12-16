@@ -17,6 +17,8 @@ jobs:
     if: github.repository == 'matveyabramov/subtale-landing' && github.ref == 'refs/heads/redesign-v2'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      DEPLOY_WAITLIST: ${{ vars.TIMEWEB_DEPLOY_WAITLIST }}
     steps:
       - name: Check out the triggering commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,7 +29,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 .github/timeweb/package.py "$RUNNER_TEMP/site"
+          if [[ "$DEPLOY_WAITLIST" == true ]]; then
+            python3 .github/timeweb/package.py "$RUNNER_TEMP/site" --backend "$RUNNER_TEMP/backend"
+            php -l "$RUNNER_TEMP/site/api/waitlist.php"
+            (
+              cd "$RUNNER_TEMP/backend"
+              for file in storage.php notifications.php worker.php; do php -l "$file"; done
+              sha256sum storage.php notifications.php worker.php > "$RUNNER_TEMP/backend-checksums"
+            )
+          else
+            python3 .github/timeweb/package.py "$RUNNER_TEMP/site"
+          fi
           cd "$RUNNER_TEMP/site"
           find . -type f -printf '%P\n' | LC_ALL=C sort > "$RUNNER_TEMP/files"
           grep -vxF index.html "$RUNNER_TEMP/files" > "$RUNNER_TEMP/assets"
@@ -65,6 +77,12 @@ jobs:
           echo "Checking destination and backing up the stock page if present"
           ssh "${ssh_opts[@]}" "$host" "bash -s -- prepare '$dest' ${files[*]}" < .github/timeweb/remote.sh
           export RSYNC_RSH="ssh ${ssh_opts[*]}"
+          if [[ "$DEPLOY_WAITLIST" == true ]]; then
+            app="/home/c/$TIMEWEB_SSH_USER/Subtale/waitlist-app"
+            ssh "${ssh_opts[@]}" "$host" "bash -s -- backend '$dest'" < .github/timeweb/remote.sh
+            rsync -cip --chmod=600 "$RUNNER_TEMP/backend/"{storage,notifications,worker}.php "$host:$app/"
+            ssh "${ssh_opts[@]}" "$host" "cd '$app' && sha256sum --strict --check -" < "$RUNNER_TEMP/backend-checksums"
+          fi
           rsync -ci --files-from="$RUNNER_TEMP/assets" "$RUNNER_TEMP/site/" "$host:$dest/"
           rsync -ci "$RUNNER_TEMP/site/index.html" "$host:$dest/index.html"
           echo "Checking deployed files against the package"
