@@ -3,6 +3,15 @@
 
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. All nine sections and compact navigation are approved. Motion Pass M1 is ready for visual review. Stop before M2.
 
+## M5.4 · Форма бета-теста · 16 декабря 2026
+
+Запуск из корня проекта `python3 -m http.server 8054 --bind 127.0.0.1`. Кнопки в Hero, шапке, меню и футере открывают общий диалог.
+
+- По умолчанию работает локальная демонстрация. [Предпросмотр дизайна](http://127.0.0.1:8054/?waitlist=preview) скрывает служебные подписи визуально. В [сценарии ошибки](http://127.0.0.1:8054/?waitlist=error) первая валидная попытка завершается ошибкой, повторная показывает экран успеха. Используйте вымышленные контакты. Закрытие окна очищает поля.
+- Разметка и стили находятся в `index.html` и `cinema.css`. Из `motion/cinema.js` вызывается `initWaitlist` в `motion/waitlist.js`. Функция `validate` проверяет поля. Обработчик `submitWaitlist(application, signal)` в `motion/waitlist-submit.js` имитирует задержку без сетевых запросов и записи данных.
+- Для Timeweb добавьте в обработчик ветку production с POST на проверенный API. Передавайте JSON с полями `name`, `social`, `email`, `consent`, `consentVersion` и передайте сигнал отмены в fetch. Сервер должен повторно проверить данные. Завершайте промис успешно только после подтверждения записи, при ошибке отклоняйте его. До переключения режима подключите опубликованный документ, замените версию demo на версию документа, уберите демоподписи и проверьте ответы сервера.
+- Chrome и WebKit через Playwright, 1440×900, 1440×810, 1280×800, 1120×830, 960×760, 768×1024, 390×844 и 320×680. Проверены варианты контактов, ошибки, повтор, отмена, клавиатура, фокус, прокрутка, касания, reduced motion и `?static=1`. Экранную клавиатуру имитировали уменьшением высоты до 370 px. Физические устройства не проверялись. Локальные снимки в `screenshots/m54/`.
+
 ## Product Journey · Твоя коллекция · 16 декабря 2026
 
 - Карточка занимает всю колонку. В Depth Stack доступная высота ограничивает только кадр 16:9. Под ним графитовая панель и отдельный ряд навигации с белыми стрелками.

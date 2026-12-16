@@ -446,10 +446,47 @@
       </div>
     </div>
   </footer>
-  <dialog class="panel" aria-labelledby="beta-title">
-    <form method="dialog"><button class="circle" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
-    <h2 id="beta-title">Бета-тест SUBTALE</h2>
-    <p>Сервис в&nbsp;разработке. Запись на&nbsp;бета-тест пока не&nbsp;открыта</p>
+  <dialog class="panel waitlist" aria-labelledby="beta-title" aria-describedby="beta-demo">
+    <button class="circle" type="button" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <form method="dialog" novalidate autocomplete="off" spellcheck="false">
+      <h2 id="beta-title" tabindex="-1" autofocus>Бета-тест SUBTALE</h2>
+      <p>Оставь свои контакты — напишем, когда начнём приглашать участников бета-теста.</p>
+      <p class="demo-note" id="beta-demo">Запись пока не открыта. Используй тестовые данные.</p>
+
+      <label for="beta-name">Имя</label>
+      <input id="beta-name" name="name" required placeholder="Как тебя зовут?" aria-describedby="name-error">
+      <p class="error" id="name-error"></p>
+      <fieldset aria-label="Контакты">
+        <label for="beta-social">Telegram или другая соцсеть</label>
+        <input id="beta-social" name="social" placeholder="@username или ссылка" autocapitalize="off" aria-describedby="contact-hint contact-error">
+        <label for="beta-email">Электронная почта</label>
+        <input id="beta-email" type="email" name="email" placeholder="example@mail.com" aria-describedby="contact-hint contact-error email-error">
+        <p class="error" id="email-error"></p>
+        <p id="contact-hint">Достаточно указать один способ связи</p>
+        <p class="error" id="contact-error"></p>
+      </fieldset>
+      <hr>
+      <div class="consent">
+        <input id="beta-consent" type="checkbox" name="consent" required aria-labelledby="consent-label consent-link" aria-describedby="consent-error">
+        <div><label id="consent-label" for="beta-consent">Даю согласие на</label> <button id="consent-link" type="button" aria-controls="consent-info" aria-expanded="false">обработку персональных данных</button>
+        </div>
+      </div>
+      <p id="consent-info" hidden>Документ ещё готовится. В демоверсии галочка не имеет юридической силы. Данные никуда не отправляются.</p>
+      <p class="error" id="consent-error"></p>
+      <p class="error" id="submit-error" role="alert"></p>
+      <button class="action beta-action ready" type="submit">Записаться на бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </form>
+    <div class="beta-result" hidden>
+      <svg class="recap-check" viewBox="0 0 36 28" aria-hidden="true">
+        <path d="M0 10h6v6H0zM5 15h6v6H5z"/>
+        <path d="M10 20h6v6h-6zM15 15h6v6h-6z"/>
+        <path d="M20 10h6v6h-6zM25 5h6v6h-6zM30 0h6v6h-6z"/>
+      </svg>
+      <h2 id="beta-success" tabindex="-1" aria-describedby="beta-disclaimer">Ты в списке, <span></span>!</h2>
+      <p>Напишем тебе, когда SUBTALE будет готов принять первых бета-тестировщиков.</p>
+      <p class="demo-note" id="beta-disclaimer">Демо. Заявка не сохранена, уведомлений не будет.</p>
+      <button class="action beta-action ready" type="button">Продолжить знакомство с SUBTALE</button>
+    </div>
   </dialog>
   <svg class="symbols" aria-hidden="true">
     <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>

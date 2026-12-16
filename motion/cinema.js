@@ -1,12 +1,10 @@
 import { staticMode, reducedMotion } from "./shared.js";
+import { initWaitlist } from "./waitlist.js";
 import { silverScratch } from "./scene.js";
 
 document.documentElement.classList.toggle("static", staticMode);
 const dialog = document.querySelector("dialog");
-for (const button of document.querySelectorAll("[data-beta]")) {
-  button.addEventListener("click", () => dialog.showModal());
-  button.classList.add("ready");
-}
+initWaitlist(dialog);
 
 const siteHeader = document.querySelector(".site-header");
 const headerCta = siteHeader.querySelector(".header-beta");

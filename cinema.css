@@ -7,7 +7,7 @@
   padding-block: calc(78px + clamp(32px,5svh,68px)) clamp(24px,4svh,60px);
 }
 body { background: radial-gradient(ellipse at 74% 32%,#242529,transparent 56%) var(--night) }
-.actions, .cue, .cue small, li, label { display: flex; align-items: center }
+.actions, .cue, .cue small, li, :where(.scene) label { display: flex; align-items: center }
 :root { --header-height: 76px; --anchor-gap: 12px }
 html { scroll-padding-top: calc(var(--header-height) + var(--anchor-gap)) }
 .site-header {
@@ -180,11 +180,7 @@ li:not(:first-child) { border-left: 1px solid var(--edge); padding-left: 3vw }
 li:not(:last-child) { padding-right: 3vw }
 li svg { width: 26px; height: 26px; stroke-width: 1.45; color: var(--yellow) }
 li h3 { font-size: clamp(20px,1.65vw,24px); color: white; line-height:1.1; margin-bottom: 10px; letter-spacing: -.035em; font-weight: 500 }
-dialog { width: min(420px,90%); padding: 32px }
 dialog::backdrop { background: #000a }
-dialog form { float: right }
-dialog h2 { margin: 10px 0 22px }
-dialog p { color: var(--muted); font-size: 17px }
 .scene { padding: clamp(64px,7vw,110px) 0 }
 header { margin-bottom: clamp(32px,3.3vw,48px) }
 header h2 { font-size: min(4.5vw,65px) }
@@ -201,8 +197,8 @@ header h2 { font-size: min(4.5vw,65px) }
 .coffee p { font-size: clamp(23px,2.4vw,36px); letter-spacing: -.04em; font-weight: 500; text-shadow: 0 2px 6px black }
 fieldset { border: none; min-width: 0 }
 legend { font-size: clamp(24px,2.1vw,32px); font-weight: 510; letter-spacing: -.045em; margin-bottom: 14px }
-label { min-height: 48px; gap: 14px; padding: 10px 0; border-top: 1px solid #0002; cursor: pointer; font-size: clamp(16px,1.22vw,18px) }
-input {
+:where(.scene) label { min-height: 48px; gap: 14px; padding: 10px 0; border-top: 1px solid #0002; cursor: pointer; font-size: clamp(16px,1.22vw,18px) }
+:where(.scene) input {
   appearance: none;
   border: 1px solid #737375;
   border-radius: 50%;
@@ -211,9 +207,9 @@ input {
   margin: 0;
   flex: none;
 }
-input:checked { background: var(--night); box-shadow: inset 0 0 0 4px var(--paper); border-color: var(--night) }
-@media (forced-colors: active) { input { appearance: auto } }
-label:hover, label:has(:checked) { background: #00000006 }
+:where(.scene) input:checked { background: var(--night); box-shadow: inset 0 0 0 4px var(--paper); border-color: var(--night) }
+@media (forced-colors: active) { :where(.scene) input { appearance: auto } }
+:where(.scene) label:hover, :where(.scene) label:has(:checked) { background: #00000006 }
 .foil { position: relative; isolation: isolate; margin: 20px 0 12px; background: var(--night); color: var(--paper); border-radius: var(--card); overflow: hidden }
 .scratch-answer { padding: 24px; min-height: 182px; display: grid; align-content: center; gap: 8px; text-wrap: pretty }
 .scratch-answer h3 { font-size: 24px; font-weight: 520; letter-spacing: -.04em }
@@ -327,7 +323,6 @@ label:hover, label:has(:checked) { background: #00000006 }
   }
 }
 .benefit-description { display: block; max-width: 18em }
-dialog form .circle { display: grid; place-items: center }
 .scratch-result {
   display: grid;
   visibility: hidden;
@@ -369,4 +364,75 @@ dialog form .circle { display: grid; place-items: center }
 html:has(dialog[open]) { overflow:hidden }
 @media (prefers-reduced-motion:no-preference) {
   html.smooth-links { scroll-behavior:smooth }
+}
+
+/* Beta waitlist */
+.waitlist {
+  --inset: clamp(18px, 5vw, 32px);
+  width: min(496px, 100% - 24px);
+  max-width: none;
+  max-height: calc(var(--visible-height, 100dvh) - 24px);
+  inset: 0 0 auto;
+  margin: 0 auto;
+  translate: 0 calc(var(--visible-height, 100dvh) / 2 - 50%);
+  padding: var(--inset);
+  overscroll-behavior: contain;
+  scroll-padding: 14px;
+  background-color: #19191b;
+  color-scheme: dark;
+}
+.waitlist:focus, .waitlist h2:focus { outline: none }
+.waitlist .circle { position: absolute; right: 14px; top: 14px }
+.waitlist h2 { font-size: clamp(22px, 6vw, 32px); font-weight: 510; margin-bottom: 12px; overflow-wrap: anywhere }
+.waitlist form h2 { padding-right: 42px; min-height: 32px; display: flex; align-items: center }
+.waitlist p { font-size: 15px; color: var(--muted); text-wrap: pretty }
+.waitlist .demo-note { font-size: 13px; margin-top: 8px }
+.waitlist form > label { display: block; margin-top: 16px }
+.waitlist hr { border: none; border-top: 1px solid var(--edge); margin: 20px 0 16px }
+#contact-hint { margin-top: 8px; font-size: 14px }
+.waitlist label { font-size: 14px; font-weight: 500; cursor: pointer }
+.waitlist fieldset label { display: block; margin-top: 16px }
+.waitlist input:not([type=checkbox]) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 14px;
+  border: 1px solid #ffffff45;
+  border-radius: var(--control);
+  background: #10111399;
+  font: 400 16px/1.4 Inter, sans-serif;
+  letter-spacing: inherit;
+  color: white;
+  scroll-margin-block: 36px;
+}
+.waitlist input::placeholder { color: #a3a3aa }
+.waitlist input:focus-visible { outline-width: 2px; outline-offset: 1px }
+.waitlist input[aria-invalid] { border-color: #ff998b }
+.waitlist .error:not(:empty) { color: #ffab9e; margin-top: 6px; font-size: 14px }
+.waitlist .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #d6d6db }
+.waitlist .consent label { font-weight: 400 }
+.consent input { margin: 1px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--yellow); cursor: pointer }
+.consent button { padding: 0; background: none; border: none; text-align: left; text-decoration: underline; text-underline-offset: 3px }
+.consent button:hover { color: var(--yellow) }
+#consent-info { margin-top: 10px; font-size: 14px }
+.waitlist .action { width: 100%; margin-top: 20px; white-space: normal; text-wrap: balance; font-size: 16px }
+.waitlist .action:disabled { opacity: .8; cursor: wait }
+.waitlist .action:disabled svg { display: none }
+.waitlist .action:disabled::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: wait-spin .7s linear infinite;
+}
+@keyframes wait-spin { to { transform: rotate(1turn) } }
+.beta-result { text-align: center; padding-top: 18px }
+.beta-result .recap-check { width: 64px; height: 52px; padding: 0; fill: var(--yellow); background: none; border-radius: 0; margin-bottom: 16px }
+.beta-result p { text-wrap: balance }
+.beta-result .demo-note { margin-top: 10px }
+@media (max-width: 480px) {
+  .waitlist .circle { top: 12px; right: 12px }
+  .waitlist .action { font-size: 15px }
 }
