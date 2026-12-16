@@ -10,7 +10,9 @@ This package contains the agreed landing concept, copy, compositions, UX require
 
 Собрать из HEAD в новые каталоги командами `python3 .github/timeweb/package.py dist` и `python3 .github/timeweb/package.py /tmp/subtale-pages --pages`. Для просмотра фронтенда — `python3 -m http.server 8067 --bind 127.0.0.1 --directory dist`. Pages принудительно добавляет noindex во все HTML, включая копию wireframe, и исключает robots.txt, sitemap.xml и метатеги верификации.
 
-Проверка прав через метатеги главной production в [Яндекс Вебмастере](https://webmaster.yandex.ru/site/https:subtale.ru:443/settings/access/) и [Google Search Console](https://search.google.com/search-console/) для префикса https://subtale.ru/. Сохранять метатеги после подтверждения. Только после разрешения запуска снять noindex с главной и обновить проверку package.py для неё, оставить запрет на Pages и юридических страницах, добавить `Sitemap: https://subtale.ru/sitemap.xml` в robots.txt и отправить карту в оба кабинета. Регистрация и аналитика управляются отдельно.
+После согласованного деплоя проверить метатег yandex-verification в исходном HTML главной https://subtale.ru/. В [Яндекс Вебмастере](https://webmaster.yandex.ru/site/https:subtale.ru:443/settings/access/) выбрать «Метатег» и подтвердить права. Сохранить метатег на сайте. Google Search Console отложена, метатег Google исключён.
+
+Только после отдельного разрешения на индексацию снять noindex с главной и обновить проверку package.py для неё, оставить запрет на Pages и юридических страницах, добавить `Sitemap: https://subtale.ru/sitemap.xml` в robots.txt и отправить карту в Яндекс Вебмастер. Регистрация и аналитика управляются отдельно.
 
 <a id="m652"></a>
 ## M6.5.2 · Метрика и Вебвизор · выключены
