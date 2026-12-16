@@ -50,10 +50,8 @@ try {
     if ($values === null) {
         respond(422, 'invalid');
     }
-    if (!register($db, $values, emailEnabled($config))) {
-        respond(409, 'conflict');
-    }
-    respond(200, 'saved');
+    register($db, $values, emailEnabled($config));
+    respond(200, 'received');
 } catch (\Throwable) {
     respond(503, 'unavailable');
 }

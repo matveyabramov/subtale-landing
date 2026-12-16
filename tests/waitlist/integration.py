@@ -50,7 +50,7 @@ def run(root, log):
     def configure(**changes):
         config = dict(dsn=f'mysql:unix_socket={sock};dbname=fixture;charset=utf8mb4',
                       user='root', password='', rate_secret='x' * 32, enabled=True,
-                      consent_version='2026-test', notifications=False)
+                      consent_version='1.0', notifications=False)
         path = private / 'waitlist.json'
         path.write_text(json.dumps(config | changes))
         path.chmod(0o600)
@@ -71,7 +71,7 @@ def run(root, log):
             urls.append(f'http://{host}/api/waitlist.php')
 
         form = dict(name='Тест', email='Demo@example.invalid', social='@Test_001',
-                    consent=True, consentVersion='2026-test', website='')
+                    consent=True, consentVersion='1.0', website='')
 
         def post(expected, body=None, origin='https://subtale.ru', mime='application/json', idx=0):
             if not isinstance(body, bytes):
@@ -86,7 +86,7 @@ def run(root, log):
                 assert response.status == expected, (expected, response.status, result)
                 assert response.headers['Cache-Control'] == 'no-store'
                 assert list(result) == ['status']
-                assert (result['status'] == 'saved') == (expected == 200)
+                assert (result['status'] == 'received') == (expected == 200)
                 return result['status']
 
         def query(statement):
@@ -129,11 +129,11 @@ def run(root, log):
         with concurrent.futures.ThreadPoolExecutor(2) as pool:
             list(pool.map(lambda idx: post(200, idx=idx), range(2)))
         post(200, form | dict(social='https://t.me/test_001', email='demo@example.invalid'))
-        post(409, form | dict(email='changed@example.invalid'))
+        post(200, form | dict(email='changed@example.invalid'))
         reset_limit()
-        post(409, form | dict(social='@Other_001'))
+        post(200, form | dict(social='@Other_001'))
         assert query('SELECT channel FROM notifications') == 'telegram'
-        assert query('SELECT status, consent_version, consent_at = created_at FROM applications') == 'new\t2026-test\t1'
+        assert query('SELECT status, consent_version, consent_at = created_at FROM applications') == 'new\t1.0\t1'
         configure(email_enabled=True)
         post(200, form | dict(email='', social='@Other_001'))
         assert query("SELECT COUNT(*) FROM notifications WHERE channel='email'") == '0'

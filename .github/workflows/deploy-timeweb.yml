@@ -15,10 +15,11 @@ concurrency:
 jobs:
   deploy:
     if: github.repository == 'matveyabramov/subtale-landing' && github.ref == 'refs/heads/redesign-v2'
+    environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      DEPLOY_WAITLIST: ${{ vars.TIMEWEB_DEPLOY_WAITLIST }}
+      DEPLOY_WAITLIST: "false" # Frontend-only verification of the production environment
     steps:
       - name: Check out the triggering commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,8 +50,8 @@ jobs:
       - name: Publish verified files over SSH
         shell: bash
         env:
-          TIMEWEB_SSH_USER: ${{ secrets.TIMEWEB_SSH_USER }}
-          TIMEWEB_SSH_KEY: ${{ secrets.TIMEWEB_SSH_KEY }}
+          TIMEWEB_SSH_USER: ${{ secrets.PRODUCTION_SSH_USER }}
+          TIMEWEB_SSH_KEY: ${{ secrets.PRODUCTION_SSH_KEY }}
         run: |
           set -euo pipefail
           umask 077

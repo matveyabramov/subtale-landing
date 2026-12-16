@@ -23,7 +23,7 @@ export async function submitWaitlist(application, signal) {
         body: JSON.stringify({ ...application, consentVersion })
       });
       const result = await response.json();
-      if (response.status !== 200 || result?.status !== "saved") {
+      if (response.status !== 200 || result?.status !== "received") {
         throw new Error(result?.status || "unavailable");
       }
     } finally {

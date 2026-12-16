@@ -113,7 +113,7 @@ function emailEnabled(array $config): bool
         && trim($config['smtp_password']) !== '';
 }
 
-function register(PDO $db, array $values, bool $emailEnabled): bool
+function register(PDO $db, array $values, bool $emailEnabled): void
 {
     $db->beginTransaction();
     try {
@@ -127,12 +127,8 @@ function register(PDO $db, array $values, bool $emailEnabled): bool
                 throw $e;
             }
             $db->rollBack();
-            // A lost response can be retried. Never attach new details to an existing contact.
-            [$name, $email, , $key, $version] = $values;
-            $match = $db->prepare('SELECT 1 FROM applications
-                WHERE email <=> ? AND social_key <=> ? AND name = ? AND consent_version = ?');
-            $match->execute([$email, $key, $name, $version]);
-            return (bool) $match->fetchColumn();
+            // Do not disclose a match or merge contacts.
+            return;
         }
         $id = $db->lastInsertId();
         $queue = $db->prepare('INSERT INTO notifications (application_id, channel, next_attempt)
@@ -141,7 +137,7 @@ function register(PDO $db, array $values, bool $emailEnabled): bool
         if ($emailEnabled) {
             $queue->execute([$id, 'email']);
         }
-        return $db->commit();
+        $db->commit();
     } catch (Throwable $e) {
         if ($db->inTransaction()) {
             $db->rollBack();

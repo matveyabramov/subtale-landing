@@ -25,13 +25,13 @@ async function check(browser, engine, [width, height], mode) {
       assert.equal(mode, "production");
       assert.equal(req.method(), "POST");
       requests.push(req.postDataJSON());
-      return route.fulfill({ json: { status: requests.length === 1 ? "unavailable" : "saved" } });
+      return route.fulfill({ json: { status: requests.length === 1 ? "unavailable" : "received" } });
     }
     assert.equal(req.method(), "GET");
     assert.match(file, /^(index\.html|[a-z]+\.css|(assets|motion|wireframe)\/[\w./-]+)$/);
     if (file === "index.html" && mode !== "closed") {
       const body = fs.readFileSync(file, "utf8").replace('<p id="consent-info" hidden>',
-        '<p id="consent-info" hidden><a href="/fixture" data-consent-version="2026-test">Тест</a>');
+        '<p id="consent-info" hidden><a href="/fixture" data-consent-version="1.0">Тест</a>');
       return route.fulfill({ body, contentType: "text/html" });
     }
     return route.fulfill({ path: file });
@@ -74,7 +74,7 @@ async function check(browser, engine, [width, height], mode) {
     if (mode === "production") {
       assert.equal(requests.length, 2);
       assert.deepEqual(requests[0], { name: "Тест", social: "", email: "fixture@example.invalid",
-        website: "", consent: true, consentVersion: "2026-test" });
+        website: "", consent: true, consentVersion: "1.0" });
     } else assert.equal(requests.length, 0);
     await page.keyboard.press("Escape");
     await page.waitForSelector("dialog:not([open])", {state:"attached"});

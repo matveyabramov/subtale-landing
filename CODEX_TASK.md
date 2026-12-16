@@ -5,11 +5,11 @@ Sections 01–09, the visual system and compact navigation are approved. See doc
 ## M6 · Publication and registration
 
 - M6.2 · The frontend is deployed to Timeweb from redesign-v2. GitHub Pages remains a separate static demo.
-- M6.3.1 · MySQL schema, consent timestamps and version, independent contact uniqueness, deletion and backup restore tested locally. Timeweb MySQL 8.4 created. Private bootstrap prepared, awaiting owner credential entry and schema import.
+- M6.3.1 · MySQL schema, consent timestamps and version, independent contact uniqueness, deletion and backup restore tested locally. Timeweb MySQL 8.4 created. Owner confirmed schema, private config and PHP 8.3/8.5 connectivity.
 - M6.3.2 · PHP API and form integration tested locally. Collection stays closed. No approved consent link or production configuration is included.
-- M6.3.3 · Bot created. Verify personal chat and delivery after setup. Crontab is unavailable on the trial plan. Test manually after deployment and verify scheduled execution before registration.
+- M6.3.3 · Personal chat configured. Delivery test pending. Crontab is unavailable on the trial plan. Test manually after deployment and verify scheduled execution before registration.
 - M6.3.4 · SMTP deferred until corporate mail is available. Email enqueueing and delivery are disabled by default. Keep the temporary public contact separate from notifications.
-- M6.3.5 · Review [infrastructure, workflow, secret migration and rollback](docs/v2/waitlist.md) with the owner before first backend deployment. No push with the backend enabled before approval. The production environment migration is a proposal.
+- M6.3.5 · Review [infrastructure, workflow, secret migration and rollback](docs/v2/waitlist.md) with the owner before first backend deployment. No push with the backend enabled before approval. Owner approved closed backend after frontend verification with production environment secrets.
 - M6.4 · Separate approval for the privacy policy, standalone consent, retention and legal settings, then a distinct owner decision to open registration. No real data during M6.3.
 
 Earlier stage instructions below are historical.

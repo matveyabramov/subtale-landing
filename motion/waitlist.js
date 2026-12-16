@@ -6,7 +6,6 @@ function failureMessage(error) {
     case "limited": return "Слишком много попыток. Попробуй через 10 минут.";
     case "closed": return "Запись пока закрыта.";
     case "invalid": return "Проверь имя и контакты. Для соцсети укажи @username или ссылку на профиль.";
-    case "conflict": return "Не удалось записаться с этими контактами. Проверь их или напиши на matveyabramv@gmail.com.";
     default: return "Не удалось подтвердить запись. Попробуй ещё раз.";
   }
 }
@@ -37,7 +36,7 @@ export function initWaitlist(dialog) {
     dialog.removeAttribute("aria-describedby");
     title.removeAttribute("aria-describedby");
     info.querySelector(".demo-consent")?.remove();
-  } else if (preview) {
+  } else if (preview && ["localhost", "127.0.0.1"].includes(location.hostname)) {
     for (const note of dialog.querySelectorAll(".demo-note")) note.classList.add("sr");
   }
   let opener;
