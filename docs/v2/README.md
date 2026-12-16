@@ -3,6 +3,12 @@
 
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. All nine sections and compact navigation are approved. Motion Pass M1 is ready for visual review. Stop before M2.
 
+## Product Journey · Твоя коллекция · 16 декабря 2026
+
+- Карточка занимает всю колонку. В Depth Stack доступная высота ограничивает только кадр 16:9. Под ним графитовая панель и отдельный ряд навигации с белыми стрелками.
+- «Назад» и «Следующая» листают общую очередь по кругу. До первого решения в разборе счётчик учитывает и стартовый пример Take a rain check. Сохранение и отмена обновляют позицию и размер очереди.
+- В Chrome и WebKit проверены ширина, пропорции кадра, навигация, раскрытие значения, оценка и изменение очереди на экранах от 320×680 до 1440×900, включая Depth Stack, reduced motion и `?static=1`. Касания эмулировались. Локальные снимки в `screenshots/collection/`.
+
 ## Hero · Общая ссылка на задание · 16 декабря 2026
 
 В `index.html` фотография и карточка реплики объединены в одну ссылку на `#example`. В Chrome и WebKit проверены наведение, клик, эмуляция касания и Enter на шести размерах от 390×844 до 1440×900. Снимки сохранены локально в `screenshots/m53/hero*.png`.

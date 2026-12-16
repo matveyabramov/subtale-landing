@@ -102,9 +102,17 @@ all(".bars i").forEach((bar, i) => {
   bar.style.setProperty("--ratio", hintCounts[i] / Math.max(...hintCounts));
 });
 let current = moments[0];
+let preview = true;
 
 function reviewQueue() {
-  return [...collection].filter(item => !item.safeExplanationTime || eligible.includes(item));
+  const queue = [...collection].filter(item => !item.safeExplanationTime || eligible.includes(item));
+  if (preview && !collection.has(moments[0])) queue.unshift(moments[0]);
+  return queue;
+}
+function updatePosition() {
+  const queue = reviewQueue();
+  const pad = number => String(number).padStart(2, "0");
+  get("#practice-count").textContent = pad(queue.indexOf(current) + 1) + " / " + pad(queue.length);
 }
 function syncTerm() {
   const stored = collection.has(moments[0]);
@@ -114,6 +122,7 @@ function syncTerm() {
 function save(item) {
   if (collection.has(item)) return false;
   collection.add(item);
+  updatePosition();
   if (item === moments[0]) syncTerm();
   return true;
 }
@@ -147,33 +156,39 @@ get("#save-term").onclick = () => save(moments[0]);
 swipeCards(get(".recap"), eligible, (item, unknown) => {
   const added = unknown && save(item);
   // Retire the introductory preview once the user begins choosing materials.
+  preview = false;
   if (!collection.has(current)) nextCard();
+  else updatePosition();
   return added;
 }, item => {
   collection.delete(item);
   syncTerm();
   if (current === item) nextCard();
+  else updatePosition();
 });
 
 const flip = get("#flip");
 const reverse = get("#reverse");
 function practice(item) {
   current = item;
-  get(".practice-shot .stamp").textContent = filmTitles[item.image];
+  updatePosition();
+  get(".practice-media .stamp").textContent = filmTitles[item.image];
   get("#word").textContent = item.phrase;
-  get(".practice-shot").style.backgroundImage = "url(" + still(item.image) + ")";
+  get(".practice-media").style.setProperty("--shot", "url(" + still(item.image) + ")");
   get("#question").hidden = flip.hidden = false;
   reverse.hidden = true;
   reverse.querySelector("p").textContent = typeset(item.meaning);
   reverse.querySelector("[lang]").textContent = typeset(item.example);
 }
-function nextCard() {
+function nextCard(direction = 1) {
   const queue = reviewQueue();
-  practice(queue[(queue.indexOf(current) + 1) % queue.length]);
+  practice(queue[(queue.indexOf(current) + direction + queue.length) % queue.length]);
   enter(get(".pair"), 280);
-  get("#practice-note").textContent = "Следующее выражение — " + current.phrase;
+  get("#practice-note").textContent = get("#practice-count").textContent + ". " + current.phrase;
 }
-get("#next-word").onclick = nextCard;
+get(".practice-nav").hidden = false;
+get("#prev-word").onclick = () => nextCard(-1);
+get("#next-word").onclick = () => nextCard();
 practice(current);
 flip.onclick = () => {
   get("#question").hidden = flip.hidden = true;

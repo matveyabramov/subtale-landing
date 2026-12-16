@@ -7,7 +7,7 @@
 .product small { font-size: 14px; letter-spacing: -.01em; color: #c5c5c7 }
 .product button { touch-action: manipulation }
 .product :focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px }
-.product :is(.yellow, .practice) :focus-visible { outline-color: var(--night) }
+.product .yellow :focus-visible { outline-color: var(--night) }
 .product .switch button:focus-visible { outline-offset: -3px }
 .product .switch [aria-pressed=true]:focus-visible { outline-color: var(--night) }
 #journey { padding-top: 40px }
@@ -139,23 +139,44 @@
 #judgment small { display:block; font-size:13px; margin-top:6px; color:#5b5b5e; text-align:center }
 .recap-footer { min-height:44px; margin-top:6px }
 #undo { flex:none }
-.practice { background:transparent; padding:0; color:var(--night); overflow:visible; width:100%; justify-self:end }
-.practice .bar { margin-bottom:12px }
-#next-word { color:var(--night); border-color:#0003; font-size:20px }
-#next-word:hover { background:#0001 }
-.practice h4 { font-size:clamp(24px,2.1vw,32px) }
-.pair { border-radius:var(--media); overflow:hidden; background:var(--yellow) }
-.practice-shot { aspect-ratio:16/9; border-radius:0; background-image:url("assets/local/hero-ted-lasso.jpg") }
+.practice { width:100%; padding:0; --inset:clamp(16px,2vw,28px) }
+.practice-media {
+  --shot:url("assets/local/hero-ted-lasso.jpg");
+  position:relative; isolation:isolate; overflow:hidden;
+}
+.practice-media::before, .practice-media::after { content:""; position:absolute; inset:0 }
+.practice-media::before { background:var(--shot) center/cover; filter:blur(20px) brightness(.46); z-index:-1 }
+.practice-media::after { background:linear-gradient(#000a,transparent 42%) }
+.practice-shot { aspect-ratio:16/9; margin:auto; border-radius:0; background-image:var(--shot) }
+.practice-media h4, .practice-media .stamp { position:absolute; z-index:1; top:18px }
+.practice-media h4 { left:var(--inset); font-size:clamp(21px,1.8vw,28px) }
+.practice-media .stamp { left:auto; right:var(--inset) }
+.practice-info { padding:18px var(--inset); min-height:184px; display:grid; align-content:center; justify-items:start }
+.practice-info p { font-size:16px; margin:7px 0 15px; color:#d5d5d8; line-height:1.35 }
+#word { font-size:clamp(24px,2vw,32px) }
+.practice-nav {
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  border-top:1px solid var(--edge); padding:12px var(--inset); background:#0002;
+}
+.practice-nav button {
+  display:flex; align-items:center; gap:9px; min-height:44px; padding:0 16px;
+  background:#ffffff0b; border:1px solid #ffffff30; border-radius:10px; font-size:16px; font-weight:500;
+}
+.practice-nav button:hover, .practice .ratings button:hover { background:#ffffff20 }
+#prev-word { justify-self:start }
+#prev-word svg { transform:rotate(-135deg) }
+#next-word svg { transform:rotate(45deg) }
+#next-word { justify-self:end }
+.practice-nav svg { color:white }
+#practice-count { font-variant-numeric:tabular-nums; color:#dfdfe2; font-size:16px }
 .yellow { color:var(--night); background:var(--yellow); border-radius:var(--card); padding:24px }
-.pair .yellow { min-height:190px; padding:clamp(18px,1.7vw,24px); display:flex; flex-direction:column; justify-content:center; align-items:start }
-.pair p { margin:8px 0 14px; line-height:1.35 }
 #reverse p { margin:6px 0 }
-#reverse p[lang] { font-size:15px; color:#493a04; margin-bottom:12px }
+#reverse p[lang] { font-size:15px; color:#bcbcc2; margin-bottom:12px }
 .yellow .action { background:var(--night); color:white }
 .yellow .action:hover { background:#333 }
 .ratings { gap:6px; flex-wrap:wrap }
-.ratings button { padding:8px 12px; font-size:14px; min-height:44px; background:#ffffff68 }
-.ratings button:hover { background:#fffc }
+.ratings button { padding:8px 12px; font-size:14px; min-height:44px; background:#ffffff14 }
+
 #memory {
   text-align:center; background:radial-gradient(ellipse at center,#25262a,transparent 72%),var(--night);
 }
@@ -262,7 +283,11 @@
   .recap { padding:16px 14px 6px }
   .recap-safety { font-size:13px; margin-bottom:14px }
   .deck { padding:14px; min-height:322px }
-  .pair .yellow { min-height:206px }
+  .practice .practice-media .stamp { top:auto; bottom:10px; left:var(--inset); right:auto }
+  .practice-nav { padding:10px }
+  .practice-nav button { font-size:14px; padding:0 9px; gap:4px }
+  .practice-nav svg { width:15px }
+  #practice-count { font-size:14px }
   .deck-content { min-height:182px }
   .deck .bar, #recap-note, #undo { font-size:13px }
   #judgment { gap:8px }
@@ -296,6 +321,8 @@
   .definition { padding:9px }
   .definition .circle { width:38px; min-height:38px }
   .ratings button { font-size:12px }
+  .practice-nav { grid-template-columns:auto 1fr auto; text-align:center }
+  .practice-nav button { font-size:13px; padding:0 7px }
   .recap { padding-inline:10px }
   #judgment small { font-size:12px }
   #judgment .action { font-size:14px }
@@ -333,14 +360,12 @@
   pointer-events:none;
   background:linear-gradient(transparent,#1515150e);
 }
-/* Fit the 16:9 shot into the pinned row after the toolbar and either side of the card. */
+/* Constrain only the 16:9 frame within the pinned row. */
 .depth-stack .stage:last-child { container-type:size }
-.depth-stack .practice {
-  --review-height:204px;
-  max-width:calc((100cqh - 44px - 12px - var(--review-height)) * 16 / 9);
-}
-.depth-stack .pair .yellow { min-height:var(--review-height); padding:14px 20px }
-.depth-stack .practice h4 { font-size:26px }
+.depth-stack .practice-shot { max-width:calc((100cqh - 248px) * 16 / 9) }
+.depth-stack .practice-info { min-height:179px; padding-block:12px }
+.depth-stack #word { font-size:26px }
+.depth-stack #reverse p { font-size:15px; margin:5px 0 }
 .depth-stack .stage[inert] { pointer-events:none }
 @media (max-height:959px) {
   .depth-stack .scales div { min-height:28px }

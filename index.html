@@ -243,13 +243,13 @@
             </div>
           </div>
           <div class="practice demo">
-            <div class="bar">
-              <h4>Твоя коллекция</h4>
-              <button class="circle" id="next-word" aria-label="Следующее выражение">→</button>
-            </div>
             <div class="pair">
-              <div class="practice-shot"><small class="stamp" lang="en">Ted Lasso</small></div>
-              <div class="yellow">
+              <div class="practice-media">
+                <div class="practice-shot"></div>
+                <h4>Твоя коллекция</h4>
+                <small class="stamp" lang="en">Ted Lasso</small>
+              </div>
+              <div class="practice-info">
                 <h4 lang="en" id="word">Take a rain check</h4>
                 <p id="question">Помнишь значение этого выражения?</p>
                 <noscript><details><summary>Посмотреть значение</summary>Вежливо перенести предложение на другой раз</details></noscript>
@@ -259,6 +259,11 @@
                   <div class="ratings"><button>Не&nbsp;помню</button><button>С&nbsp;трудом</button><button>Легко</button></div>
                 </div>
               </div>
+            </div>
+            <div class="practice-nav" role="group" aria-label="Листать коллекцию" hidden>
+              <button id="prev-word"><svg aria-hidden="true"><use href="#arrow"/></svg>Назад</button>
+              <span id="practice-count"></span>
+              <button id="next-word">Следующая<svg aria-hidden="true"><use href="#arrow"/></svg></button>
             </div>
             <small class="sr" id="practice-note" role="status"></small>
           </div>
