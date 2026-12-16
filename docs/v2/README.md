@@ -3,6 +3,10 @@
 
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. All nine sections and compact navigation are approved. Motion Pass M1 is ready for visual review. Stop before M2.
 
+## Hero · Общая ссылка на задание · 16 декабря 2026
+
+В `index.html` фотография и карточка реплики объединены в одну ссылку на `#example`. В Chrome и WebKit проверены наведение, клик, эмуляция касания и Enter на шести размерах от 390×844 до 1440×900. Снимки сохранены локально в `screenshots/m53/hero*.png`.
+
 ## M5.3 · Обратная связь в двух демонстрациях · 16 декабря 2026
 
 - После раскрытия фольги появляется одно из трёх сообщений. Они занимают одну ячейку сетки, чтобы перенос текста не сдвигал объяснение. Правильный вариант отмечен при любом выборе.
