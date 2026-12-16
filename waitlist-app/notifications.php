@@ -66,10 +66,12 @@ function deliver(string $channel, int $count, array $config): bool
 }
 
 // The cron entrypoint holds an exclusive lock. No transaction spans network I/O.
-function dispatch(PDO $db, callable $send): int
+function dispatch(PDO $db, callable $send, bool $emailEnabled = false): int
 {
-    $jobs = $db->query('SELECT application_id, channel, attempts FROM notifications
-        WHERE next_attempt <= UTC_TIMESTAMP() ORDER BY next_attempt, application_id LIMIT 10');
+    $jobs = $db->prepare("SELECT application_id, channel, attempts FROM notifications
+        WHERE next_attempt <= UTC_TIMESTAMP() AND (channel = 'telegram' OR ? = 1)
+        ORDER BY next_attempt, application_id LIMIT 10");
+    $jobs->execute([(int) $emailEnabled]);
     $total = $db->prepare('SELECT COUNT(*) FROM applications
         WHERE EXISTS (SELECT 1 FROM applications WHERE id = ?)');
     $update = $db->prepare('UPDATE notifications SET attempts = attempts + 1,

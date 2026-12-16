@@ -19,7 +19,10 @@ try {
     }
     $db->exec('DELETE FROM request_limits WHERE expires_at <= UTC_TIMESTAMP() LIMIT 5000');
     if (($config['notifications'] ?? false) === true) {
-        $failed = dispatch($db, fn(string $channel, int $count) => deliver($channel, $count, $config));
+        $failed = dispatch($db,
+            fn(string $channel, int $count) => deliver($channel, $count, $config),
+            emailEnabled($config)
+        );
         if ($failed) {
             fwrite(STDERR, "Waitlist notification failures: $failed\n");
             exit(1);

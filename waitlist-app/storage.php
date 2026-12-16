@@ -106,7 +106,14 @@ function validate(mixed $input, string $version): ?array
     return [$name, $email ?: null, $social ?: null, $key, $version];
 }
 
-function register(PDO $db, array $values): bool
+function emailEnabled(array $config): bool
+{
+    return ($config['email_enabled'] ?? false) === true
+        && is_string($config['smtp_password'] ?? null)
+        && trim($config['smtp_password']) !== '';
+}
+
+function register(PDO $db, array $values, bool $emailEnabled): bool
 {
     $db->beginTransaction();
     try {
@@ -128,9 +135,12 @@ function register(PDO $db, array $values): bool
             return (bool) $match->fetchColumn();
         }
         $id = $db->lastInsertId();
-        $db->prepare("INSERT INTO notifications (application_id, channel, next_attempt)
-                      VALUES (?, 'telegram', UTC_TIMESTAMP()), (?, 'email', UTC_TIMESTAMP())")
-            ->execute([$id, $id]);
+        $queue = $db->prepare('INSERT INTO notifications (application_id, channel, next_attempt)
+                               VALUES (?, ?, UTC_TIMESTAMP())');
+        $queue->execute([$id, 'telegram']);
+        if ($emailEnabled) {
+            $queue->execute([$id, 'email']);
+        }
         return $db->commit();
     } catch (Throwable $e) {
         if ($db->inTransaction()) {

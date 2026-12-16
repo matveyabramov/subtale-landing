@@ -50,7 +50,7 @@ try {
     if ($values === null) {
         respond(422, 'invalid');
     }
-    if (!register($db, $values)) {
+    if (!register($db, $values, emailEnabled($config))) {
         respond(409, 'conflict');
     }
     respond(200, 'saved');

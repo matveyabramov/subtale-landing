@@ -6,7 +6,7 @@ function failureMessage(error) {
     case "limited": return "Слишком много попыток. Попробуй через 10 минут.";
     case "closed": return "Запись пока закрыта.";
     case "invalid": return "Проверь имя и контакты. Для соцсети укажи @username или ссылку на профиль.";
-    case "conflict": return "Не удалось записаться с этими контактами. Проверь их или напиши на hello@subtale.ru.";
+    case "conflict": return "Не удалось записаться с этими контактами. Проверь их или напиши на matveyabramv@gmail.com.";
     default: return "Не удалось подтвердить запись. Попробуй ещё раз.";
   }
 }

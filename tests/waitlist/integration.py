@@ -132,11 +132,15 @@ def run(root, log):
         post(409, form | dict(email='changed@example.invalid'))
         reset_limit()
         post(409, form | dict(social='@Other_001'))
-        assert query('SELECT COUNT(*) FROM notifications') == '2'
+        assert query('SELECT channel FROM notifications') == 'telegram'
         assert query('SELECT status, consent_version, consent_at = created_at FROM applications') == 'new\t2026-test\t1'
+        configure(email_enabled=True)
         post(200, form | dict(email='', social='@Other_001'))
+        assert query("SELECT COUNT(*) FROM notifications WHERE channel='email'") == '0'
+        configure(email_enabled=True, smtp_password='fixture')
         post(200, form | dict(email='other@example.invalid', social=''))
-        assert query('SELECT COUNT(*) FROM notifications') == '6'
+        assert query('SELECT COUNT(*) FROM notifications') == '4'
+        configure()
         query('UPDATE request_limits SET expires_at = UTC_TIMESTAMP()')
         sp.run(['php', app / 'worker.php'], check=True)
         assert query('SELECT COUNT(*) FROM request_limits') == '0'
@@ -147,7 +151,7 @@ def run(root, log):
         sp.run(['mysql', *mysql, 'restored'], input=dump, check=True)
         assert sql('SELECT COUNT(*) FROM restored.applications') == '3'
         query('DELETE FROM applications WHERE email="demo@example.invalid"')
-        assert query('SELECT COUNT(*) FROM notifications') == '4'
+        assert query('SELECT COUNT(*) FROM notifications') == '3'
         assert query('SELECT COUNT(*) FROM applications') == '2'
         print('PASS: closed gate, validation, limit, rollback, concurrent retries, contacts, queue, restore, deletion')
 
