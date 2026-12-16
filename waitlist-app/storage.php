@@ -82,7 +82,8 @@ function socialKey(string $social): ?string
 
 function validate(mixed $input, string $version): ?array
 {
-    if (!is_array($input) || count($input) !== 6 || ($input['website'] ?? null) !== ''
+    if (!is_array($input) || count($input) !== 7 || ($input['website'] ?? null) !== ''
+        || ($input['adult'] ?? null) !== true
         || ($input['consent'] ?? null) !== true || ($input['consentVersion'] ?? null) !== $version) {
         return null;
     }
@@ -118,8 +119,8 @@ function register(PDO $db, array $values, bool $emailEnabled): void
     $db->beginTransaction();
     try {
         $insert = $db->prepare('INSERT INTO applications
-            (name, email, social, social_key, consent_version, created_at, consent_at)
-            VALUES (?, ?, ?, ?, ?, UTC_TIMESTAMP(), UTC_TIMESTAMP())');
+            (name, email, social, social_key, consent_version, adult_confirmed, created_at, consent_at)
+            VALUES (?, ?, ?, ?, ?, 1, UTC_TIMESTAMP(), UTC_TIMESTAMP())');
         try {
             $insert->execute($values);
         } catch (PDOException $e) {

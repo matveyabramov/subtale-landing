@@ -3,10 +3,12 @@ const registrationOpen = false;
 const documentLink = document.querySelector("#consent-info a[data-consent-version][href]");
 const consentVersion = documentLink?.dataset.consentVersion;
 export const production = registrationOpen && location.origin === "https://subtale.ru" &&
-  documentLink?.href === "https://subtale.ru/consent/" && /^[0-9][A-Za-z0-9._-]{0,63}$/.test(consentVersion);
+  documentLink?.href === "https://subtale.ru/consent/" && consentVersion === "1.0";
+export const closed = !production && !["localhost", "127.0.0.1", "matveyabramov.github.io"].includes(location.hostname);
 let failNext = new URLSearchParams(location.search).get("waitlist") === "error";
 
 export async function submitWaitlist(application, signal) {
+  if (closed) throw new Error("closed");
   if (production) {
     const controller = new AbortController();
     const cancel = () => controller.abort();

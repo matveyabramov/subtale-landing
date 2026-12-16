@@ -15,7 +15,7 @@ async function check(browser, engine, [width, height], mode) {
   const requests = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", e => { if (e.type() === "error") errors.push(e.text()); });
-  const origin = mode === "pages" ? "https://demo.invalid" : "https://subtale.ru";
+  const origin = mode === "pages" ? "https://matveyabramov.github.io" : "https://subtale.ru";
   const base = origin + (mode === "pages" ? "/subtale-landing/" : "/");
   await page.context().route("**/*", route => {
     const req = route.request();
@@ -48,7 +48,7 @@ async function check(browser, engine, [width, height], mode) {
       await page.keyboard.press("Enter");
     }
     await page.waitForSelector("dialog[open]");
-    assert.equal(await page.locator(".demo-note").count(), mode === "production" ? 0 : 2);
+    assert.equal(await page.locator(".demo-note").count(), mode === "pages" ? 2 : 0);
     assert(await page.evaluate(() =>
       document.documentElement.scrollWidth <= innerWidth &&
       document.querySelector("dialog").scrollWidth <= document.querySelector("dialog").clientWidth &&
@@ -56,6 +56,15 @@ async function check(browser, engine, [width, height], mode) {
       document.querySelectorAll("h1").length === 1));
     if ([1440,390].includes(width)) {
       await page.screenshot({path: `screenshots/m64/${engine}-${width}x${height}-${mode}.png`});
+    }
+    if (mode === "closed") {
+      assert.equal(await page.textContent("#beta-title"), "Запись на бета-тест скоро откроется");
+      assert.equal(await page.locator("dialog input, dialog [type=submit]").count(), 0);
+      assert.equal(requests.length, 0);
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => document.activeElement.matches(".hero [data-beta]"));
+      assert.deepEqual(errors, []);
+      return;
     }
     const submit = page.locator("dialog [type=submit]");
     await submit.click();
@@ -84,21 +93,25 @@ async function check(browser, engine, [width, height], mode) {
         assert.equal(await page.inputValue("#beta-email"), "fixture@example.invalid");
       }
     }
+    assert.equal(await page.isChecked("#beta-adult"), false);
     await page.check("#beta-consent");
+    await submit.click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "beta-adult");
+    assert.equal(requests.length, 0);
+    await page.keyboard.press("Space");
+    assert(await page.isChecked("#beta-adult"));
     if (mode === "production") {
       await submit.click();
       await page.waitForSelector("#submit-error:not(:empty)");
       assert.equal(await page.locator("#beta-email").inputValue(), "fixture@example.invalid");
       assert.equal(await page.locator(".beta-result").isVisible(), false);
     }
-    if (mode !== "closed" || width === 390) {
-      await submit.click();
-      await page.waitForSelector(".beta-result");
-    }
+    await submit.click();
+    await page.waitForSelector(".beta-result");
     if (mode === "production") {
       assert.equal(requests.length, 2);
       assert.deepEqual(requests[0], { name: "Тест", social: "", email: "fixture@example.invalid",
-        website: "", consent: true, consentVersion: "1.0" });
+        website: "", adult: true, consent: true, consentVersion: "1.0" });
     } else assert.equal(requests.length, 0);
     await page.keyboard.press("Escape");
     await page.waitForSelector("dialog:not([open])", {state:"attached"});
@@ -111,11 +124,12 @@ async function check(browser, engine, [width, height], mode) {
   for (const engine of ["chromium","webkit"]) {
     const browser = await playwright[engine].launch(engine === "chromium" ? {channel: "chrome"} : {});
     try {
-      for (const size of sizes) await check(browser, engine, size, "closed");
+      const smoke = process.argv.includes("--smoke");
+      for (const size of smoke ? [sizes[0],sizes[6]] : sizes) await check(browser, engine, size, "closed");
       for (const mode of ["production", "pages"]) {
         for (const size of [[1440,900],[390,844]]) await check(browser, engine, size, mode);
       }
-      console.log(engine, "PASS: 8 sizes, closed, production retry, Pages demo");
+      console.log(engine, "PASS", smoke ? "smoke" : "8 sizes", "closed, 18+, production retry, Pages demo");
     } finally { await browser.close(); }
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

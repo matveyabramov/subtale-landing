@@ -24,8 +24,7 @@ try {
     require dirname(__DIR__, 2) . '/waitlist-app/storage.php';
     $config = settings();
     $version = $config['consent_version'] ?? '';
-    if (($config['enabled'] ?? false) !== true || !is_string($version)
-        || !preg_match('/^[0-9][A-Za-z0-9._-]{0,63}$/D', $version)) {
+    if (($config['enabled'] ?? false) !== true || $version !== '1.0') {
         respond(503, 'closed');
     }
     if (($_SERVER['HTTP_ORIGIN'] ?? '') !== 'https://subtale.ru') {

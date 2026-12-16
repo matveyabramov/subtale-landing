@@ -6,11 +6,13 @@ Sections 01–09, the visual system and compact navigation are approved. See doc
 
 - M6.2 · The frontend is deployed to Timeweb from redesign-v2. GitHub Pages remains a separate static demo.
 - M6.3.1 · MySQL schema, consent timestamps and version, independent contact uniqueness, deletion and backup restore tested locally. Timeweb MySQL 8.4 created. Owner confirmed schema, private config and PHP 8.3/8.5 connectivity.
-- M6.3.2 · PHP API and form integration tested locally. Collection stays closed. No approved consent link or production configuration is included.
-- M6.3.3 · Personal chat configured. Delivery test pending. Crontab is unavailable on the trial plan. Test manually after deployment and verify scheduled execution before registration.
+- M6.3.2 · PHP API and form integration tested locally. Collection stays closed. Consent v1.0 and adult confirmation required by the release candidate.
+- M6.3.3 · Telegram API acknowledged one synthetic notification. Transaction rolled back, three tables empty. Crontab unavailable on trial. Verify scheduling before registration.
 - M6.3.4 · SMTP deferred until corporate mail is available. Email enqueueing and delivery are disabled by default. Keep the temporary public contact separate from notifications.
 - M6.3.5 · [Closed production deployment](docs/v2/waitlist.md) verified in 0025495. Old repository secrets retained.
-- M6.4 · Local drafts from Issue #1 pending owner approval of operator details, dates, retention and processing. Do not push drafts. Registration requires a separate decision.
+- M6.4 · Issue #1 v1.0 prepared locally, including closed production UI, 18+ and manual migration. Verify [publication conditions](docs/v2/waitlist.md#до-публикации-документов), obtain owner approval and insert actual first publication date before push. DDL requires separate approval.
+- M6.5 · Analytics deferred. Update documents and consent as applicable first. Keep form fields out of analytics.
+- M7 · Separate owner approval after legal, access, backup, migration, deletion and scheduling checks. Both registration switches stay off.
 
 Earlier stage instructions below are historical.
 

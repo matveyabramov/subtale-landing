@@ -396,6 +396,7 @@ html:has(dialog[open]) { overflow:hidden }
 .waitlist input[aria-invalid] { border-color: #ff998b }
 .waitlist .error:not(:empty) { color: #ffab9e; margin-top: 6px; font-size: 14px }
 .waitlist .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #d6d6db }
+.waitlist .age { margin-top: 14px }
 .waitlist .consent label { font-weight: 400 }
 .consent input { margin: 1px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--yellow); cursor: pointer }
 .consent a { text-decoration: underline; text-underline-offset: 3px }
