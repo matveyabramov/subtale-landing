@@ -31,7 +31,7 @@ async function check(browser, engine, [width, height], mode) {
       return route.fulfill({ json: { status: requests.length === 1 ? "unavailable" : "received" } });
     }
     assert.equal(req.method(), "GET");
-    assert.match(file, /^(index\.html|[a-z]+\.css|(consent|privacy|assets|motion|wireframe)\/[\w./-]+)$/);
+    assert.match(file, /^(index\.html|favicon\.(svg|png)|apple-touch-icon\.png|[a-z]+\.css|(consent|privacy|assets|motion|wireframe)\/[\w./-]+)$/);
     if (file === "motion/waitlist-submit.js" && mode !== "closed") {
       const body = fs.readFileSync(file, "utf8").replace("const registrationOpen = false", "const registrationOpen = true");
       return route.fulfill({ body, contentType: "text/javascript" });

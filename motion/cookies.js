@@ -40,7 +40,7 @@ export function initCookieConsent(analytics = null) {
   settings.onclick = () => {
     fromFooter = true;
     show(true);
-    banner.querySelector("h2").focus({ preventScroll: true });
+    banner.querySelector("#cookie-title").focus({ preventScroll: true });
   };
   banner.querySelector(".cookie-close").onclick = () => show(false);
   banner.addEventListener("keydown", event => {

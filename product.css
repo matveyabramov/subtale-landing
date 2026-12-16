@@ -194,7 +194,7 @@
 .links { width:51%; height:20px; margin:auto; border:1px solid #fed128a1; border-top:0; border-radius:0 0 12px 12px; position:relative }
 .links::after { content:""; position:absolute; top:100%; height:18px; border-left:1px solid #fed128a1 }
 .context { margin:18px auto 0; text-align:left; display:grid; grid-template-columns:1fr auto; align-items:center; gap:20px; min-height:134px; padding:18px 24px; border-radius:var(--media) }
-.context h4 { margin-top:5px; font-size:clamp(24px,2.1vw,32px) }
+.context h3 { margin-top:5px; font-size:clamp(24px,2.1vw,32px) }
 .context-copy p { margin-top:6px }
 @media (min-width:960px) {
   #memory .wrap { max-width:clamp(900px,200svh - 550px,1340px) }
@@ -206,7 +206,7 @@
 }
 .context-comparison { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2.4vw,32px); padding-top:20px; border-top:1px solid #0003 }
 .meaning-column + .meaning-column { border-left:1px solid #0003; padding-left:clamp(12px,2.4vw,32px) }
-.meaning-column h5 { margin:6px 0 8px; font-size:clamp(17px,1.8vw,24px); font-weight:550; letter-spacing:-.04em; line-height:1.1 }
+.meaning-column h4 { text-wrap: wrap; margin:6px 0 8px; font-size:clamp(17px,1.8vw,24px); font-weight:550; letter-spacing:-.04em; line-height:1.1 }
 .meaning-column p { margin:0; font-size:15px }
 .meaning-column blockquote { margin:10px 0 0; font-size:14px; color:#443602 }
 .context p { margin-bottom:0 }

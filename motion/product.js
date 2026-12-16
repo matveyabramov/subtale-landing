@@ -314,7 +314,7 @@ function memory(index) {
   const data = cases[index];
   replaceFrame(frames[0], data.old);
   replaceFrame(frames[1], data.now);
-  get(".context h4").textContent = data.item.phrase;
+  get(".context h3").textContent = data.item.phrase;
   get("#sense").textContent = index ? typeset(data.item.meaning) : "Помнишь значение этого выражения?";
   effects.get(get(".context"))?.cancel();
   get("#contrast").hidden = true;
@@ -353,7 +353,7 @@ recall.onclick = () => {
     const { previous, item } = cases[active];
     [previous, item].forEach((entry, index) => {
       const column = contrast.children[index];
-      column.querySelector("h5").textContent = entry.phrase;
+      column.querySelector("h4").textContent = entry.phrase;
       column.querySelector("p").textContent = typeset(entry.shortMeaning ?? entry.meaning);
       column.querySelector("blockquote").textContent = typeset(entry.example);
     });

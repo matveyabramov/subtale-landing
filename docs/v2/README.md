@@ -3,10 +3,19 @@
 
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. All nine sections and compact navigation are approved. The most recent milestone below supersedes older development notes.
 
+<a id="m653"></a>
+## M6.5.3 · Поисковая подготовка
+
+Основной адрес — https://subtale.ru/. Главная и три документа имеют отдельные title, description и canonical, общую карточку 1200×630, иконки и запрет индексации. До согласования запуска обязательна директива noindex, nofollow в HTML. [Робот должен иметь возможность прочитать её](https://developers.google.com/search/docs/crawling-indexing/block-indexing), поэтому robots.txt закрывает только /api/. Карта сайта содержит только главную для будущего запуска и пока не объявлена в robots.txt.
+
+Собрать из HEAD в новые каталоги командами `python3 .github/timeweb/package.py dist` и `python3 .github/timeweb/package.py /tmp/subtale-pages --pages`. Для просмотра фронтенда — `python3 -m http.server 8067 --bind 127.0.0.1 --directory dist`. Pages принудительно добавляет noindex во все HTML, включая копию wireframe, и исключает robots.txt, sitemap.xml и метатеги верификации.
+
+Проверка прав через метатеги главной production в [Яндекс Вебмастере](https://webmaster.yandex.ru/site/https:subtale.ru:443/settings/access/) и [Google Search Console](https://search.google.com/search-console/) для префикса https://subtale.ru/. Сохранять метатеги после подтверждения. Только после разрешения запуска снять noindex с главной и обновить проверку package.py для неё, оставить запрет на Pages и юридических страницах, добавить `Sitemap: https://subtale.ru/sitemap.xml` в robots.txt и отправить карту в оба кабинета. Регистрация и аналитика управляются отдельно.
+
 <a id="m652"></a>
 ## M6.5.2 · Метрика и Вебвизор · выключены
 
-[Счётчик 115145809](https://metrika.yandex.ru/settings?id=115145809) проверен через интерфейс. Домен subtale.ru без поддоменов, Москва, Вебвизор включён. Запись всех полей, автоцели, электронная коммерция и менеджер тегов выключены. Рыночные отчёты включены. Запрет сохранения полных IP не отмечен. На момент проверки целей нет. Авторизация Management API недоступна. В разделе «Цели» создавать только отсутствующие, тип «Целевое событие», точное совпадение.
+[Счётчик 115145809](https://metrika.yandex.ru/settings?id=115145809) проверен через интерфейс. Домен subtale.ru без поддоменов, Москва, Вебвизор включён. Запись всех полей, автоцели, электронная коммерция и менеджер тегов выключены. Рыночные отчёты включены. Запрет сохранения полных IP не отмечен. Владелец вручную создал все восемь целей и подтвердил точное совпадение идентификаторов с реализацией. Повторно создавать их не нужно.
 
 | ID | Название |
 | --- | --- |

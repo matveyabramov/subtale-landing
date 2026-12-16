@@ -31,7 +31,7 @@ async function run(browser, mode) {
         json: {status: posts === 2 ? "unavailable" : "received"} });
     }
     assert.equal(req.method(), "GET");
-    assert.match(file, /^(index\.html|[a-z]+\.css|(assets|motion|wireframe)\/[\w./-]+)$/);
+    assert.match(file, /^(index\.html|favicon\.(svg|png)|apple-touch-icon\.png|[a-z]+\.css|(assets|motion|wireframe)\/[\w./-]+)$/);
     if (file.startsWith("motion/")) {
       let body = fs.readFileSync(file, "utf8");
       if (mode !== "off") body = body.replace("const approved = false", "const approved = true");

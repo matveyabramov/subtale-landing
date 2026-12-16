@@ -33,9 +33,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 .github/timeweb/package.py _site
-          git archive HEAD wireframe/index.html wireframe/wireframe.css wireframe/wireframe.js wireframe/scratch-off.js | tar -xf - -C _site
-          touch _site/.nojekyll
+          python3 .github/timeweb/package.py _site --pages
           test -f _site/index.html
           # Design references, private captures, raw source videos, docs and agent files are excluded.
 

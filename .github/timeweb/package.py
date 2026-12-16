@@ -10,6 +10,12 @@ from pathlib import Path
 
 FILES = frozenset("""
 index.html
+robots.txt
+sitemap.xml
+favicon.svg
+favicon.png
+apple-touch-icon.png
+assets/graphics/subtale-og.png
 privacy/index.html
 consent/index.html
 analytics-consent/index.html
@@ -47,6 +53,10 @@ wireframe/fonts/Inter-variable.ttf
 wireframe/fonts/OFL.txt
 """.split())
 
+WIREFRAME = {"wireframe/index.html", "wireframe/wireframe.css", "wireframe/wireframe.js",
+             "wireframe/scratch-off.js"}
+ORIGIN = "https://subtale.ru/"
+NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 API = "api/waitlist.php"
 PRIVATE = frozenset({"waitlist-app/storage.php", "waitlist-app/notifications.php",
                      "waitlist-app/worker.php"})
@@ -67,17 +77,24 @@ class Page(HTMLParser):
 
 
 def verify(site, preview=False):
-    required = {"index.html", "wireframe/fonts/OFL.txt"}
+    required = {"index.html", "wireframe/fonts/OFL.txt", "robots.txt", "sitemap.xml"}
     for name in FILES:
         path = site / name
         if path.suffix == ".html":
             source = path.read_text()
             if name != "index.html" and not preview and ('class="draft"' in source or '[' in source):
                 raise SystemExit(f"Unapproved legal document: {name}")
+            canonical = ORIGIN + name.removesuffix("index.html")
+            if NOINDEX not in source or f'<link rel="canonical" href="{canonical}">' not in source:
+                raise SystemExit(f"Review indexing settings: {name}")
+            image = "assets/graphics/subtale-og.png"
+            if f'<meta property="og:image" content="{ORIGIN}{image}">' not in source:
+                raise SystemExit(f"Missing social preview: {name}")
+            required.add(image)
             page = Page()
             page.feed(source)
             for url in page.urls:
-                if url.startswith("mailto:") or (name in {"privacy/index.html", "analytics-consent/index.html"} and url in {
+                if url == canonical or url.startswith("mailto:") or (name in {"privacy/index.html", "analytics-consent/index.html"} and url in {
                     "https://yandex.ru/legal/confidential/",
                     "https://yandex.ru/legal/metrica_termsofuse/ru/",
                     "https://yandex.ru/support/metrica/ru/general/cookie-usage",
@@ -103,8 +120,23 @@ def verify(site, preview=False):
                          f"unused {sorted(FILES - required)}")
 
 
-def package(site, backend=None):
+def prepare_pages(site):
+    # The demo stays excluded even if the production launch policy changes.
+    for path in site.rglob("*.html"):
+        source = re.sub(r' *<meta name="(?:robots|yandex-verification|google-site-verification)"[^>]*>\n?', "", path.read_text())
+        source = source.replace("<head>", "<head>\n  " + NOINDEX, 1)
+        if source.count(NOINDEX) != 1:
+            raise SystemExit(f"Missing Pages noindex: {path}")
+        path.write_text(source)
+    for name in ("robots.txt", "sitemap.xml"):
+        (site / name).unlink()
+    (site / ".nojekyll").touch()
+
+
+def package(site, backend=None, pages=False):
     manifest = FILES | {API} | PRIVATE if backend else FILES
+    if pages:
+        manifest |= WIREFRAME
     entries = subprocess.check_output(["git", "ls-tree", "-r", "HEAD", "--", *sorted(manifest)])
     blobs = {}
     for line in entries.decode().splitlines():
@@ -128,6 +160,8 @@ def package(site, backend=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     verify(site)
+    if pages:
+        prepare_pages(site)
     print(f"Verified {len(manifest)} files from HEAD")
 
 
@@ -135,6 +169,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pages", action="store_true", help="Build the non-indexable GitHub Pages demo")
     mode.add_argument("--backend", type=Path)
     mode.add_argument("--preview", action="store_true", help="Local frontend only, including working drafts")
     args = parser.parse_args()
@@ -146,4 +181,4 @@ if __name__ == "__main__":
             target.write_bytes(Path(name).read_bytes())
         verify(args.site, preview=True)
     else:
-        package(args.site, args.backend)
+        package(args.site, args.backend, args.pages)
