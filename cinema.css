@@ -423,3 +423,39 @@ html:has(dialog[open]) { overflow:hidden }
   .waitlist .circle { top: 12px; right: 12px }
   .waitlist .action { font-size: 15px }
 }
+
+/* Optional non-modal cookie notice */
+.cookie-banner {
+  position: fixed;
+  z-index: 19;
+  left: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: min(394px, 100% - 48px);
+  max-height: calc(100dvh - 48px - env(safe-area-inset-bottom));
+  overflow: auto;
+  padding: 22px;
+  background: linear-gradient(130deg, #292a2e, #1d1e21);
+  animation: cookie-enter .24s var(--ease);
+}
+body:has(dialog[open], .site-header.menu-open) .cookie-banner { display: none }
+.cookie-banner h2 { display: flex; align-items: center; gap: 10px; padding-right: 28px; font-size: 20px; font-weight: 550; letter-spacing: -.04em }
+.cookie-banner h2 svg { width: 27px; height: 27px; color: var(--yellow); stroke-width: 1.8 }
+.cookie-close { position: absolute; top: 14px; right: 12px; width: 44px; height: 44px; border: 0; background: none; color: #b6b6ba }
+.cookie-close:hover { color: white }
+.cookie-banner p { margin: 14px 0 8px; color: #d7d7db; font-size: 15px; line-height: 1.45 }
+.cookie-banner a, #cookie-settings { text-decoration: underline; text-underline-offset: 3px }
+.cookie-banner a { font-size: 14px; color: #dddde0 }
+#cookie-settings { background: none; padding: 0; border: 0; justify-self: start }
+.cookie-banner a:hover, #cookie-settings:hover { color: var(--yellow) }
+.cookie-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px }
+.cookie-actions button { padding-inline: 4px; background: #414247; color: white; font-size: 15px }
+.cookie-actions button:hover { background: #515258 }
+.cookie-actions [data-choice="granted"] { background: var(--yellow); color: var(--night) }
+.cookie-actions [data-choice="granted"]:hover { background: #ffda54 }
+@keyframes cookie-enter {
+  from { opacity: 0; transform: translateY(8px) }
+}
+@media (max-width: 540px) {
+  .cookie-banner { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(100% - 24px); padding: 18px }
+  .cookie-close { top: 10px; right: 8px }
+}

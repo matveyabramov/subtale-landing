@@ -19,6 +19,7 @@ product.css
 brand.css
 motion/brand.js
 motion/cinema.js
+motion/cookies.js
 motion/product.js
 motion/recap.js
 motion/scene.js
@@ -76,6 +77,7 @@ def verify(site, preview=False):
             for url in page.urls:
                 if url.startswith("mailto:"):
                     continue
+                url = url.partition("#")[0]
                 target = url + "index.html" if url.endswith("/") else url
                 required.add(posixpath.normpath(posixpath.join(posixpath.dirname(name), target)))
         if path.suffix in (".html", ".css"):

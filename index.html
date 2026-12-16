@@ -33,6 +33,23 @@
       <button class="action beta-action header-beta" data-beta hidden>Записаться на&nbsp;бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </header>
+  <aside class="panel cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <h2 id="cookie-title" tabindex="-1">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M25.6 14.4A11.6 11.6 0 1 1 13.6 2.4a5 5 0 0 0 5.9 6.1 5 5 0 0 0 6.1 5.9Z"/>
+        <circle cx="9.5" cy="10" r="1.1"/><circle cx="17.5" cy="18.5" r="1.2"/>
+        <path d="M9 17.5h.3M14.4 13.6h.3M20 3.5h.3M24 8h.3"/>
+      </svg>
+      Немного о cookie
+    </h2>
+    <button class="cookie-close" type="button" aria-label="Закрыть без изменения настроек"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <p>Мы используем cookie и Яндекс Метрику, чтобы понимать, как ты пользуешься сайтом, и делать SUBTALE лучше.</p>
+    <a href="privacy/#cookies" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+    <div class="cookie-actions">
+      <button type="button" class="action compact" data-choice="denied">Отклонить</button>
+      <button type="button" class="action compact" data-choice="granted">Принять</button>
+    </div>
+  </aside>
   <main>
     <section class="hero wrap" id="top" aria-labelledby="headline">
       <div class="split intro">
@@ -444,6 +461,7 @@
         <nav aria-label="Персональные данные">
           <a href="privacy/">Политика конфиденциальности</a>
           <a href="consent/">Согласие на обработку данных</a>
+          <button type="button" id="cookie-settings" aria-controls="cookie-banner" aria-expanded="false" hidden>Настройки cookie</button>
         </nav>
       </div>
     </div>

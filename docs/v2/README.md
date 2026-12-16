@@ -3,6 +3,14 @@
 
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. All nine sections and compact navigation are approved. The most recent milestone below supersedes older development notes.
 
+## M6.5.1 · Настройки cookie · Локальный просмотр
+
+Собрать рабочие файлы в новый каталог командой `python3 .github/timeweb/package.py dist --preview`, запустить `python3 -m http.server 8065 --bind 127.0.0.1 --directory dist`. [Открыть баннер](http://127.0.0.1:8065/?cookies=preview). После выбора открыть «Настройки cookie» в футере. Крестик закрывает уведомление без изменения решения. Для проверки первого визита можно использовать приватное окно.
+
+В `motion/cookies.js` версия 1.0 относится только к аналитике. Предпросмотр на localhost и 127.0.0.1 использует отдельный ключ `subtale.cookies.preview`. Без адаптера публичный баннер и кнопка в футере скрыты. Будущий адаптер для https://subtale.ru должен загружать счётчик только при вызове start() и прекращать обработку при stop(). Сторонние сервисы не подключены.
+
+Chromium и WebKit, 1440×900 и 390×844. Проверены первый визит, оба решения, повторный визит, смена версии, отзыв, клавиатура и открытие формы. Снимки в `screenshots/m651/`.
+
 ## M6.4 · К публикации после согласования · 16 декабря 2026
 
 [Политика](../../privacy/index.html) и [согласие](../../consent/index.html) воспроизводят редакцию 1.0 из [Issue №1](https://github.com/matveyabramov/subtale-landing/issues/1). [Условия публикации и открытия](waitlist.md#до-публикации-документов). Публикация, DDL и открытие регистрации не выполнялись.

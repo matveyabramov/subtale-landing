@@ -1,10 +1,12 @@
 import { staticMode, reducedMotion } from "./shared.js";
+import { initCookieConsent } from "./cookies.js";
 import { initWaitlist } from "./waitlist.js";
 import { silverScratch } from "./scene.js";
 
 document.documentElement.classList.toggle("static", staticMode);
 const dialog = document.querySelector("dialog");
 initWaitlist(dialog);
+initCookieConsent();
 
 const siteHeader = document.querySelector(".site-header");
 const headerCta = siteHeader.querySelector(".header-beta");

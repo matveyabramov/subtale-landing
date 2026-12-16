@@ -11,7 +11,8 @@ Sections 01–09, the visual system and compact navigation are approved. See doc
 - M6.3.4 · SMTP deferred until corporate mail is available. Email enqueueing and delivery are disabled by default. Keep the temporary public contact separate from notifications.
 - M6.3.5 · [Closed production deployment](docs/v2/waitlist.md) verified in 0025495. Old repository secrets retained.
 - M6.4 · Issue #1 v1.0 prepared locally, including closed production UI, 18+ and manual migration. Verify [publication conditions](docs/v2/waitlist.md#до-публикации-документов), obtain owner approval and insert actual first publication date before push. DDL requires separate approval.
-- M6.5 · Analytics deferred. Update documents and consent as applicable first. Keep form fields out of analytics.
+- M6.5.1 · Cookie consent implemented for local review only. Use `?cookies=preview` on loopback. No analytics, public prompt or deployment. Preview choices are isolated.
+- M6.5.2 · Analytics deferred until separately approved. Before activation verify documents and implement lazy start and revocation. Keep form data out of analytics, disable session recording and advertising.
 - M7 · Separate owner approval after legal, access, backup, migration, deletion and scheduling checks. Both registration switches stay off.
 
 Earlier stage instructions below are historical.
