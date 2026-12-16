@@ -4,13 +4,17 @@
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. All nine sections and compact navigation are approved. The most recent milestone below supersedes older development notes.
 
 <a id="m653"></a>
-## M6.5.3 · Поисковая подготовка
+## M6.5.3 · Опубликовано и проверено · 16 декабря 2026
+
+Сборка [b4b6f3c](https://github.com/matveyabramov/subtale-landing/commit/b4b6f3ca1ee3807e31c8706422a361e121713a12) прошла [Timeweb](https://github.com/matveyabramov/subtale-landing/actions/runs/49874740874) и [GitHub Pages](https://github.com/matveyabramov/subtale-landing/actions/runs/49874740822). Сверены SHA-256 всех 42 публичных файлов фронтенда и пяти HTML демоверсии. На subtale.ru проверены Chrome, открытие закрытого окна записи, раскрытие объяснения, отсутствие загрузки Метрики. Проверка API в Actions — GET 405, POST 503 closed. Дизайн, регистрация и аналитика не менялись при фиксации статуса.
+
+Главная и три документа на обоих доменах, а также /wireframe/ на Pages вернули HTTP 200 и noindex, nofollow в исходном HTML при обычном запросе и с User-Agent Googlebot и YandexBot. На хосте Pages корневой robots.txt вернул 404, запрета обхода нет. На production robots.txt разрешает обход HTML. Проверены canonical и метаданные карточек. OG PNG 1200×630, обе фавиконки, Apple Touch Icon, robots.txt и sitemap.xml доступны с HTTP 200. Карту в поисковые сервисы не отправляли.
 
 Основной адрес — https://subtale.ru/. Главная и три документа имеют отдельные title, description и canonical, общую карточку 1200×630, иконки и запрет индексации. До согласования запуска обязательна директива noindex, nofollow в HTML. [Робот должен иметь возможность прочитать её](https://developers.google.com/search/docs/crawling-indexing/block-indexing), поэтому robots.txt закрывает только /api/. Карта сайта содержит только главную для будущего запуска и пока не объявлена в robots.txt.
 
 Собрать из HEAD в новые каталоги командами `python3 .github/timeweb/package.py dist` и `python3 .github/timeweb/package.py /tmp/subtale-pages --pages`. Для просмотра фронтенда — `python3 -m http.server 8067 --bind 127.0.0.1 --directory dist`. Pages принудительно добавляет noindex во все HTML, включая копию wireframe, и исключает robots.txt, sitemap.xml и метатеги верификации.
 
-После согласованного деплоя проверить метатег yandex-verification в исходном HTML главной https://subtale.ru/. В [Яндекс Вебмастере](https://webmaster.yandex.ru/site/https:subtale.ru:443/settings/access/) выбрать «Метатег» и подтвердить права. Сохранить метатег на сайте. Google Search Console отложена, метатег Google исключён.
+Метатег yandex-verification проверен в исходном HTML главной https://subtale.ru/. Владелец самостоятельно подтвердит права в [Яндекс Вебмастере](https://webmaster.yandex.ru/site/https:subtale.ru:443/settings/access/) методом «Метатег». Сохранить метатег на сайте. Google Search Console отложена, метатег Google исключён.
 
 Только после отдельного разрешения на индексацию снять noindex с главной и обновить проверку package.py для неё, оставить запрет на Pages и юридических страницах, добавить `Sitemap: https://subtale.ru/sitemap.xml` в robots.txt и отправить карту в Яндекс Вебмастер. Регистрация и аналитика управляются отдельно.
 

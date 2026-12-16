@@ -13,7 +13,7 @@ Sections 01–09, the visual system and compact navigation are approved. See doc
 - M6.4 · Issue #1 v1.0 prepared locally, including closed production UI, 18+ and manual migration. Verify [publication conditions](docs/v2/waitlist.md#до-публикации-документов), obtain owner approval and insert actual first publication date before push. DDL requires separate approval.
 - M6.5.1 · Cookie consent implemented for local review only. Use `?cookies=preview` on loopback. No analytics, public prompt or deployment. Preview choices are isolated.
 - M6.5.2 · [Issue #2](https://github.com/matveyabramov/subtale-landing/issues/2) Analytics and Webvisor OFF on the landing. Owner created all eight goals manually and verified matching IDs. Event tests used stubs. Before activation follow [review gates](docs/v2/README.md#m652), obtain separate approvals for controlled testing, publication and collection. Keep registration closed.
-- M6.5.3 · [SEO and search verification](docs/v2/README.md#m653). Yandex Webmaster only. Google Search Console deferred. Production HTML stays noindex pending launch approval. Pages always noindex. No sitemap submission or indexing requests before launch.
+- M6.5.3 · [Deployed and verified](docs/v2/README.md#m653) at b4b6f3c on Timeweb and Pages. All 4 production and 5 demo HTML pages return noindex. Yandex verification tag live, ownership confirmation reserved for owner. Google Search Console deferred. No sitemap submission or indexing requests before separate approval. Registration and analytics remain off.
 - M7 · Separate owner approval after legal, access, backup, migration, deletion and scheduling checks. Both registration switches stay off.
 
 Earlier stage instructions below are historical.
