@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      DEPLOY_WAITLIST: "false" # Frontend-only verification of the production environment
+      DEPLOY_WAITLIST: "true" # Closed API only. Server checks precede public upload.
     steps:
       - name: Check out the triggering commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -83,9 +83,13 @@ jobs:
             ssh "${ssh_opts[@]}" "$host" "bash -s -- backend '$dest'" < .github/timeweb/remote.sh
             rsync -cip --chmod=600 "$RUNNER_TEMP/backend/"{storage,notifications,worker}.php "$host:$app/"
             ssh "${ssh_opts[@]}" "$host" "cd '$app' && sha256sum --strict --check -" < "$RUNNER_TEMP/backend-checksums"
+            ssh "${ssh_opts[@]}" "$host" "bash -s -- closed '$dest'" < .github/timeweb/remote.sh
           fi
           rsync -ci --files-from="$RUNNER_TEMP/assets" "$RUNNER_TEMP/site/" "$host:$dest/"
           rsync -ci "$RUNNER_TEMP/site/index.html" "$host:$dest/index.html"
           echo "Checking deployed files against the package"
           ssh "${ssh_opts[@]}" "$host" "cd '$dest' && sha256sum --strict --check -" < "$RUNNER_TEMP/checksums"
           ssh "${ssh_opts[@]}" "$host" "bash -s -- finish '$dest'" < .github/timeweb/remote.sh
+          if [[ "$DEPLOY_WAITLIST" == true ]]; then
+            ssh "${ssh_opts[@]}" "$host" "bash -s -- check-api '$dest'" < .github/timeweb/remote.sh
+          fi

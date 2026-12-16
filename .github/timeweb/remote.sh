@@ -24,6 +24,42 @@ if [[ "$phase" == backend ]]; then
     [[ ! -L "$file" && ( ! -e "$file" || ( -f "$file" && -O "$file" ) ) ]] || fail "Unsafe backend file"
   done
   exit 0
+elif [[ "$phase" == closed ]]; then
+  cd -P ../waitlist-app
+  [[ "$PWD" == "${dest%/*}/waitlist-app" ]] || fail "Unexpected backend path"
+  php=/opt/php83/bin/php
+  for file in storage.php notifications.php worker.php; do
+    [[ "$(stat -c %a "$file")" == 600 ]] || fail "Unexpected backend permissions"
+    "$php" -l "$file"
+  done
+  "$php" -d display_errors=0 -d log_errors=0 <<'PHP'
+<?php
+require 'storage.php';
+try {
+    $config = Subtale\settings();
+    if (($config['enabled'] ?? null) !== false || ($config['email_enabled'] ?? null) !== false) {
+        exit(1);
+    }
+    $db = Subtale\database($config);
+    foreach (['applications', 'notifications', 'request_limits'] as $table) {
+        if ((int) $db->query("SELECT COUNT(*) FROM $table")->fetchColumn() !== 0) {
+            exit(1);
+        }
+    }
+} catch (Throwable) {
+    exit(1);
+}
+PHP
+  "$php" worker.php
+  echo "Registration and SMTP off, tables empty, worker passed"
+  exit 0
+elif [[ "$phase" == check-api ]]; then
+  api=https://subtale.ru/api/waitlist.php
+  opts=(-sS --max-time 15 -w '%{http_code}')
+  [[ "$(curl "${opts[@]}" "$api")" == '{"status":"method"}405' ]] || fail "Expected GET 405"
+  [[ "$(curl "${opts[@]}" -H 'Origin: https://subtale.ru' -H 'Content-Type: application/json' -d '{}' "$api")" == '{"status":"closed"}503' ]] || fail "Expected POST 503 closed"
+  echo "GET 405, POST 503 closed"
+  exit 0
 elif [[ "$phase" == prepare ]]; then
   command -v rsync >/dev/null
   for file in "$@"; do
