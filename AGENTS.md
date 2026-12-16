@@ -16,6 +16,8 @@
 - Figma supplies identity and clean assets for 01–08. The approved visual and UX iteration also uses 743:331 as the FAQ composition reference. Footer 09 keeps its Figma composition and copy with the shared yellow Hero CTA and a 50 px desktop top inset.
 
 ## Development workflow
+M6.2 exception to deployment restrictions only. After owner review and approval of the first push, GitHub Actions may automatically publish the verified frontend from `redesign-v2` to the Timeweb account's `Subtale/public_html/` for `subtale.ru`. Back up the verified default placeholder outside the web root. Preserve unrelated files, backend and `cgi-bin`. GitHub Pages remains enabled. No other deployment is authorized.
+
 Follow stages and gates in `CODEX_TASK.md`. Foundation, Product Experience, blocks 01–05 and the visual system are approved. Brand Experience 06–09 and the scoped visual and UX iteration are implemented. Motion & Final Polish requires separate approval. No automatic implementation of later stages until authorized. Report exact files, local launch command, screenshot evidence, tests, blockers and assumptions. After each completed and verified milestone, update the development status, commit scoped changes and push to origin/redesign-v2 automatically. No further permission is required for these commits or pushes. Never merge, force push, manually deploy or change main. The owner-authorized GitHub Pages workflow automatically publishes pushes to `redesign-v2`.
 
 ## Quality gates

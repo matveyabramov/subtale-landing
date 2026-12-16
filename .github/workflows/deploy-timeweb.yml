@@ -1,0 +1,72 @@
+name: Deploy SUBTALE to Timeweb
+
+on:
+  push:
+    branches: [redesign-v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: subtale-timeweb-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'matveyabramov/subtale-landing' && github.ref == 'refs/heads/redesign-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Package and verify public files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 .github/timeweb/package.py "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP/site"
+          find . -type f -printf '%P\n' | LC_ALL=C sort > "$RUNNER_TEMP/files"
+          grep -vxF index.html "$RUNNER_TEMP/files" > "$RUNNER_TEMP/assets"
+          xargs -d '\n' sha256sum < "$RUNNER_TEMP/files" > "$RUNNER_TEMP/checksums"
+          sha256sum --strict --check "$RUNNER_TEMP/checksums"
+
+      - name: Publish verified files over SSH
+        shell: bash
+        env:
+          TIMEWEB_SSH_USER: ${{ secrets.TIMEWEB_SSH_USER }}
+          TIMEWEB_SSH_KEY: ${{ secrets.TIMEWEB_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$TIMEWEB_SSH_USER" =~ ^c[a-z0-9]+$ ]] || { echo "Invalid TIMEWEB_SSH_USER"; exit 1; }
+          key=${TIMEWEB_SSH_KEY:?Missing TIMEWEB_SSH_KEY}
+          unset TIMEWEB_SSH_KEY
+          eval "$(ssh-agent -s)" >/dev/null
+          trap 'ssh-agent -k >/dev/null' EXIT
+          printf '%s\n' "${key//$'\r'/}" | ssh-add -q -
+          unset key
+
+          # Verified Ed25519 fingerprint SHA256:YotosuapmG0+GZmLN5XuE3NQmoFd0dICWphoJJqMGUs
+          echo 'vh482.timeweb.ru ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAAUoqv1z0sVbBpuAqml0I0zt69SG5obD396Dgv8QWw3' > "$RUNNER_TEMP/known_hosts"
+          ssh_opts=(-F /dev/null -p 22 -o BatchMode=yes -o ConnectTimeout=20
+            -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519
+            -o GlobalKnownHostsFile=/dev/null -o "UserKnownHostsFile=$RUNNER_TEMP/known_hosts")
+          host="$TIMEWEB_SSH_USER@vh482.timeweb.ru"
+          dest="/home/c/$TIMEWEB_SSH_USER/Subtale/public_html"
+          mapfile -t files < "$RUNNER_TEMP/files"
+          for file in "${files[@]}"; do
+            [[ "$file" =~ ^([a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.[a-z]+$ ]] || exit 1
+          done
+
+          echo "Checking destination and backing up the stock page if present"
+          ssh "${ssh_opts[@]}" "$host" "bash -s -- prepare '$dest' ${files[*]}" < .github/timeweb/remote.sh
+          export RSYNC_RSH="ssh ${ssh_opts[*]}"
+          rsync -ci --files-from="$RUNNER_TEMP/assets" "$RUNNER_TEMP/site/" "$host:$dest/"
+          rsync -ci "$RUNNER_TEMP/site/index.html" "$host:$dest/index.html"
+          echo "Checking deployed files against the package"
+          ssh "${ssh_opts[@]}" "$host" "cd '$dest' && sha256sum --strict --check -" < "$RUNNER_TEMP/checksums"
+          ssh "${ssh_opts[@]}" "$host" "bash -s -- finish '$dest'" < .github/timeweb/remote.sh

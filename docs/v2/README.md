@@ -3,6 +3,14 @@
 
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. Documentation is mostly Russian; instructions for Codex are explicit. All nine sections and compact navigation are approved. Motion Pass M1 is ready for visual review. Stop before M2.
 
+## M6.2 · Публикация на Timeweb · 16 декабря 2026
+
+Подготовлен отдельный [workflow Timeweb](../../.github/workflows/deploy-timeweb.yml). Первый push требует ревью владельца. После согласования обновления `redesign-v2` запускают публикацию на Timeweb и существующий предпросмотр GitHub Pages независимо. Для `workflow_dispatch` GitHub требует наличие файла в ветке по умолчанию. Пока там нет этого workflow, для повторного запуска используйте Re-run jobs у последнего push в Actions.
+
+Для локальной проверки из корня репозитория выполните `python3 .github/timeweb/package.py dist`, затем `python3 -m http.server 8062 --bind 127.0.0.1 --directory dist`. Укажите свободное имя каталога. Скрипт берёт из HEAD только файлы из явного списка, включая Inter и его лицензию. При изменении зависимостей обновите список и проверку путей. Форма остаётся в режиме demo без сетевой отправки.
+
+В Actions нужны секреты `TIMEWEB_SSH_USER` и `TIMEWEB_SSH_KEY`. Открытый ключ сервера закреплён в YAML. Если ключ изменился, сначала подтвердите новый отпечаток у Timeweb. Скрипт проверяет физический путь, владельца и права записи. Перед первой передачей он сохраняет штатную заглушку в `Subtale/index.htm.timeweb-original` за пределами `public_html`. Сначала rsync обновляет ресурсы, затем `index.html`. После сверки SHA-256 всех файлов и резервной копии скрипт убирает только исходный `index.htm`. Другие файлы, включая устаревшие ресурсы, остаются на сервере.
+
 ## Мобильная версия · Финальные правки · 16 декабря 2026
 
 До 660 px преимущества разделены линиями, в профиле видна исходная типографическая обложка, у переключателя памяти короткие подписи. В одноколоночном футере до 740 px кнопка занимает ширину контента.

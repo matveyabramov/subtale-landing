@@ -1,0 +1,106 @@
+"""Export the reviewed public files from HEAD into a new directory."""
+
+import argparse
+import re
+import subprocess
+from html.parser import HTMLParser
+from pathlib import Path
+
+
+FILES = frozenset("""
+index.html
+foundation.css
+cinema.css
+product.css
+brand.css
+motion/brand.js
+motion/cinema.js
+motion/product.js
+motion/recap.js
+motion/scene.js
+motion/scroll.js
+motion/shared.js
+motion/waitlist.js
+motion/waitlist-submit.js
+assets/graphics/faq-question.svg
+assets/graphics/footer-wordmark.svg
+assets/graphics/scene-foil.svg
+assets/graphics/scratch-coin.svg
+assets/local/hero-bad-sisters.jpg
+assets/local/hero-coda.jpg
+assets/local/hero-fly-me-to-the-moon.jpg
+assets/local/hero-pachinko.jpg
+assets/local/hero-severance.jpg
+assets/local/hero-shrinking.jpg
+assets/local/hero-ted-lasso.jpg
+assets/local/hero-the-studio.jpg
+assets/local/hse-logo.png
+assets/local/lifestyle-evening.png
+wireframe/fonts/Inter-variable.ttf
+wireframe/fonts/OFL.txt
+""".split())
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = set()
+
+    def handle_starttag(self, tag, attrs):
+        for attr, value in attrs:
+            if attr in ("src", "href", "poster", "data-src") and value:
+                if not value.startswith(("#", "data:")):
+                    self.urls.add(value)
+            if attr == "srcset":
+                self.urls.update(item.split()[0] for item in value.split(","))
+
+
+def verify(site):
+    page = Page()
+    page.feed((site / "index.html").read_text())
+    required = page.urls | {"index.html", "wireframe/fonts/OFL.txt"}
+    for name in FILES:
+        path = site / name
+        if path.suffix in (".html", ".css"):
+            required.update(re.findall(r"""url\(\s*["']?([^"')\s]+)""", path.read_text()))
+        if path.suffix == ".js":
+            source = path.read_text()
+            for url in re.findall(r"""\b(?:from|import)\s*\(?\s*["']([^"']+)""", source):
+                required.add(str(Path(name).parent / url))
+            if name == "motion/product.js":
+                # still(name) builds URLs from collection and memory fixtures.
+                names = re.findall(r'''(?:image:\s*|(?:old:|now:|previousRide =)\s*\[)"([^"]+)"''', source)
+                required.update(f"assets/local/hero-{item}.jpg" for item in names)
+
+    if required != FILES:
+        raise SystemExit(f"Review manifest: missing {sorted(required - FILES)}, "
+                         f"unused {sorted(FILES - required)}")
+
+
+def package(site):
+    entries = subprocess.check_output(["git", "ls-tree", "-r", "HEAD", "--", *sorted(FILES)])
+    blobs = {}
+    for line in entries.decode().splitlines():
+        mode, kind, oid, name = line.split()
+        if mode != "100644" or kind != "blob" or name not in FILES:
+            raise SystemExit(f"Unexpected Git entry: {name}")
+        blobs[name] = oid
+    if FILES - blobs.keys():
+        raise SystemExit(f"Missing in HEAD: {sorted(FILES - blobs.keys())}")
+
+    site.mkdir()
+    for name, oid in blobs.items():
+        data = subprocess.check_output(["git", "cat-file", "blob", oid])
+        if not data or data.startswith(b"version https://git-lfs.github.com/spec/"):
+            raise SystemExit(f"Invalid file: {name}")
+        target = site / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    verify(site)
+    print(f"Verified {len(FILES)} public files from HEAD")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("site", type=Path)
+    package(parser.parse_args().site)
