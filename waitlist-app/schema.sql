@@ -8,7 +8,6 @@ CREATE TABLE applications (
     status ENUM('new','invited','accepted','declined') NOT NULL DEFAULT 'new',
     created_at DATETIME NOT NULL,
     consent_at DATETIME NOT NULL,
-    adult_confirmed TINYINT UNSIGNED NOT NULL CHECK (adult_confirmed = 1),
     consent_version VARCHAR(64) CHARACTER SET ascii NOT NULL,
     INDEX (status, created_at),
     CHECK (email IS NOT NULL OR social_key IS NOT NULL),

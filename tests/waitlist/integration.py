@@ -61,16 +61,6 @@ def run(root, log):
         wait_until(lambda: sock.exists() and sp.call(['mysqladmin', *mysql, 'ping'],
                                                      stdout=log, stderr=log) == 0)
         sql('CREATE DATABASE fixture; USE fixture; ' + (app / 'schema.sql').read_text())
-        migration = (app / 'migrate-adult.sql').read_text()
-        old = sp.check_output(['git', 'show', '0025495:waitlist-app/schema.sql'], text=True)
-        sql('CREATE DATABASE legacy; USE legacy; ' + old)
-        assert 'adult_confirmed' in sql('USE legacy; ' + migration)
-        assert 'SKIPPED' in sql('USE legacy; ' + migration)
-        sql('CREATE DATABASE occupied; USE occupied; ' + old +
-            "INSERT INTO applications(name,email,created_at,consent_at,consent_version) "
-            "VALUES ('Test','old@example.invalid',NOW(),NOW(),'test')")
-        assert 'SKIPPED' in sql('USE occupied; ' + migration)
-        assert sql('SELECT COUNT(*) FROM occupied.applications') == '1'
         urls = []
         for _ in range(2):
             with socket.socket() as listener:
@@ -81,7 +71,7 @@ def run(root, log):
             urls.append(f'http://{host}/api/waitlist.php')
 
         form = dict(name='Тест', email='Demo@example.invalid', social='@Test_001',
-                    adult=True, consent=True, consentVersion='1.0', website='')
+                    consent=True, consentVersion='1.0', website='')
 
         def post(expected, body=None, origin='https://subtale.ru', mime='application/json', idx=0):
             if not isinstance(body, bytes):
@@ -120,9 +110,8 @@ def run(root, log):
         post(415, mime='text/plain')
         post(413, b'a' * 4097)
         assert query('SELECT COUNT(*) FROM request_limits') == '0'
-        post(422, {k: v for k, v in form.items() if k != 'adult'})
-        for change in [dict(adult=False), dict(adult=1), dict(adult='true'), dict(adult=None),
-                       dict(consent=False), dict(consent=1), dict(consentVersion='stale'),
+        post(422, {k: v for k, v in form.items() if k != 'consent'})
+        for change in [dict(consent=False), dict(consent=1), dict(consentVersion='stale'),
                        dict(website='spam'), dict(name=' '), dict(name=[]), dict(extra=1),
                        dict(email='', social=''), dict(email='bad'), dict(name='z' * 101),
                        dict(social='javascript:alert(1)'), dict(social='@bad\nname')]:
@@ -145,7 +134,7 @@ def run(root, log):
         reset_limit()
         post(200, form | dict(social='@Other_001'))
         assert query('SELECT channel FROM notifications') == 'telegram'
-        assert query('SELECT status, consent_version, adult_confirmed, consent_at = created_at FROM applications') == 'new\t1.0\t1\t1'
+        assert query('SELECT status, consent_version, consent_at = created_at FROM applications') == 'new\t1.0\t1'
         configure(email_enabled=True)
         post(200, form | dict(email='', social='@Other_001'))
         assert query("SELECT COUNT(*) FROM notifications WHERE channel='email'") == '0'
@@ -175,7 +164,7 @@ def run(root, log):
         query(target.replace('demo@', 'other@') + "SET @reason='expired'; " + erase)
         assert query('SELECT COUNT(*) FROM applications') == '1'
         assert query('SELECT COUNT(*) FROM destruction_log') == '2'
-        print('PASS: migration, age, retention, withdrawal, closed gate, validation, limit, rollback, concurrent retries, contacts, queue, restore, deletion')
+        print('PASS: retention, withdrawal, closed gate, validation, limit, rollback, concurrent retries, contacts, queue, restore, deletion')
 
 
 def sp_socket(host):

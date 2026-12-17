@@ -89,7 +89,7 @@ async function run(browser, mode) {
     }
     await page.fill("#beta-name","ИванТест");
     await page.fill("#beta-email","leak@example.invalid");
-    await page.check("#beta-consent"); await page.check("#beta-adult");
+    await page.check("#beta-consent");
     for(let i=0;i<3;i++){
       await click("dialog [type=submit]");
       await page.waitForSelector(i===2 ? ".beta-result" : "#submit-error:not(:empty)");

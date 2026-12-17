@@ -6,15 +6,16 @@ Sections 01–09, the visual system and compact navigation are approved. See doc
 
 - M6.2 · The frontend is deployed to Timeweb from redesign-v2. GitHub Pages remains a separate static demo.
 - M6.3.1 · MySQL schema, consent timestamps and version, independent contact uniqueness, deletion and backup restore tested locally. Timeweb MySQL 8.4 created. Owner confirmed schema, private config and PHP 8.3/8.5 connectivity.
-- M6.3.2 · PHP API and form integration tested locally. Collection stays closed. Consent v1.0 and adult confirmation required by the release candidate.
-- M6.3.3 · Telegram API acknowledged one synthetic notification. Transaction rolled back, three tables empty. Crontab unavailable on trial. Verify scheduling before registration.
-- M6.3.4 · SMTP deferred until corporate mail is available. Email enqueueing and delivery are disabled by default. Keep the temporary public contact separate from notifications.
+- M6.3.2 · PHP API and form integration tested locally. Collection stays closed. Consent v1.0 required. Participation is 18+ without collecting age.
+- M6.3.3 · Telegram API acknowledged one synthetic notification. Transaction rolled back, three tables empty. Crontab unavailable on trial. Run manually on trial, verify cron after payment.
+- M6.3.4 · SMTP deferred until corporate mail is available. Email enqueueing and delivery are disabled by default. Keep the public contact matt.abramov@yandex.ru separate from notifications.
 - M6.3.5 · [Closed production deployment](docs/v2/waitlist.md) verified in 0025495. Old repository secrets retained.
-- M6.4 · Issue #1 v1.0 prepared locally, including closed production UI, 18+ and manual migration. Verify [publication conditions](docs/v2/waitlist.md#до-публикации-документов), obtain owner approval and insert actual first publication date before push. DDL requires separate approval.
+- M6.4 · Documents published with M6.5.3. Verify [publication conditions](docs/v2/waitlist.md#до-публикации-документов), confirm revision dates and obtain owner approval before push. DDL requires separate approval.
 - M6.5.1 · Cookie consent implemented for local review only. Use `?cookies=preview` on loopback. No analytics, public prompt or deployment. Preview choices are isolated.
 - M6.5.2 · [Issue #2](https://github.com/matveyabramov/subtale-landing/issues/2) Analytics and Webvisor OFF on the landing. Owner created all eight goals manually and verified matching IDs. Event tests used stubs. Before activation follow [review gates](docs/v2/README.md#m652), obtain separate approvals for controlled testing, publication and collection. Keep registration closed.
-- M6.5.3 · [Deployed and verified](docs/v2/README.md#m653) at b4b6f3c on Timeweb and Pages. All 4 production and 5 demo HTML pages return noindex. Yandex verification tag live, ownership confirmation reserved for owner. Google Search Console deferred. No sitemap submission or indexing requests before separate approval. Registration and analytics remain off.
-- M7 · Separate owner approval after legal, access, backup, migration, deletion and scheduling checks. Both registration switches stay off.
+- M6.5.3 · [Deployed and verified](docs/v2/README.md#m653) at b4b6f3c on Timeweb and Pages. All 4 production and 5 demo HTML pages return noindex. Yandex verification tag live, ownership confirmed and Metrika counter 115145809 linked in Webmaster per owner. Google Search Console deferred. No sitemap submission or indexing requests before separate approval. Registration and analytics remain off.
+- Final Pre-launch · Local review only. Updated contact and closed UI, removed age field throughout. Schema matches 0025495. No migration. [Trial operations](docs/v2/waitlist.md) cover manual Telegram delivery, protected MySQL backup, restoration and deletion. No push until approval.
+- M7 · Separate owner approval after legal, access, backup, deletion and worker checks. Both registration switches stay off.
 
 Earlier stage instructions below are historical.
 

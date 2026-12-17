@@ -55,10 +55,10 @@ async function check(browser, engine, [width, height], mode) {
       [...document.images].every(img => !img.complete || img.naturalWidth > 0) &&
       document.querySelectorAll("h1").length === 1));
     if ([1440,390].includes(width)) {
-      await page.screenshot({path: `screenshots/m64/${engine}-${width}x${height}-${mode}.png`});
+      await page.screenshot({path: `screenshots/prelaunch/${engine}-${width}x${height}-${mode}.png`});
     }
     if (mode === "closed") {
-      assert.equal(await page.textContent("#beta-title"), "Запись на бета-тест скоро откроется");
+      assert.equal(await page.textContent("#beta-title"), "Запись на бета-тест пока закрыта");
       assert.equal(await page.locator("dialog input, dialog [type=submit]").count(), 0);
       assert.equal(requests.length, 0);
       await page.keyboard.press("Escape");
@@ -88,18 +88,18 @@ async function check(browser, engine, [width, height], mode) {
           return document.documentElement.scrollWidth <= innerWidth && document.images[0].naturalWidth &&
             document.querySelectorAll("h1").length === 1 && document.querySelector("header a").href === new URL("../", location).href;
         }));
-        if (mode === "pages") await doc.screenshot({path: `screenshots/m64/${engine}-${width}-${slug}.png`,fullPage:true});
+        if (mode === "pages") await doc.screenshot({path: `screenshots/prelaunch/${engine}-${width}-${slug}.png`,fullPage:true});
         await doc.close();
         assert.equal(await page.inputValue("#beta-email"), "fixture@example.invalid");
       }
     }
-    assert.equal(await page.isChecked("#beta-adult"), false);
-    await page.check("#beta-consent");
+    assert.equal(await page.locator("dialog [type=checkbox]").count(), 1);
+    assert.match(await page.innerText("dialog .age"), /18 лет/);
     await submit.click();
-    assert.equal(await page.evaluate(() => document.activeElement.id), "beta-adult");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "beta-consent");
     assert.equal(requests.length, 0);
     await page.keyboard.press("Space");
-    assert(await page.isChecked("#beta-adult"));
+    assert(await page.isChecked("#beta-consent"));
     if (mode === "production") {
       await submit.click();
       await page.waitForSelector("#submit-error:not(:empty)");
@@ -111,7 +111,7 @@ async function check(browser, engine, [width, height], mode) {
     if (mode === "production") {
       assert.equal(requests.length, 2);
       assert.deepEqual(requests[0], { name: "Тест", social: "", email: "fixture@example.invalid",
-        website: "", adult: true, consent: true, consentVersion: "1.0" });
+        website: "", consent: true, consentVersion: "1.0" });
     } else assert.equal(requests.length, 0);
     await page.keyboard.press("Escape");
     await page.waitForSelector("dialog:not([open])", {state:"attached"});
