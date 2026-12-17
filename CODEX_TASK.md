@@ -20,6 +20,8 @@ Sections 01–09, the visual system and compact navigation are approved. See doc
 - M7 · 17 Dec 2026. Owner confirmed submission of the regulator notice and authorized registration, Metrika and Webvisor. Confirmation is owner-reported, not an independent legal review. Production registration uses consent 1.0. Deployment checks no longer drain the queue or require empty tables. All four canonical production pages allow indexing. All five Pages HTML files remain noindex, with registration and tracking disabled by origin.
 - M7 analytics · Metrika 115145809 and Webvisor enabled only after separate opt-in v2.0. Existing masks retained. Isolated Chrome sessions with the real tag and mock form API showed no synthetic contact markers in inspected requests. Webvisor upload and playback not confirmed. Owner waived further replay verification before activation. Historical closed-state notes above describe earlier releases.
 
+- M7 production · Verified subtale.ru serves the released registration and analytics modules, index/follow and the sitemap directive. Pages homepage remains noindex. Foreign-origin POST returns 403 origin before any write. No public test signup.
+
 Earlier stage instructions below are historical.
 
 ## First task: Foundation and first visual gate

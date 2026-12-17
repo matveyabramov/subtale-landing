@@ -62,13 +62,12 @@ elif [[ "$phase" == check-api ]]; then
   expected=$(/opt/php83/bin/php -r 'require "../waitlist-app/storage.php";
     $config = Subtale\settings();
     if (!is_bool($config["enabled"] ?? null)) exit(1);
-    echo $config["enabled"] ? "invalid" : "closed";')
-  if [[ "$expected" == invalid ]]; then
-    response='{"status":"invalid"}403'
-  else
-    response='{"status":"closed"}503'
-  fi
-  [[ "$(curl "${opts[@]}" -H 'Origin: https://example.invalid' -H 'Content-Type: application/json' -d '{}' "$api")" == "$response" ]] || fail "Unexpected registration state"
+    echo $config["enabled"] ? "origin" : "closed";')
+  response=$(curl "${opts[@]}" -H 'Origin: https://example.invalid' -H 'Content-Type: application/json' -d '{}' "$api")
+  case "$expected:$response" in
+    'origin:{"status":"origin"}403'|'closed:{"status":"closed"}503') ;;
+    *) fail "Unexpected registration state" ;;
+  esac
   echo "GET 405, POST rejected as expected"
   exit 0
 elif [[ "$phase" == prepare ]]; then
