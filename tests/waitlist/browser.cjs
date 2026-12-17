@@ -32,8 +32,10 @@ async function check(browser, engine, [width, height], mode) {
     }
     assert.equal(req.method(), "GET");
     assert.match(file, /^(index\.html|favicon\.(svg|png)|apple-touch-icon\.png|[a-z]+\.css|(consent|privacy|assets|motion|wireframe)\/[\w./-]+)$/);
-    if (file === "motion/waitlist-submit.js" && mode === "production") {
-      const body = fs.readFileSync(file, "utf8").replace("const registrationOpen = false", "const registrationOpen = true");
+    if (file === "motion/analytics.js" || (file === "motion/waitlist-submit.js" && mode === "closed")) {
+      const body = fs.readFileSync(file, "utf8")
+        .replace("const approved = true", "const approved = false")
+        .replace("const registrationOpen = true", "const registrationOpen = false");
       return route.fulfill({ body, contentType: "text/javascript" });
     }
     return route.fulfill({ path: file });

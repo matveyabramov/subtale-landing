@@ -34,8 +34,8 @@ async function run(browser, mode) {
     assert.match(file, /^(index\.html|favicon\.(svg|png)|apple-touch-icon\.png|[a-z]+\.css|(assets|motion|wireframe)\/[\w./-]+)$/);
     if (file.startsWith("motion/")) {
       let body = fs.readFileSync(file, "utf8");
-      if (mode !== "off") body = body.replace("const approved = false", "const approved = true");
-      if (mode === "open") body = body.replace("const registrationOpen = false","const registrationOpen = true");
+      if (mode === "off") body = body.replace("const approved = true", "const approved = false");
+      if (mode === "closed") body = body.replace("const registrationOpen = true", "const registrationOpen = false");
       return route.fulfill({body,contentType:"application/javascript"});
     }
     return route.fulfill({path:file});

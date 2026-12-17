@@ -25,6 +25,8 @@ if [[ "$phase" == backend ]]; then
   done
   exit 0
 elif [[ "$phase" == closed ]]; then
+  # Legacy workflow phase name. Validate the private configuration without
+  # draining the queue or requiring an empty production database.
   cd -P ../waitlist-app
   [[ "$PWD" == "${dest%/*}/waitlist-app" ]] || fail "Unexpected backend path"
   php=/opt/php83/bin/php
@@ -37,28 +39,37 @@ elif [[ "$phase" == closed ]]; then
 require 'storage.php';
 try {
     $config = Subtale\settings();
-    if (($config['enabled'] ?? null) !== false || ($config['email_enabled'] ?? null) !== false) {
+    if (!is_bool($config['enabled'] ?? null) || ($config['email_enabled'] ?? null) !== false ||
+        ($config['enabled'] && (($config['consent_version'] ?? null) !== '1.0' ||
+         strlen($config['rate_secret'] ?? '') < 32))) {
         exit(1);
     }
     $db = Subtale\database($config);
     foreach (['applications', 'notifications', 'request_limits'] as $table) {
-        if ((int) $db->query("SELECT COUNT(*) FROM $table")->fetchColumn() !== 0) {
-            exit(1);
-        }
+        $db->query("SELECT 1 FROM $table LIMIT 0");
     }
 } catch (Throwable) {
     exit(1);
 }
 PHP
-  "$php" worker.php
-  echo "Registration and SMTP off, tables empty, worker passed"
+  echo "Configuration and database checked, SMTP off"
   exit 0
 elif [[ "$phase" == check-api ]]; then
   api=https://subtale.ru/api/waitlist.php
   opts=(-sS --max-time 15 -w '%{http_code}')
   [[ "$(curl "${opts[@]}" "$api")" == '{"status":"method"}405' ]] || fail "Expected GET 405"
-  [[ "$(curl "${opts[@]}" -H 'Origin: https://subtale.ru' -H 'Content-Type: application/json' -d '{}' "$api")" == '{"status":"closed"}503' ]] || fail "Expected POST 503 closed"
-  echo "GET 405, POST 503 closed"
+  # An invalid origin is rejected before any database write, including rate limits.
+  expected=$(/opt/php83/bin/php -r 'require "../waitlist-app/storage.php";
+    $config = Subtale\settings();
+    if (!is_bool($config["enabled"] ?? null)) exit(1);
+    echo $config["enabled"] ? "invalid" : "closed";')
+  if [[ "$expected" == invalid ]]; then
+    response='{"status":"invalid"}403'
+  else
+    response='{"status":"closed"}503'
+  fi
+  [[ "$(curl "${opts[@]}" -H 'Origin: https://example.invalid' -H 'Content-Type: application/json' -d '{}' "$api")" == "$response" ]] || fail "Unexpected registration state"
+  echo "GET 405, POST rejected as expected"
   exit 0
 elif [[ "$phase" == prepare ]]; then
   command -v rsync >/dev/null

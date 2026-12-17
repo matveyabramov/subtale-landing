@@ -184,6 +184,14 @@ def package(site, backend=None, pages=False):
     version_assets(site)
     if pages:
         prepare_pages(site)
+    else:
+        # Source and local previews stay closed to crawlers. Only the
+        # production package opts in, after verifying the source directives.
+        for path in site.rglob("*.html"):
+            source = path.read_text()
+            if source.count(NOINDEX) != 1:
+                raise SystemExit(f"Unexpected robots directives: {path}")
+            path.write_text(source.replace(NOINDEX, '<meta name="robots" content="index, follow">'))
     print(f"Verified {len(manifest)} files from HEAD")
 
 

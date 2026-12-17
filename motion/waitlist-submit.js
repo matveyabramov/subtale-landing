@@ -1,6 +1,6 @@
 import { pendingGoal } from "./shared.js";
 // Independent release gate. Publishing the documents must never start collection.
-const registrationOpen = false;
+const registrationOpen = true;
 const documentLink = document.querySelector("#consent-info a[data-consent-version][href]");
 const consentVersion = documentLink?.dataset.consentVersion;
 export const production = registrationOpen && location.origin === "https://subtale.ru" &&

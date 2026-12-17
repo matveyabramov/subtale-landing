@@ -1,5 +1,5 @@
 // Separate release decision. Neither a URL parameter nor stored consent enables this gate.
-const approved = false;
+const approved = true;
 const counter = 115145809;
 const origin = "https://subtale.ru";
 const product = new Set(["scratch_complete", "film_profile_open", "dictionary_open",
