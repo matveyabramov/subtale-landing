@@ -1,5 +1,4 @@
-import { goal } from "./analytics.js";
-import { clamp, reducedMotion, staticMode, onEntry } from "./shared.js";
+import { goal, clamp, reducedMotion, staticMode, onEntry } from "./shared.js";
 
 export function silverScratch() {
   const scene = document.querySelector(".scene");

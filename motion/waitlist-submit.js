@@ -1,4 +1,4 @@
-import { pendingGoal } from "./analytics.js";
+import { pendingGoal } from "./shared.js";
 // Independent release gate. Publishing the documents must never start collection.
 const registrationOpen = false;
 const documentLink = document.querySelector("#consent-info a[data-consent-version][href]");

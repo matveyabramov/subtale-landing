@@ -1,6 +1,7 @@
 """Export the reviewed public files from HEAD into a new directory."""
 
 import argparse
+import hashlib
 import posixpath
 import re
 import subprocess
@@ -120,6 +121,26 @@ def verify(site, preview=False):
                          f"unused {sorted(FILES - required)}")
 
 
+def version_assets(site):
+    # Timeweb caches JS and CSS for a year. A single release key must reach
+    # every module edge, including lazy imports and shared singletons.
+    assets = sorted(name for name in FILES if name.endswith((".js", ".css")))
+    digest = hashlib.sha256()
+    for name in assets:
+        digest.update(name.encode())
+        digest.update(hashlib.sha256((site / name).read_bytes()).digest())
+    version = "?v=" + digest.hexdigest()[:16]
+    for name in FILES:
+        path = site / name
+        if path.suffix == ".html":
+            pattern = r'((?:src|href)="(?:\.\./)?[\w./-]+\.(?:css|js))"'
+        elif path.suffix == ".js":
+            pattern = r'((?:from\s+|import\(\s*)"\./[\w-]+\.js)"'
+        else:
+            continue
+        path.write_text(re.sub(pattern, lambda match: match[1] + version + '"', path.read_text()))
+
+
 def prepare_pages(site):
     # The demo stays excluded even if the production launch policy changes.
     for path in site.rglob("*.html"):
@@ -160,6 +181,7 @@ def package(site, backend=None, pages=False):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     verify(site)
+    version_assets(site)
     if pages:
         prepare_pages(site)
     print(f"Verified {len(manifest)} files from HEAD")
@@ -180,5 +202,6 @@ if __name__ == "__main__":
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(Path(name).read_bytes())
         verify(args.site, preview=True)
+        version_assets(args.site)
     else:
         package(args.site, args.backend, args.pages)

@@ -1,79 +1,106 @@
-import { staticMode, reducedMotion } from "./shared.js";
-import { analytics } from "./analytics.js";
-import { initCookieConsent } from "./cookies.js";
-import { initWaitlist } from "./waitlist.js";
-import { silverScratch } from "./scene.js";
+import { staticMode, reducedMotion, initialize, bindGoals } from "./shared.js";
 
 document.documentElement.classList.toggle("static", staticMode);
 const dialog = document.querySelector("dialog");
-initWaitlist(dialog);
-initCookieConsent(analytics);
 
-const siteHeader = document.querySelector(".site-header");
-const headerCta = siteHeader.querySelector(".header-beta");
-const menuToggle = siteHeader.querySelector(".menu-toggle");
-const headerNavigation = siteHeader.querySelector("nav");
-const compactHeader = matchMedia("(max-width: 860px)");
-const anchors = [...headerNavigation.querySelectorAll("a")].map(link => ({
-  link, section: document.querySelector(link.hash)
-}));
-const anchorGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--anchor-gap"));
-let pendingHeaderUpdate = false;
+function initHeader() {
+  const siteHeader = document.querySelector(".site-header");
+  const headerCta = siteHeader.querySelector(".header-beta");
+  const menuToggle = siteHeader.querySelector(".menu-toggle");
+  const headerNavigation = siteHeader.querySelector("nav");
+  const compactHeader = matchMedia("(max-width: 860px)");
+  const anchors = [...headerNavigation.querySelectorAll("a")].map(link => ({
+    link, section: document.querySelector(link.hash)
+  })).reverse();
+  const anchorGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--anchor-gap"));
+  let pendingHeaderUpdate = false;
 
-function setHeaderMenu(open) {
-  siteHeader.classList.toggle("menu-open", open);
-  menuToggle.setAttribute("aria-expanded", String(open));
-  headerNavigation.inert = compactHeader.matches && !open;
-}
-
-menuToggle.addEventListener("click", () => {
-  setHeaderMenu(menuToggle.getAttribute("aria-expanded") !== "true");
-});
-compactHeader.addEventListener("change", () => setHeaderMenu(false));
-siteHeader.addEventListener("click", event => {
-  if (compactHeader.matches && event.target.closest("a[href^='#']")) setHeaderMenu(false);
-});
-document.addEventListener("pointerdown", event => {
-  if (siteHeader.classList.contains("menu-open") && !siteHeader.contains(event.target) && !dialog.open) {
-    setHeaderMenu(false);
+  function setHeaderMenu(open) {
+    siteHeader.classList.toggle("menu-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    headerNavigation.inert = compactHeader.matches && !open;
   }
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && siteHeader.classList.contains("menu-open") && !dialog.open) {
-    setHeaderMenu(false);
-    menuToggle.focus();
+
+  menuToggle.addEventListener("click", () => {
+    setHeaderMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+  });
+  compactHeader.addEventListener("change", () => setHeaderMenu(false));
+  siteHeader.addEventListener("click", event => {
+    if (compactHeader.matches && event.target.closest("a[href^='#']")) setHeaderMenu(false);
+  });
+  document.addEventListener("pointerdown", event => {
+    if (siteHeader.classList.contains("menu-open") && !siteHeader.contains(event.target) && !dialog?.open) {
+      setHeaderMenu(false);
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && siteHeader.classList.contains("menu-open") && !dialog?.open) {
+      setHeaderMenu(false);
+      menuToggle.focus();
+    }
+  });
+  setHeaderMenu(false);
+  document.documentElement.classList.add("header-menu-ready");
+
+  function updateHeader() {
+    pendingHeaderUpdate = false;
+    const headerBottom = siteHeader.getBoundingClientRect().bottom;
+    const boundary = headerBottom + anchorGap + 1;
+    const active = anchors.find(({ section }) => section?.getBoundingClientRect().top <= boundary);
+    headerCta.hidden = !active;
+    for (const anchor of anchors) {
+      if (anchor === active) anchor.link.setAttribute("aria-current", "location");
+      else anchor.link.removeAttribute("aria-current");
+    }
   }
-});
-setHeaderMenu(false);
-document.documentElement.classList.add("header-menu-ready");
 
-function updateHeader() {
-  const headerBottom = siteHeader.getBoundingClientRect().bottom;
-  const boundary = headerBottom + anchorGap + 1;
-  const active = anchors.findLast(({ section }) => section.getBoundingClientRect().top <= boundary);
-  headerCta.hidden = !active;
-  for (const anchor of anchors) {
-    if (anchor === active) anchor.link.setAttribute("aria-current", "location");
-    else anchor.link.removeAttribute("aria-current");
+  function queueHeaderUpdate() {
+    if (pendingHeaderUpdate) return;
+    pendingHeaderUpdate = true;
+    requestAnimationFrame(updateHeader);
   }
-  pendingHeaderUpdate = false;
+
+  window.addEventListener("scroll", queueHeaderUpdate, { passive: true });
+  window.addEventListener("resize", queueHeaderUpdate);
+  window.addEventListener("pageshow", queueHeaderUpdate);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(queueHeaderUpdate);
+    document.querySelectorAll("main > section").forEach(section => observer.observe(section));
+  }
+  updateHeader();
 }
 
-function queueHeaderUpdate() {
-  if (pendingHeaderUpdate) return;
-  pendingHeaderUpdate = true;
-  requestAnimationFrame(updateHeader);
+function closedDialog() {
+  if (!dialog) return;
+  const heading = document.createElement("h2");
+  heading.id = "beta-title";
+  heading.textContent = "Запись на бета-тест пока закрыта";
+  const close = dialog.querySelector(".circle");
+  dialog.removeAttribute("aria-describedby");
+  dialog.replaceChildren(close, heading);
+  close.onclick = () => dialog.close();
+  for (const button of document.querySelectorAll("[data-beta]")) {
+    button.classList.add("ready");
+    button.onclick = () => dialog.showModal();
+  }
 }
 
-window.addEventListener("scroll", queueHeaderUpdate, { passive: true });
-window.addEventListener("resize", queueHeaderUpdate);
-window.addEventListener("pageshow", queueHeaderUpdate);
-if ("ResizeObserver" in window) {
-  const observer = new ResizeObserver(queueHeaderUpdate);
-  document.querySelectorAll("main > section").forEach(section => observer.observe(section));
-}
-updateHeader();
-silverScratch();
+initialize("header", initHeader);
+initialize("scratch", async () => {
+  const { silverScratch } = await import("./scene.js");
+  silverScratch();
+});
+initialize("waitlist", async () => {
+  const { initWaitlist } = await import("./waitlist.js");
+  initWaitlist(dialog);
+}, closedDialog);
+initialize("cookies", async () => {
+  const [{ initCookieConsent }, adapter] = await Promise.all([
+    import("./cookies.js"), import("./analytics.js")
+  ]);
+  bindGoals(adapter);
+  initCookieConsent(adapter.analytics);
+});
 
 if (!staticMode && !reducedMotion.matches && Element.prototype.animate) {
   const entrance = [];

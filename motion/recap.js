@@ -1,5 +1,4 @@
-import { pendingGoal } from "./analytics.js";
-import { clamp, reducedMotion, staticMode } from "./shared.js";
+import { pendingGoal, clamp, reducedMotion, staticMode } from "./shared.js";
 
 const plural = new Intl.PluralRules("ru");
 function summary(total, added) {

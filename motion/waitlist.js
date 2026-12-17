@@ -1,4 +1,4 @@
-import { goal } from "./analytics.js";
+import { goal } from "./shared.js";
 import { closed, production, submitWaitlist } from "./waitlist-submit.js";
 
 function failureMessage(error) {

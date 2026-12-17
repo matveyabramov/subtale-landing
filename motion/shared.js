@@ -15,3 +15,21 @@ export function onEntry(elements, threshold, enter) {
   }, { threshold });
   elements.forEach(element => observer.observe(element));
 }
+
+// A missing optional module must not prevent unrelated controls from starting.
+export async function initialize(name, start, fallback) {
+  try {
+    await start();
+  } catch (error) {
+    console.error(`SUBTALE: ${name}`, error);
+    fallback?.();
+  }
+}
+
+// Live bindings stay inert until the optional analytics module loads.
+export let goal = () => {};
+export let pendingGoal = () => () => {};
+export function bindGoals(adapter) {
+  goal = adapter.goal;
+  pendingGoal = adapter.pendingGoal;
+}

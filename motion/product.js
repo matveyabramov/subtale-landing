@@ -1,6 +1,4 @@
-import { goal, pendingGoal } from "./analytics.js";
-import { swipeCards } from "./recap.js";
-import { staticMode, reducedMotion, onEntry } from "./shared.js";
+import { goal, pendingGoal, initialize, staticMode, reducedMotion, onEntry } from "./shared.js";
 
 const get = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -97,11 +95,14 @@ const eligible = moments.filter(item =>
   item.occurrenceTime <= watchedMinutes && item.safeExplanationTime <= watchedMinutes);
 const collection = new Set([pickup, moments[1]]);
 const reviewed = new Set();
-const initialCount = Number(get("#repeated").textContent);
-const hintCounts = [get("#previous-hints"), get("#current-hints")].map(node => Number(node.textContent));
-all(".bars i").forEach((bar, i) => {
-  bar.style.setProperty("--ratio", hintCounts[i] / Math.max(...hintCounts));
+const initialCount = Number(get("#repeated")?.textContent);
+initialize("stats", () => {
+  const hintCounts = [get("#previous-hints"), get("#current-hints")].map(node => Number(node.textContent));
+  all(".bars i").forEach((bar, i) => {
+    bar.style.setProperty("--ratio", hintCounts[i] / Math.max(...hintCounts));
+  });
 });
+
 let current = moments[0];
 let preview = true;
 
@@ -140,33 +141,38 @@ function showDefinition(open) {
     definition.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
   } else term.focus({ preventScroll: true });
 }
-term.onclick = () => showDefinition(definition.hidden);
-get(".definition .circle").onclick = () => showDefinition(false);
-// WebKit may return focus to the body after a pointer click on a tab.
-document.addEventListener("keydown", event => {
-  if (event.key !== "Escape" || definition.hidden || definition.closest("[inert]")) return;
-  if (event.target === document.body || get(".movie").contains(event.target)) showDefinition(false);
-});
-switches(".definition .switch", index => {
-  all(".definition p").forEach((text, i) => {
-    text.hidden = i !== index;
-    if (!text.hidden) enter(text, 150);
+initialize("dictionary", () => {
+  term.onclick = () => showDefinition(definition.hidden);
+  get(".definition .circle").onclick = () => showDefinition(false);
+  // WebKit may return focus to the body after a pointer click on a tab.
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || definition.hidden || definition.closest("[inert]")) return;
+    if (event.target === document.body || get(".movie").contains(event.target)) showDefinition(false);
   });
+  switches(".definition .switch", index => {
+    all(".definition p").forEach((text, i) => {
+      text.hidden = i !== index;
+      if (!text.hidden) enter(text, 150);
+    });
+  });
+  get("#save-term").onclick = () => save(moments[0]);
 });
-get("#save-term").onclick = () => save(moments[0]);
 
-swipeCards(get(".recap"), eligible, (item, unknown) => {
-  const added = unknown && save(item);
-  // Retire the introductory preview once the user begins choosing materials.
-  preview = false;
-  if (!collection.has(current)) nextCard();
-  else updatePosition();
-  return added;
-}, item => {
-  collection.delete(item);
-  syncTerm();
-  if (current === item) nextCard();
-  else updatePosition();
+initialize("recap", async () => {
+  const { swipeCards } = await import("./recap.js");
+  swipeCards(get(".recap"), eligible, (item, unknown) => {
+    const added = unknown && save(item);
+    // Retire the introductory preview once the user begins choosing materials.
+    preview = false;
+    if (!collection.has(current)) nextCard();
+    else updatePosition();
+    return added;
+  }, item => {
+    collection.delete(item);
+    syncTerm();
+    if (current === item) nextCard();
+    else updatePosition();
+  });
 });
 
 const flip = get("#flip");
@@ -188,28 +194,30 @@ function nextCard(direction = 1) {
   enter(get(".pair"), 280);
   get("#practice-note").textContent = get("#practice-count").textContent + ". " + current.phrase;
 }
-get(".practice-nav").hidden = false;
-get("#prev-word").onclick = () => nextCard(-1);
-get("#next-word").onclick = () => nextCard();
-practice(current);
-flip.onclick = () => {
-  get("#question").hidden = flip.hidden = true;
-  reverse.hidden = false;
-  enter(reverse, 240);
-  get(".ratings button").focus({ preventScroll: true });
-};
-all(".ratings button").forEach(button => {
-  button.onclick = () => {
-    if (reverse.hidden) return;
-    goal("practice_rate");
-    reviewed.add(current.phrase);
-    const rating = current.phrase + " · " + button.textContent;
-    get("#repeated").textContent = initialCount + reviewed.size;
-    get(".latest div").textContent = current.phrase;
-    nextCard();
-    get("#practice-note").prepend(rating + ". ");
-    flip.focus({ preventScroll: true });
+initialize("practice", () => {
+  get(".practice-nav").hidden = false;
+  get("#prev-word").onclick = () => nextCard(-1);
+  get("#next-word").onclick = () => nextCard();
+  practice(current);
+  flip.onclick = () => {
+    get("#question").hidden = flip.hidden = true;
+    reverse.hidden = false;
+    enter(reverse, 240);
+    get(".ratings button").focus({ preventScroll: true });
   };
+  all(".ratings button").forEach(button => {
+    button.onclick = () => {
+      if (reverse.hidden) return;
+      goal("practice_rate");
+      reviewed.add(current.phrase);
+      const rating = current.phrase + " · " + button.textContent;
+      get("#repeated").textContent = initialCount + reviewed.size;
+      get(".latest div").textContent = current.phrase;
+      nextCard();
+      get("#practice-note").prepend(rating + ". ");
+      flip.focus({ preventScroll: true });
+    };
+  });
 });
 
 const previousRide = ["coda", "I'll <mark>pick</mark> you <mark>up</mark> at eight"];
@@ -332,76 +340,83 @@ function memory(index) {
     enter(get(".context-copy"), 250, 550);
   }
 }
-switches("#memory .switch", memory);
-memory(0);
-recall.onclick = () => {
-  if (active === 0) {
-    goal("memory_reveal");
-    recalled = true;
-    get("#sense").textContent = typeset(cases[active].item.meaning);
+initialize("memory", () => {
+  switches("#memory .switch", memory);
+  memory(0);
+  recall.onclick = () => {
+    if (active === 0) {
+      goal("memory_reveal");
+      recalled = true;
+      get("#sense").textContent = typeset(cases[active].item.meaning);
+      updateContextActions();
+      saveContext.focus({ preventScroll: true });
+      return;
+    }
+    const contrast = get("#contrast");
+    const card = get(".context");
+    const before = card.offsetHeight;
+    effects.get(card)?.cancel();
+    contrast.hidden = !contrast.hidden;
+    if (!contrast.hidden) {
+      goal("memory_reveal");
+      const { previous, item } = cases[active];
+      [previous, item].forEach((entry, index) => {
+        const column = contrast.children[index];
+        column.querySelector("h4").textContent = entry.phrase;
+        column.querySelector("p").textContent = typeset(entry.shortMeaning ?? entry.meaning);
+        column.querySelector("blockquote").textContent = typeset(entry.example);
+      });
+    }
+    recall.textContent = contrast.hidden ? comparisonButton[active] : "Скрыть сравнение";
+    recall.setAttribute("aria-expanded", String(!contrast.hidden));
+    resizeCard(card, before);
+  };
+  saveContext.onclick = () => {
+    if (saveContext.hidden || saved.has(active)) return;
+    saved.add(active);
+    save(cases[active].item);
     updateContextActions();
-    saveContext.focus({ preventScroll: true });
-    return;
-  }
-  const contrast = get("#contrast");
-  const card = get(".context");
-  const before = card.offsetHeight;
-  effects.get(card)?.cancel();
-  contrast.hidden = !contrast.hidden;
-  if (!contrast.hidden) {
-    goal("memory_reveal");
-    const { previous, item } = cases[active];
-    [previous, item].forEach((entry, index) => {
-      const column = contrast.children[index];
-      column.querySelector("h4").textContent = entry.phrase;
-      column.querySelector("p").textContent = typeset(entry.shortMeaning ?? entry.meaning);
-      column.querySelector("blockquote").textContent = typeset(entry.example);
+  };
+});
+
+initialize("animation", () => {
+  if (!staticMode) {
+    onEntry(all(".demo"), .18, node => {
+      if (!node.closest(".depth-stack")) enter(node, 450);
+    });
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) {
+        all(".product *").forEach(node => effects.get(node)?.cancel());
+      }
+    });
+    onEntry([term], .5, () => {
+      if (definition.hidden) term.classList.add("pulse");
+    });
+    onEntry([get("#progress h2")], .2, () => {
+      all("#progress h2 span").forEach((line, i) => enter(line, 520, i * 90));
+      enter(get("#progress p"), 450, 180);
+      enter(get(".stats > small"), 400, 480);
+      all(".stats article").forEach((card, i) => enter(card, 500, 550 + i * 100));
+      enter(get(".levels"), 800, 1150);
+      enter(get(".latest"), 700, 1250);
+      all(".bars i").forEach(bar => enter(bar, 800, 1050, "scaleY(0)"));
     });
   }
-  recall.textContent = contrast.hidden ? comparisonButton[active] : "Скрыть сравнение";
-  recall.setAttribute("aria-expanded", String(!contrast.hidden));
-  resizeCard(card, before);
-};
-saveContext.onclick = () => {
-  if (saveContext.hidden || saved.has(active)) return;
-  saved.add(active);
-  save(cases[active].item);
-  updateContextActions();
-};
-
-if (!staticMode) {
-  onEntry(all(".demo"), .18, node => {
-    if (!node.closest(".depth-stack")) enter(node, 450);
-  });
-  reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) {
-      all(".product *").forEach(node => effects.get(node)?.cancel());
-    }
-  });
-  onEntry([term], .5, () => {
-    if (definition.hidden) term.classList.add("pulse");
-  });
-  onEntry([get("#progress h2")], .2, () => {
-    all("#progress h2 span").forEach((line, i) => enter(line, 520, i * 90));
-    enter(get("#progress p"), 450, 180);
-    enter(get(".stats > small"), 400, 480);
-    all(".stats article").forEach((card, i) => enter(card, 500, 550 + i * 100));
-    enter(get(".levels"), 800, 1150);
-    enter(get(".latest"), 700, 1250);
-    all(".bars i").forEach(bar => enter(bar, 800, 1050, "scaleY(0)"));
-  });
-}
-let profileOpened;
-get(".profile summary").addEventListener("click", event => {
-  profileOpened = event.currentTarget.parentElement.open ? null : pendingGoal("film_profile_open");
 });
-get(".profile details").ontoggle = event => {
-  if (event.target.open) {
-    profileOpened?.();
-    if (!staticMode) enter(get(".scales"), 320);
-  }
-  profileOpened = null;
-};
+
+initialize("profile", () => {
+  let profileOpened;
+  get(".profile summary").addEventListener("click", event => {
+    profileOpened = event.currentTarget.parentElement.open ? null : pendingGoal("film_profile_open");
+  });
+  get(".profile details").ontoggle = event => {
+    if (event.target.open) {
+      profileOpened?.();
+      if (!staticMode) enter(get(".scales"), 320);
+    }
+    profileOpened = null;
+  };
+});
 
 // An optional local data-src enables muted background video on supported devices.
 const video = get(".progress-media video");
