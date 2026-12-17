@@ -41,6 +41,9 @@ async function check(browser, engine, [width, height], mode) {
   try {
     await page.goto(base + (width === 1120 ? "?static=1" : "?waitlist=preview"));
     await page.evaluate(() => document.fonts.ready);
+    const cta = "Записаться на бета-тест";
+    const labels = await page.locator("[data-beta]").allTextContents();
+    assert.deepEqual(labels.map(text => text.trim().replaceAll("\u00a0", " ")), Array(4).fill(cta));
     const trigger = page.locator(".hero [data-beta]");
     if (hasTouch) await trigger.tap();
     else {
@@ -55,10 +58,10 @@ async function check(browser, engine, [width, height], mode) {
       [...document.images].every(img => !img.complete || img.naturalWidth > 0) &&
       document.querySelectorAll("h1").length === 1));
     if ([1440,390].includes(width)) {
-      await page.screenshot({path: `screenshots/prelaunch/${engine}-${width}x${height}-${mode}.png`});
+      await page.screenshot({path: `screenshots/approved-form/${engine}-${width}x${height}-${mode}.png`});
     }
     if (mode === "closed") {
-      assert.equal(await page.textContent("#beta-title"), "Запись на бета-тест пока закрыта");
+      assert.equal(await page.textContent("#beta-title"), "Запись на бета-тест скоро откроется");
       assert.equal(await page.locator("dialog input, dialog [type=submit]").count(), 0);
       assert.equal(requests.length, 0);
       await page.keyboard.press("Escape");
@@ -67,11 +70,25 @@ async function check(browser, engine, [width, height], mode) {
       return;
     }
     const submit = page.locator("dialog [type=submit]");
+    assert.equal((await submit.textContent()).trim(), cta);
+    if (mode === "production") assert.doesNotMatch(await page.innerText("dialog"), /вымышлен|демо|проверить форму/i);
     await submit.click();
     assert.equal(await page.evaluate(() => document.activeElement.id), "beta-name");
     await page.fill("#beta-name", "Тест");
     await page.fill("#beta-email", "fixture@example.invalid");
     assert.equal(await page.isChecked("#beta-consent"), false);
+    assert.equal(await page.locator("dialog [type=checkbox]").count(), 1);
+    assert.doesNotMatch(await page.innerText("dialog"), /18 лет|18\+/);
+    const consent = "Даю согласие на обработку персональных данных и ознакомлен с политикой конфиденциальности";
+    assert.equal(await page.getByRole("checkbox", { name: consent, exact: true }).count(), 1);
+    assert.equal(await page.locator("#consent-info a").count(), 2);
+    assert(await page.locator("#consent-info").evaluate(el => {
+      const styles = [...el.children].map(node => getComputedStyle(node));
+      const links = [...el.querySelectorAll("a")].map(node => getComputedStyle(node));
+      return styles.every(s => s.fontSize === styles[0].fontSize && s.fontWeight === styles[0].fontWeight &&
+        s.color === styles[0].color) && links.every(s => s.textDecorationLine === "underline" &&
+        s.textUnderlineOffset === links[0].textUnderlineOffset);
+    }));
     if (mode !== "production") {
       assert(await page.locator("#beta-demo").evaluate(el => el.offsetWidth > 10));
       for (const slug of ["consent", "privacy"]) {
@@ -88,13 +105,11 @@ async function check(browser, engine, [width, height], mode) {
           return document.documentElement.scrollWidth <= innerWidth && document.images[0].naturalWidth &&
             document.querySelectorAll("h1").length === 1 && document.querySelector("header a").href === new URL("../", location).href;
         }));
-        if (mode === "pages") await doc.screenshot({path: `screenshots/prelaunch/${engine}-${width}-${slug}.png`,fullPage:true});
+        if (mode === "pages") await doc.screenshot({path: `screenshots/approved-form/${engine}-${width}-${slug}.png`,fullPage:true});
         await doc.close();
         assert.equal(await page.inputValue("#beta-email"), "fixture@example.invalid");
       }
     }
-    assert.equal(await page.locator("dialog [type=checkbox]").count(), 1);
-    assert.match(await page.innerText("dialog .age"), /18 лет/);
     await submit.click();
     assert.equal(await page.evaluate(() => document.activeElement.id), "beta-consent");
     assert.equal(requests.length, 0);
@@ -129,7 +144,7 @@ async function check(browser, engine, [width, height], mode) {
       for (const mode of ["production", "pages"]) {
         for (const size of [[1440,900],[390,844]]) await check(browser, engine, size, mode);
       }
-      console.log(engine, "PASS", smoke ? "smoke" : "8 sizes", "closed, 18+, production retry, Pages demo");
+      console.log(engine, "PASS", smoke ? "smoke" : "8 sizes", "closed, CTA, consent links, production retry, Pages demo");
     } finally { await browser.close(); }
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

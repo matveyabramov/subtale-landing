@@ -74,7 +74,7 @@ function closedDialog() {
   if (!dialog) return;
   const heading = document.createElement("h2");
   heading.id = "beta-title";
-  heading.textContent = "Запись на бета-тест пока закрыта";
+  heading.textContent = "Запись на бета-тест скоро откроется";
   const close = dialog.querySelector(".circle");
   dialog.removeAttribute("aria-describedby");
   dialog.replaceChildren(close, heading);

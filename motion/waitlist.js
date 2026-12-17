@@ -29,21 +29,24 @@ export function initWaitlist(dialog) {
   const result = dialog.querySelector(".beta-result");
   const title = result.querySelector("h2");
   const viewport = window.visualViewport;
-  const submitLabel = production ? "Записаться на бета-тест " : "Проверить форму ";
+  const submitLabel = submit.firstChild.textContent;
   if (closed) {
     const heading = form.querySelector("#beta-title");
-    heading.textContent = "Запись на бета-тест пока закрыта";
+    heading.textContent = "Запись на бета-тест скоро откроется";
     form.replaceChildren(heading);
-  }
-  if (production || closed) {
-    for (const note of dialog.querySelectorAll(".demo-note")) note.remove();
-    dialog.removeAttribute("aria-describedby");
-    title.removeAttribute("aria-describedby");
-  } else {
-    form.querySelector("h2 + p").remove();
-    result.querySelector("h2 + p").remove();
+  } else if (!production) {
+    const note = document.createElement("p");
+    note.className = "demo-note";
+    note.id = "beta-demo";
+    note.textContent = "Запись пока закрыта. Используй вымышленные контакты. Данные не отправляются.";
+    form.querySelector("h2 + p").after(note);
+    dialog.setAttribute("aria-describedby", note.id);
     title.firstChild.textContent = "Форма заполнена, ";
-    submit.firstChild.textContent = submitLabel;
+    const disclaimer = result.querySelector("h2 + p");
+    disclaimer.className = "demo-note";
+    disclaimer.id = "beta-disclaimer";
+    disclaimer.textContent = "Запись пока закрыта. Мы не сохранили данные и не отправим уведомление.";
+    title.setAttribute("aria-describedby", disclaimer.id);
   }
   let opener;
   let pageTop;

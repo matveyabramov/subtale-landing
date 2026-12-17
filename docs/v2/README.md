@@ -3,6 +3,10 @@
 
 This package contains the agreed landing concept, copy, compositions, UX requirements, art direction, motion specification, reference frames and working HTML wireframe. All nine sections and compact navigation are approved. The most recent milestone below supersedes older development notes.
 
+## Восстановление текстов и формы · 17 декабря 2026
+
+Тексты кнопок, формы и приглашения в футере сверены с `34c8317`. Пока запись закрыта, на subtale.ru открывается сообщение «Запись на бета-тест скоро откроется» без полей и отправки. Локально и на Pages доступна проверка формы с вымышленными контактами. У единственного чекбокса две ссылки. Ограничение по возрасту указано только в юридических документах. Владелец согласовал push в redesign-v2 без проверки деплоя. Регистрация, аналитика и индексация остаются выключенными.
+
 ## Исправление хедера и Scratch Card · 17 декабря 2026 · Локально
 
 [Причина, матрица и ограничения](interaction-regression.md). Сборка версионирует ссылки на JS и CSS. Проверены 13 размеров в каждом из двух движков и изоляция отказов модулей. Публикация ожидает согласования. Действуют все ограничения Final Pre-launch.
