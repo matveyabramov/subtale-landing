@@ -1,4 +1,4 @@
-import { staticMode, reducedMotion, initialize, bindGoals } from "./shared.js";
+import { entranceEffect, staticMode, reducedMotion, initialize, bindGoals } from "./shared.js";
 
 document.documentElement.classList.toggle("static", staticMode);
 const dialog = document.querySelector("dialog");
@@ -70,15 +70,10 @@ function initHeader() {
   updateHeader();
 }
 
-function closedDialog() {
+function fallbackDialog() {
   if (!dialog) return;
-  const heading = document.createElement("h2");
-  heading.id = "beta-title";
-  heading.textContent = "Запись на бета-тест скоро откроется";
-  const close = dialog.querySelector(".circle");
-  dialog.removeAttribute("aria-describedby");
-  dialog.replaceChildren(close, heading);
-  close.onclick = () => dialog.close();
+  dialog.querySelector("form").onsubmit = event => event.preventDefault();
+  dialog.querySelector(".circle").onclick = () => dialog.close();
   for (const button of document.querySelectorAll("[data-beta]")) {
     button.classList.add("ready");
     button.onclick = () => dialog.showModal();
@@ -93,7 +88,7 @@ initialize("scratch", async () => {
 initialize("waitlist", async () => {
   const { initWaitlist } = await import("./waitlist.js");
   initWaitlist(dialog);
-}, closedDialog);
+}, fallbackDialog);
 initialize("cookies", async () => {
   const [{ initCookieConsent }, adapter] = await Promise.all([
     import("./cookies.js"), import("./analytics.js")
@@ -102,14 +97,16 @@ initialize("cookies", async () => {
   initCookieConsent(adapter.analytics);
 });
 
-if (!staticMode && !reducedMotion.matches && Element.prototype.animate) {
+const pendingIntro = document.documentElement.classList.contains("intro-pending");
+document.documentElement.classList.remove("intro-pending");
+if (pendingIntro && !reducedMotion.matches && Element.prototype.animate) {
   const entrance = [];
   function enter(selector, delay, duration, from = { transform: "translateY(12px)" }, stagger = 0) {
     document.querySelectorAll(selector).forEach((el, i) => {
       const final = { opacity: 1 };
       if (from.clipPath) final.clipPath = "inset(-5% round 0px)";
-      entrance.push(el.animate([{ opacity: 0, ...from }, final], {
-        duration, delay: delay + i * stagger, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards"
+      entrance.push(entranceEffect(el, [{ opacity: 0, ...from }, final], {
+        duration, delay: delay + i * stagger, easing: "cubic-bezier(.22,1,.36,1)"
       }));
     });
   }

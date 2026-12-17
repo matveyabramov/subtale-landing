@@ -1,4 +1,4 @@
-import { goal, pendingGoal, initialize, staticMode, reducedMotion, onEntry } from "./shared.js";
+import { entranceEffect, goal, pendingGoal, initialize, staticMode, reducedMotion, onEntry, revealOnce } from "./shared.js";
 
 const get = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -23,8 +23,8 @@ function typeset(text) {
 function enter(node, duration = 300, delay = 0, transform = "translateY(12px)") {
   effects.get(node)?.cancel();
   if (!motion() || !node.animate) return;
-  const effect = node.animate([{ opacity: 0, transform }, { opacity: 1, transform: "none" }], {
-    duration, delay, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards"
+  const effect = entranceEffect(node, [{ opacity: 0, transform }, { opacity: 1, transform: "none" }], {
+    duration, delay, easing: "cubic-bezier(.22,1,.36,1)"
   });
   effects.set(node, effect);
 }
@@ -240,41 +240,68 @@ const cases = [
 ];
 const frames = all(".frame");
 const transitions = new WeakMap();
+const stills = new Map();
+function prepareStill(name) {
+  if (!stills.has(name)) {
+    const image = new Image();
+    image.src = still(name);
+    stills.set(name, { image, ready: image.decode().then(() => true, () => false) });
+  }
+  return stills.get(name);
+}
+
+// Decode the five distinct stills as the section approaches the viewport.
+if (motion() && "IntersectionObserver" in window) {
+  const preload = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    preload.disconnect();
+    if (motion()) cases.forEach(item => {
+      prepareStill(item.old[0]);
+      prepareStill(item.now[0]);
+    });
+  }, { rootMargin: "100% 0px" });
+  preload.observe(get("#memory"));
+}
+
 function replaceFrame(frame, [name, subtitle]) {
   const url = still(name);
   if (frame.dataset.image === name) return;
-  const before = frame.dataset.image;
   frame.dataset.image = name;
+  const before = frame.dataset.painted;
   transitions.get(frame)?.();
   const background = "url(" + url + ")";
   frame.querySelector("p").innerHTML = subtitle;
-  if (!before || !motion()) {
+  function commit() {
+    frame.dataset.painted = name;
     frame.style.backgroundImage = background;
+  }
+  if (!before || before === name || !motion()) {
+    effects.get(frame.querySelector("p"))?.cancel();
+    commit();
     return;
   }
-  enter(frame.querySelector("p"), 300, 350);
+  enter(frame.querySelector("p"), 300, 160);
   // Erase the previous cover crop in a deterministic grid above the new still.
-  const image = new Image();
-  image.src = still(before);
-  const target = new Image();
-  target.src = url;
+  const { image, ready } = prepareStill(before);
+  const target = prepareStill(name);
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   if (!ctx) {
-    frame.style.backgroundImage = background;
+    commit();
     return;
   }
   let request, cancelled = false;
   function cancel() {
     cancelled = true;
+    transitions.delete(frame);
     cancelAnimationFrame(request);
     canvas.remove();
   }
   transitions.set(frame, cancel);
-  function paint() {
+  function paint(decoded) {
     if (cancelled) return;
-    frame.style.backgroundImage = background;
-    if (!motion()) return;
+    commit();
+    if (!motion() || !decoded.every(Boolean)) return cancel();
     const w = canvas.width = frame.clientWidth;
     const h = canvas.height = frame.clientHeight;
     const scale = Math.max(w / image.width, h / image.height);
@@ -299,10 +326,7 @@ function replaceFrame(frame, [name, subtitle]) {
     }
     request = requestAnimationFrame(tick);
   }
-  Promise.all([image.decode(), target.decode()]).then(paint).catch(() => {
-    if (!cancelled) frame.style.backgroundImage = background;
-    cancel();
-  });
+  Promise.all([ready, target.ready]).then(paint);
 }
 const saved = new Set();
 const recall = get("#recall");
@@ -317,6 +341,7 @@ function updateContextActions() {
   recall.hidden = active === 0 && recalled;
 }
 function memory(index) {
+  const changed = index !== active;
   active = index;
   recalled = false;
   const data = cases[index];
@@ -335,9 +360,9 @@ function memory(index) {
     recall.removeAttribute("aria-controls");
   }
   updateContextActions();
-  if (motion()) {
-    enter(get(".links"), 350, 400);
-    enter(get(".context-copy"), 250, 550);
+  if (motion() && changed) {
+    enter(get(".links"), 350, 240);
+    enter(get(".context-copy"), 250, 320);
   }
 }
 initialize("memory", () => {
@@ -381,7 +406,7 @@ initialize("memory", () => {
 
 initialize("animation", () => {
   if (!staticMode) {
-    onEntry(all(".demo"), .18, node => {
+    revealOnce(all(".demo"), node => {
       if (!node.closest(".depth-stack")) enter(node, 450);
     });
     reducedMotion.addEventListener("change", () => {
@@ -392,14 +417,16 @@ initialize("animation", () => {
     onEntry([term], .5, () => {
       if (definition.hidden) term.classList.add("pulse");
     });
-    onEntry([get("#progress h2")], .2, () => {
+    revealOnce([get(".progress-copy")], () => {
       all("#progress h2 span").forEach((line, i) => enter(line, 520, i * 90));
       enter(get("#progress p"), 450, 180);
-      enter(get(".stats > small"), 400, 480);
-      all(".stats article").forEach((card, i) => enter(card, 500, 550 + i * 100));
-      enter(get(".levels"), 800, 1150);
-      enter(get(".latest"), 700, 1250);
-      all(".bars i").forEach(bar => enter(bar, 800, 1050, "scaleY(0)"));
+    });
+    revealOnce([get(".stats")], () => {
+      enter(get(".stats > small"), 400);
+      all(".stats article").forEach((card, i) => enter(card, 500, 60 + i * 90));
+      enter(get(".levels"), 800, 360);
+      enter(get(".latest"), 700, 440);
+      all(".bars i").forEach(bar => enter(bar, 800, 260, "scaleY(0)"));
     });
   }
 });

@@ -1,7 +1,8 @@
-import { staticMode, reducedMotion, onEntry, clamp } from "./shared.js";
+import { entranceEffect, staticMode, reducedMotion, revealOnce, clamp } from "./shared.js";
 
 // One canvas pixel represents one square module. The photo stays in CSS.
 function preparePhoto(photo) {
+  if (photo.getBoundingClientRect().top < innerHeight) return;
   const mask = document.createElement("canvas");
   const ctx = mask.getContext("2d");
   if (!ctx) return;
@@ -39,12 +40,12 @@ function preparePhoto(photo) {
   }
   const observer = new IntersectionObserver(([entry]) => {
     if (began !== undefined && !entry.isIntersecting) return finish();
-    if (began !== undefined || entry.intersectionRatio < .2) return;
+    if (began !== undefined || !entry.isIntersecting) return;
     if (document.hidden) return finish();
     began = performance.now();
     document.addEventListener("visibilitychange", finish);
     request = requestAnimationFrame(draw);
-  }, { threshold: [0, .2] });
+  }, { threshold: 0 });
   reducedMotion.addEventListener("change", finish);
   observer.observe(photo);
 }
@@ -52,11 +53,11 @@ function preparePhoto(photo) {
 function assemble(group) {
   if (!Element.prototype.animate) return;
   const elements = group.querySelectorAll(".sheet, .collage-logo");
-  const animations = Array.from(elements, (element, i) => element.animate([
+  const animations = Array.from(elements, (element, i) => entranceEffect(element, [
     { opacity:0, transform:element.matches(".collage-logo") ? "scale(.86)" :
       `translate(${i % 2 ? 6 : -6}%, ${i < 2 ? -10 : 10}%) scale(.92) rotate(${i % 2 ? 5 : -5}deg)` },
     { opacity:1, transform:"none" }
-  ], { duration:650, delay:i * 110, easing:"cubic-bezier(.22,1,.36,1)", fill:"backwards" }));
+  ], { duration:650, delay:i * 85, easing:"cubic-bezier(.22,1,.36,1)" }));
   const cancel = () => animations.forEach(animation => animation.cancel());
   reducedMotion.addEventListener("change", cancel);
   Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
@@ -66,5 +67,5 @@ function assemble(group) {
 
 if (!staticMode && !reducedMotion.matches && "IntersectionObserver" in window) {
   document.querySelectorAll(".photograph").forEach(preparePhoto);
-  onEntry(document.querySelectorAll(".collage"), .2, assemble);
+  revealOnce(document.querySelectorAll(".collage"), assemble);
 }

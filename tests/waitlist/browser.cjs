@@ -32,7 +32,7 @@ async function check(browser, engine, [width, height], mode) {
     }
     assert.equal(req.method(), "GET");
     assert.match(file, /^(index\.html|favicon\.(svg|png)|apple-touch-icon\.png|[a-z]+\.css|(consent|privacy|assets|motion|wireframe)\/[\w./-]+)$/);
-    if (file === "motion/waitlist-submit.js" && mode !== "closed") {
+    if (file === "motion/waitlist-submit.js" && mode === "production") {
       const body = fs.readFileSync(file, "utf8").replace("const registrationOpen = false", "const registrationOpen = true");
       return route.fulfill({ body, contentType: "text/javascript" });
     }
@@ -51,7 +51,7 @@ async function check(browser, engine, [width, height], mode) {
       await page.keyboard.press("Enter");
     }
     await page.waitForSelector("dialog[open]");
-    assert.equal(await page.locator(".demo-note").count(), mode === "pages" ? 2 : 0);
+    assert.equal(await page.locator(".demo-note").count(), 0);
     assert(await page.evaluate(() =>
       document.documentElement.scrollWidth <= innerWidth &&
       document.querySelector("dialog").scrollWidth <= document.querySelector("dialog").clientWidth &&
@@ -60,20 +60,13 @@ async function check(browser, engine, [width, height], mode) {
     if ([1440,390].includes(width)) {
       await page.screenshot({path: `screenshots/approved-form/${engine}-${width}x${height}-${mode}.png`});
     }
-    if (mode === "closed") {
-      assert.equal(await page.textContent("#beta-title"), "Запись на бета-тест скоро откроется");
-      assert.equal(await page.locator("dialog input, dialog [type=submit]").count(), 0);
-      assert.equal(requests.length, 0);
-      await page.keyboard.press("Escape");
-      await page.waitForFunction(() => document.activeElement.matches(".hero [data-beta]"));
-      assert.deepEqual(errors, []);
-      return;
-    }
     const submit = page.locator("dialog [type=submit]");
     assert.equal((await submit.textContent()).trim(), cta);
-    if (mode === "production") assert.doesNotMatch(await page.innerText("dialog"), /вымышлен|демо|проверить форму/i);
-    await submit.click();
-    assert.equal(await page.evaluate(() => document.activeElement.id), "beta-name");
+    assert.doesNotMatch(await page.innerText("dialog"), /вымышлен|демо|проверить форму/i);
+    if (mode === "production") {
+      await submit.click();
+      assert.equal(await page.evaluate(() => document.activeElement.id), "beta-name");
+    } else assert(await submit.isDisabled());
     await page.fill("#beta-name", "Тест");
     await page.fill("#beta-email", "fixture@example.invalid");
     assert.equal(await page.isChecked("#beta-consent"), false);
@@ -90,7 +83,13 @@ async function check(browser, engine, [width, height], mode) {
         s.textUnderlineOffset === links[0].textUnderlineOffset);
     }));
     if (mode !== "production") {
-      assert(await page.locator("#beta-demo").evaluate(el => el.offsetWidth > 10));
+      await page.check("#beta-consent");
+      await page.press("#beta-email", "Enter");
+      await page.evaluate(() => document.querySelector("dialog form").requestSubmit());
+      assert(await submit.isDisabled());
+      assert(await page.isVisible("dialog form"));
+      assert(await page.isHidden(".beta-result"));
+      assert.equal(requests.length, 0);
       for (const slug of ["consent", "privacy"]) {
         const link = page.locator(`#consent-info a[href="${slug}/"]`);
         assert.equal(await page.locator(`.credits a[href="${slug}/"]`).count(), 1);
@@ -109,6 +108,10 @@ async function check(browser, engine, [width, height], mode) {
         await doc.close();
         assert.equal(await page.inputValue("#beta-email"), "fixture@example.invalid");
       }
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => document.activeElement.matches(".hero [data-beta]"));
+      assert.deepEqual(errors, []);
+      return;
     }
     await submit.click();
     assert.equal(await page.evaluate(() => document.activeElement.id), "beta-consent");
@@ -144,7 +147,7 @@ async function check(browser, engine, [width, height], mode) {
       for (const mode of ["production", "pages"]) {
         for (const size of [[1440,900],[390,844]]) await check(browser, engine, size, mode);
       }
-      console.log(engine, "PASS", smoke ? "smoke" : "8 sizes", "closed, CTA, consent links, production retry, Pages demo");
+      console.log(engine, "PASS", smoke ? "smoke" : "8 sizes", "closed, CTA, consent links, production retry, Pages blocked");
     } finally { await browser.close(); }
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

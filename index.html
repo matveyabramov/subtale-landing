@@ -28,6 +28,14 @@
   <meta name="twitter:image:alt" content="SUBTALE — английский по фильмам и сериалам">
   <meta name="yandex-verification" content="1d0f7572fccf6bec">
   <link rel="preload" href="wireframe/fonts/Inter-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    // Reserve the first frame only until the entrance module takes over.
+    if (new URLSearchParams(location.search).get("static") !== "1" &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("intro-pending");
+      setTimeout(() => document.documentElement.classList.remove("intro-pending"), 1200);
+    }
+  </script>
   <link rel="stylesheet" href="foundation.css">
   <link rel="stylesheet" href="cinema.css">
   <link rel="stylesheet" href="product.css">
@@ -522,7 +530,7 @@
       </div>
       <p class="error ym-hide-content" id="consent-error"></p>
       <p class="error ym-hide-content" id="submit-error" role="alert"></p>
-      <button class="action beta-action ready" type="submit">Записаться на бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="action beta-action ready" type="submit" disabled>Записаться на бета-тест <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </form>
     <div class="beta-result ym-hide-content" hidden>
       <svg class="recap-check" viewBox="0 0 36 28" aria-hidden="true">

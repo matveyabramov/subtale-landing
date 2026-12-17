@@ -57,7 +57,8 @@ async function check(browser, engine, [width,height], index) {
   const dialog = async s => {
     await click(s);
     await visible("dialog[open]");
-    assert.equal(await page.locator("dialog input").count(),0);
+    assert(await page.isVisible("#beta-name"));
+    assert(await page.isDisabled("dialog [type=submit]"));
     await page.evaluate(()=> {
       window.closedEvent = new Promise(resolve=>document.querySelector("dialog").addEventListener("close",()=>resolve(true),{once:true}));
     });
@@ -220,7 +221,8 @@ async function isolate(browser, name, failed) {
     await page.evaluate(()=>scrollTo(0,document.querySelector("#example").offsetTop+5));
     await page.click(".header-beta");
     await page.waitForSelector("dialog[open]");
-    assert.equal(await page.locator("dialog input").count(),0);
+    assert(await page.isVisible("#beta-name"));
+    assert(await page.isDisabled("dialog [type=submit]"));
     await page.keyboard.press("Escape");
     if (failed!=="scene") {
       await page.click(".show-explanation");

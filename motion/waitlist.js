@@ -1,8 +1,7 @@
 import { goal } from "./shared.js";
-import { closed, production, submitWaitlist } from "./waitlist-submit.js";
+import { production, submitWaitlist } from "./waitlist-submit.js";
 
 function failureMessage(error) {
-  if (!production) return "Не удалось проверить форму. Попробуй ещё раз.";
   switch (error.message) {
     case "limited": return "Слишком много попыток. Попробуй через 10 минут.";
     case "closed": return "Запись пока закрыта.";
@@ -17,7 +16,7 @@ function validate({ name, social, email, consent }, invalidEmail) {
     contact: social || email ? "" : "Укажи соцсеть или электронную почту.",
     email: email && (invalidEmail || !email.split("@")[1]?.includes("."))
       ? "Проверь адрес почты, например example@mail.com." : "",
-    consent: consent ? "" : production ? "Подтверди согласие на обработку данных." : "Отметь согласие, чтобы проверить форму."
+    consent: consent ? "" : "Подтверди согласие на обработку данных."
   };
 }
 
@@ -30,24 +29,7 @@ export function initWaitlist(dialog) {
   const title = result.querySelector("h2");
   const viewport = window.visualViewport;
   const submitLabel = submit.firstChild.textContent;
-  if (closed) {
-    const heading = form.querySelector("#beta-title");
-    heading.textContent = "Запись на бета-тест скоро откроется";
-    form.replaceChildren(heading);
-  } else if (!production) {
-    const note = document.createElement("p");
-    note.className = "demo-note";
-    note.id = "beta-demo";
-    note.textContent = "Запись пока закрыта. Используй вымышленные контакты. Данные не отправляются.";
-    form.querySelector("h2 + p").after(note);
-    dialog.setAttribute("aria-describedby", note.id);
-    title.firstChild.textContent = "Форма заполнена, ";
-    const disclaimer = result.querySelector("h2 + p");
-    disclaimer.className = "demo-note";
-    disclaimer.id = "beta-disclaimer";
-    disclaimer.textContent = "Запись пока закрыта. Мы не сохранили данные и не отправим уведомление.";
-    title.setAttribute("aria-describedby", disclaimer.id);
-  }
+  submit.disabled = !production;
   let opener;
   let pageTop;
   let pending;
@@ -80,7 +62,7 @@ export function initWaitlist(dialog) {
     form.setAttribute("aria-busy", String(value));
     for (const input of form.querySelectorAll("input")) input.disabled = value;
     submit.disabled = value;
-    submit.firstChild.textContent = value ? (production ? "Отправляем…" : "Проверяем…") : submitLabel;
+    submit.firstChild.textContent = value ? "Отправляем…" : submitLabel;
   }
 
   function fitViewport() {
@@ -129,7 +111,7 @@ export function initWaitlist(dialog) {
     viewport?.removeEventListener("scroll", fitViewport);
     pending?.abort();
     pending = null;
-    if (!closed) busy(false);
+    if (production) busy(false);
     startedOutside = false;
     attempted = false;
     for (const input of form.querySelectorAll("[aria-invalid]")) input.removeAttribute("aria-invalid");
@@ -138,12 +120,9 @@ export function initWaitlist(dialog) {
     title.querySelector("span").textContent = "";
     form.hidden = false;
     dialog.setAttribute("aria-labelledby", "beta-title");
-    if (!production && !closed) dialog.setAttribute("aria-describedby", "beta-demo");
     opener.focus({ preventScroll: true });
     if (window.scrollY !== pageTop) window.scrollTo({ top: pageTop, behavior: "instant" });
   });
-
-  if (closed) return;
 
   form.addEventListener("input", () => {
     failure.textContent = "";
@@ -152,7 +131,7 @@ export function initWaitlist(dialog) {
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (pending) return;
+    if (!production || pending) return;
     attempted = true;
     const data = application();
     const invalid = showErrors(data);
@@ -180,7 +159,6 @@ export function initWaitlist(dialog) {
     form.reset();
     title.querySelector("span").textContent = data.name;
     dialog.setAttribute("aria-labelledby", title.id);
-    if (!production && !closed) dialog.setAttribute("aria-describedby", "beta-disclaimer");
     form.hidden = true;
     result.hidden = false;
     dialog.scrollTop = 0;
