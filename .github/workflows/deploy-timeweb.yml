@@ -41,6 +41,7 @@ jobs:
           else
             python3 .github/timeweb/package.py "$RUNNER_TEMP/site"
           fi
+          php -l "$RUNNER_TEMP/site/tt/index.php"
           cd "$RUNNER_TEMP/site"
           find . -type f -printf '%P\n' | LC_ALL=C sort > "$RUNNER_TEMP/files"
           grep -vxF index.html "$RUNNER_TEMP/files" > "$RUNNER_TEMP/assets"

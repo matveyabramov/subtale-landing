@@ -59,6 +59,7 @@ WIREFRAME = {"wireframe/index.html", "wireframe/wireframe.css", "wireframe/wiref
 ORIGIN = "https://subtale.ru/"
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 API = "api/waitlist.php"
+PRODUCTION_REDIRECTS = {"tt/index.php"}
 PRIVATE = frozenset({"waitlist-app/storage.php", "waitlist-app/notifications.php",
                      "waitlist-app/worker.php"})
 
@@ -158,6 +159,8 @@ def package(site, backend=None, pages=False):
     manifest = FILES | {API} | PRIVATE if backend else FILES
     if pages:
         manifest |= WIREFRAME
+    else:
+        manifest |= PRODUCTION_REDIRECTS
     entries = subprocess.check_output(["git", "ls-tree", "-r", "HEAD", "--", *sorted(manifest)])
     blobs = {}
     for line in entries.decode().splitlines():
