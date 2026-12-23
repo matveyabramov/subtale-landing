@@ -158,7 +158,7 @@ def prepare_pages(site):
 def package(site, backend=None, pages=False):
     manifest = FILES | {API} | PRIVATE if backend else FILES
     if pages:
-        manifest |= WIREFRAME
+        manifest |= WIREFRAME | {"cinerift/index.html"}
     else:
         manifest |= PRODUCTION_REDIRECTS
     entries = subprocess.check_output(["git", "ls-tree", "-r", "HEAD", "--", *sorted(manifest)])
