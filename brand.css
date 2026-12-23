@@ -111,7 +111,26 @@
 .invitation h2 { font:400 min(5.556vw,80px)/1 Inter,sans-serif; letter-spacing:-.041em }
 .invitation p { color:#bfbfbf; margin-top:7px; font-size:clamp(16px,1.389vw,20px) }
 .invitation .beta-action { justify-self:start }
-.credits-logo { display:block; width:100%; height:auto; aspect-ratio:4.5; margin: min(4.45vw,64px) 0 min(4.46vw,64.22px) }
+/* Cinerift 1.100, S only. The wordmark and all other type stay unchanged. */
+@font-face {
+  font-family:Cinerift;
+  src:url(assets/graphics/cinerift-sign.ttf) format("truetype");
+  font-style:normal; font-weight:400; font-display:block;
+}
+.credits-brand {
+  --sign-size:clamp(36px,6.1vw,80px);
+  display:grid; grid-template-columns:var(--sign-size) minmax(0,1fr);
+  align-items:center; gap:clamp(12px,1.67vw,24px);
+  margin:min(4.45vw,64px) 0 min(4.46vw,64.22px);
+}
+.credits-logo { display:block; width:100%; min-width:0; height:auto; aspect-ratio:4.5 }
+.credits-monogram {
+  display:grid; place-items:center; width:var(--sign-size); aspect-ratio:1;
+  background:#FED128; color:#101113;
+  font:400 calc(var(--sign-size) * .892857)/1 Cinerift,sans-serif;
+  font-variation-settings:"SHFT" 0,"ROND" 100;
+}
+.credits-monogram > span { transform:translateY(.03em) }
 .credits { border-top:1px solid #bfbfbf; padding-top:20px; display:flex; align-items:end; gap:40px; color:#c1c1c1; line-height:22px }
 .credits div + div { line-height:27px; margin-bottom:-3px }
 .school { width:176px; aspect-ratio:176/65.472; background:url(assets/local/hse-logo.png) center/141.69% 170.21% no-repeat }
@@ -155,7 +174,7 @@
   .dictionary strong { gap:6px; padding:8px 6px }
   .assistant span { padding:8px; margin:8px 0 }
   .flashcard strong { padding:22px 4px; font-size:clamp(19px,5vw,26px) }
-  .credits-logo { margin:36px 0 }
+  .credits-brand { margin:36px 0 }
   #faq h2 { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:28px }
   #faq h2::after { width:65px; flex:none; margin:0 }
   #faq article p { max-width:42ch }

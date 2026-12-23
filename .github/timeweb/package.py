@@ -38,6 +38,7 @@ motion/waitlist.js
 motion/waitlist-submit.js
 assets/graphics/faq-question.svg
 assets/graphics/footer-wordmark.svg
+assets/graphics/cinerift-sign.ttf
 assets/graphics/scene-foil.svg
 assets/graphics/scratch-coin.svg
 assets/local/hero-bad-sisters.jpg
