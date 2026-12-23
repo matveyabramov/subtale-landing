@@ -50,7 +50,7 @@
 .subtitles { rotate:-6deg; justify-self:end; background:linear-gradient(120deg,#414245,#161719); color:white; padding:clamp(10px,1vw,16px) }
 .subtitles b { color:inherit; margin:5px 5px 14px }
 .subtitles div {
-  background:linear-gradient(transparent 45%,#000c),url(assets/local/hero-ted-lasso.jpg) center/cover;
+  background:linear-gradient(transparent 45%,#000c),url(assets/local/hero-the-holiday.jpg) center/cover;
   aspect-ratio:2.1; display:grid; align-content:end; text-align:center; border-radius:var(--control);
   font-size:clamp(18px,1.65vw,26px); padding:10px;
 }

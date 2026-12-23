@@ -64,7 +64,7 @@
   place-items: end center;
   overflow: hidden;
 }
-.movie { width:100%; min-width:0; min-height: 410px; aspect-ratio: 1.68; background-image: url("assets/local/hero-ted-lasso.jpg"); padding: 20px }
+.movie { width:100%; min-width:0; min-height: 410px; aspect-ratio: 1.68; background-image: url("assets/local/hero-shrinking-slack.jpg"); padding: 20px }
 .movie::before, .frame::before { content:""; position: absolute; inset:0; background: linear-gradient(transparent 40%,#000b); z-index:-1 }
 .product .stamp { position:absolute; top:16px; left:16px; color:white; background:#0b0b0cc7; font-size:13px }
 .subtitle, .frame p { color:white; font-size:clamp(20px,2vw,30px); letter-spacing:-.04em; font-weight:500; text-shadow:0 2px 6px #000a; text-align:center }
@@ -79,7 +79,7 @@
   border:9px solid transparent; border-top-color:#191a1c; translate:-50% 0;
 }
 .movie { display:flex; align-items:end; justify-content:center }
-.subtitle-group { position:relative; width:100%; --pointer-offset:1.9em; font-size:clamp(20px,2vw,30px) }
+.subtitle-group { position:relative; width:100%; --pointer-offset:1.4em; font-size:clamp(20px,2vw,30px) }
 .subtitle { text-shadow:0 2px 6px #000a }
 .definition .circle { flex:none }
 .switch { background:#08090b80; width:fit-content; padding:4px; border-radius:10px; gap:2px; margin:18px 0 }
@@ -141,7 +141,7 @@
 #undo { flex:none }
 .practice { width:100%; padding:0; --inset:clamp(16px,2vw,28px) }
 .practice-media {
-  --shot:url("assets/local/hero-ted-lasso.jpg");
+  --shot:url("assets/local/hero-friends-moot.jpg");
   position:relative; isolation:isolate; overflow:hidden;
 }
 .practice-media::before, .practice-media::after { content:""; position:absolute; inset:0 }

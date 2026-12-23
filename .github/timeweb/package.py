@@ -46,6 +46,9 @@ assets/local/hero-fly-me-to-the-moon.jpg
 assets/local/hero-pachinko.jpg
 assets/local/hero-severance.jpg
 assets/local/hero-shrinking.jpg
+assets/local/hero-shrinking-slack.jpg
+assets/local/hero-friends-moot.jpg
+assets/local/hero-the-holiday.jpg
 assets/local/hero-ted-lasso.jpg
 assets/local/hero-the-studio.jpg
 assets/local/hse-logo.png

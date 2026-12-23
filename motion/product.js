@@ -11,7 +11,8 @@ const savedLabel = ["Контекст сохранён", "Значение со�
 const watchedMinutes = 35;
 const filmTitles = {
   "ted-lasso": "Ted Lasso", severance: "Severance", "the-studio": "The Studio",
-  "bad-sisters": "Bad Sisters", coda: "CODA", shrinking: "Shrinking", "fly-me-to-the-moon": "Fly Me to the Moon"
+  "bad-sisters": "Bad Sisters", coda: "CODA", shrinking: "Shrinking", "fly-me-to-the-moon": "Fly Me to the Moon",
+  "shrinking-slack": "Shrinking", "friends-moot": "Friends"
 };
 
 // Keep short Russian function words attached to the word that follows.
@@ -61,10 +62,10 @@ function switches(selector, change) {
 
 const moments = [
   {
-    phrase: "Take a rain check", kind: "Идиома", question: "Знакомо ли тебе это выражение?",
+    phrase: "Cut someone some slack", kind: "Идиома", question: "Знакомо ли тебе это выражение?",
     occurrenceTime: 12, safeExplanationTime: 12,
-    meaning: "Вежливо перенести предложение на другой раз.",
-    example: "Can I take a rain check on dinner?", image: "ted-lasso"
+    meaning: "Не судить человека слишком строго, отнестись с пониманием.",
+    example: "Why don’t you just cut him some slack?", image: "shrinking-slack"
   },
   {
     phrase: "It’s my Groundhog Day.", kind: "Культурная отсылка", question: "Понимаешь ли ты эту отсылку?",
@@ -90,10 +91,15 @@ const pickup = {
   example: "I'll pick you up at eight.", image: "coda"
 };
 
-// Two sample cards are available before the first save. New entries live in this page only.
+const friendsMoot = {
+  phrase: "Moot point", image: "friends-moot", question: "Почему Джоуи говорит «moo point»?",
+  meaning: "Вопрос, который уже ничего не решает. Джоуи путает moot с moo — мычанием.",
+  example: "This is all a moo point."
+};
+// Three sample cards are available before the first save. New entries live in this page only.
 const eligible = moments.filter(item =>
   item.occurrenceTime <= watchedMinutes && item.safeExplanationTime <= watchedMinutes);
-const collection = new Set([pickup, moments[1]]);
+const collection = new Set([friendsMoot, pickup, moments[1]]);
 const reviewed = new Set();
 const initialCount = Number(get("#repeated")?.textContent);
 initialize("stats", () => {
@@ -103,12 +109,10 @@ initialize("stats", () => {
   });
 });
 
-let current = moments[0];
-let preview = true;
+let current = friendsMoot;
 
 function reviewQueue() {
   const queue = [...collection].filter(item => !item.safeExplanationTime || eligible.includes(item));
-  if (preview && !collection.has(moments[0])) queue.unshift(moments[0]);
   return queue;
 }
 function updatePosition() {
@@ -131,18 +135,27 @@ function save(item) {
 
 const term = get("#term");
 const definition = get(".definition");
+function positionDefinitionPointer() {
+  if (definition.hidden) return;
+  const trigger = term.getBoundingClientRect();
+  const panel = definition.getBoundingClientRect();
+  const middle = Math.max(12, Math.min(panel.width - 12, trigger.left + trigger.width / 2 - panel.left));
+  definition.style.setProperty("--pointer-offset", (middle - panel.width / 2) + "px");
+}
 function showDefinition(open) {
   term.classList.remove("pulse");
   term.setAttribute("aria-expanded", String(open));
   definition.hidden = !open;
   if (open) {
     goal("dictionary_open");
+    positionDefinitionPointer();
     enter(definition, 200);
     definition.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
   } else term.focus({ preventScroll: true });
 }
 initialize("dictionary", () => {
   term.onclick = () => showDefinition(definition.hidden);
+  window.addEventListener("resize", positionDefinitionPointer);
   get(".definition .circle").onclick = () => showDefinition(false);
   // WebKit may return focus to the body after a pointer click on a tab.
   document.addEventListener("keydown", event => {
@@ -162,8 +175,6 @@ initialize("recap", async () => {
   const { swipeCards } = await import("./recap.js");
   swipeCards(get(".recap"), eligible, (item, unknown) => {
     const added = unknown && save(item);
-    // Retire the introductory preview once the user begins choosing materials.
-    preview = false;
     if (!collection.has(current)) nextCard();
     else updatePosition();
     return added;
@@ -182,6 +193,7 @@ function practice(item) {
   updatePosition();
   get(".practice-media .stamp").textContent = filmTitles[item.image];
   get("#word").textContent = item.phrase;
+  get("#question").textContent = item.question || "Помнишь значение этого выражения?";
   get(".practice-media").style.setProperty("--shot", "url(" + still(item.image) + ")");
   get("#question").hidden = flip.hidden = false;
   reverse.hidden = true;
@@ -235,7 +247,7 @@ const cases = [
     old: ["ted-lasso", "I'll take a <mark>rain check</mark>"],
     now: ["bad-sisters", "Can we <mark>put</mark> it <mark>off</mark> until next week?"],
     item: { phrase: "Put off", image: "bad-sisters", meaning: "Перенести дело или событие на более поздний срок.", example: "Can we put it off until next week?" },
-    previous: { ...moments[0], example: "I'll take a rain check" }
+    previous: { phrase: "Take a rain check", meaning: "Вежливо перенести предложение на другой раз.", example: "I'll take a rain check", image: "ted-lasso" }
   }
 ];
 const frames = all(".frame");
