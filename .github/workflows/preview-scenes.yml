@@ -1,0 +1,54 @@
+name: Deploy isolated scene refresh preview
+
+on:
+  push:
+    branches: [preview-scene-refresh]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.repository == 'matveyabramov/subtale-landing' && github.ref == 'refs/heads/preview-scene-refresh'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}preview-scenes/
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout released baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 5918bd45acbe138936bc063b752516688edd6ace
+          path: _baseline
+          persist-credentials: false
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Package baseline and isolated preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd _baseline && python3 .github/timeweb/package.py ../_site --pages)
+          python3 .github/timeweb/package.py _site/preview-scenes --pages
+          test -f _site/index.html
+          test -f _site/cinerift/index.html
+          test -f _site/preview-scenes/assets/local/hero-friends-moot.jpg
+          grep -q 'cut him some slack' _site/preview-scenes/index.html
+          ! grep -q 'cut him some slack' _site/index.html
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy Pages preview
+        id: deployment
+        uses: actions/deploy-pages@v4
