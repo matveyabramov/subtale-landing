@@ -13,11 +13,12 @@
   min-height:min(54vw,860px); padding-block:clamp(64px,7vw,112px) 0; display:flex; flex-direction:column;
   justify-content:space-between; gap:clamp(72px,8vw,130px);
 }
-.photograph,.photograph canvas,.photograph::after { position:absolute; inset:0; width:100%; height:100% }
+.photograph,.photograph img,.photograph canvas,.photograph::after { position:absolute; inset:0; width:100%; height:100% }
 .photograph {
-  z-index:-1; background:50% 35%/cover;
+  z-index:-1;
   mask-image:linear-gradient(transparent,#000 20% 55%,transparent 98%);
 }
+.photograph img { object-fit:cover; object-position:50% 35% }
 .photograph canvas { image-rendering:pixelated }
 .photograph::after {
   content:"";
@@ -135,9 +136,10 @@
   .choices,.invitation,#faq .wrap { grid-template-columns:1fr }
   .evening { padding-top:clamp(210px,55vw,360px); gap:38px }
   .photograph {
-    height:clamp(350px,92vw,540px); background-position:67% top;
+    height:clamp(350px,92vw,540px);
     mask-image:linear-gradient(transparent,#000 18% 44%,transparent);
   }
+  .photograph img { object-position:67% top }
   .photograph::after { background:linear-gradient(transparent 40%,#0d0e10cc 70%,var(--night)) }
   .evening p { max-width:27em; font-size:16px; margin-top:16px }
   #lifestyle h2 { font-size:clamp(29px,8.9vw,54px) }

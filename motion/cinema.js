@@ -1,6 +1,8 @@
 import { entranceEffect, staticMode, reducedMotion, initialize, bindGoals } from "./shared.js";
 
 document.documentElement.classList.toggle("static", staticMode);
+// Static exports capture the full page without scrolling through it.
+if (staticMode) document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = "eager"; });
 const dialog = document.querySelector("dialog");
 
 function initHeader() {
@@ -28,11 +30,13 @@ function initHeader() {
   siteHeader.addEventListener("click", event => {
     if (compactHeader.matches && event.target.closest("a[href^='#']")) setHeaderMenu(false);
   });
-  document.addEventListener("pointerdown", event => {
+  function closeOutsideMenu(event) {
     if (siteHeader.classList.contains("menu-open") && !siteHeader.contains(event.target) && !dialog?.open) {
       setHeaderMenu(false);
     }
-  });
+  }
+  document.addEventListener("pointerdown", closeOutsideMenu);
+  document.addEventListener("focusin", closeOutsideMenu);
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && siteHeader.classList.contains("menu-open") && !dialog?.open) {
       setHeaderMenu(false);

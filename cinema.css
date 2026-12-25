@@ -328,7 +328,8 @@ legend { font-size: clamp(24px,2.1vw,32px); font-weight: 510; letter-spacing: -.
 @keyframes feedback-in {
   from { opacity: 0; transform: translateY(4px) }
 }
-.correct-marker:not([hidden]) {
+/* Keep the answer and the scratch surface in place when the check appears. */
+.correct-marker {
   display: grid;
   place-items: center;
   width: 26px;
@@ -340,6 +341,7 @@ legend { font-size: clamp(24px,2.1vw,32px); font-weight: 510; letter-spacing: -.
   color: var(--night);
 }
 .correct-marker svg { width: 16px; height: 16px; stroke-width: 2 }
+.correct-marker[hidden] { visibility: hidden }
 
 @media (max-width: 360px) {
   .beta-action { padding-inline:10px; gap:8px; font-size:13px }
@@ -430,8 +432,9 @@ html:has(dialog[open]) { overflow:hidden }
   left: 24px;
   bottom: max(24px, env(safe-area-inset-bottom));
   width: min(394px, 100% - 48px);
-  max-height: calc(100dvh - 48px - env(safe-area-inset-bottom));
+  max-height: calc(100dvh - var(--header-height) - 36px - env(safe-area-inset-bottom));
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 22px;
   background: linear-gradient(130deg, #292a2e, #1d1e21);
   animation: cookie-enter .24s var(--ease);
@@ -453,6 +456,20 @@ body:has(dialog[open], .site-header.menu-open) .cookie-banner { display: none }
 .cookie-actions [data-choice="granted"]:hover { background: #ffda54 }
 @keyframes cookie-enter {
   from { opacity: 0; transform: translateY(8px) }
+}
+/* Keep the hero action accessible above the notice on desktop. */
+@media (min-width: 861px) and (min-height: 681px) {
+  .cookie-banner { width: 620px; padding: 18px }
+  .cookie-banner p { margin-top: 10px }
+  .cookie-banner br { display: none }
+  .cookie-banner a:last-of-type { margin-left: 14px }
+  .cookie-actions { margin-top: 14px }
+}
+@media (min-width: 680px) and (max-height: 680px) {
+  .cookie-banner { left: auto; right: 16px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 14px 18px }
+  .cookie-close { top: 6px }
+  .cookie-banner p { margin-top: 8px }
+  .cookie-actions { margin-top: 10px }
 }
 @media (max-width: 540px) {
   .cookie-banner { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(100% - 24px); padding: 18px }

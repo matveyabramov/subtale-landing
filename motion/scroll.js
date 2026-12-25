@@ -24,7 +24,7 @@ function balancedWheel() {
     if (event.defaultPrevented ||
         !event.cancelable || event.ctrlKey || event.shiftKey || event.metaKey ||
         Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
-        event.target.closest("dialog, .definition, .menu-open nav") ||
+        event.target.closest("dialog, .definition, .menu-open nav, .cookie-banner") ||
         document.querySelector("dialog[open]")) return stop();
 
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;

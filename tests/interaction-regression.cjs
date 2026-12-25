@@ -7,7 +7,7 @@ const engines = process.argv.slice(3);
 if (!engines.length) engines.push("chromium", "webkit");
 const origin = "https://subtale.ru";
 const sizes = [[320,568],[375,812],[390,844],[430,932],[768,1024],[1024,768],
-  [834,1194],[1194,834],[1024,1366],[1366,1024],[1280,800],[1440,900],[1920,1080]];
+  [834,1194],[1194,834],[1024,1366],[1366,1024],[1280,800],[1440,810],[1440,900],[1920,1080]];
 
 async function check(browser, engine, [width,height], index) {
   const touch = index < 10;
@@ -58,7 +58,7 @@ async function check(browser, engine, [width,height], index) {
     await click(s);
     await visible("dialog[open]");
     assert(await page.isVisible("#beta-name"));
-    assert(await page.isDisabled("dialog [type=submit]"));
+    assert(await page.isEnabled("dialog [type=submit]"));
     await page.evaluate(()=> {
       window.closedEvent = new Promise(resolve=>document.querySelector("dialog").addEventListener("close",()=>resolve(true),{once:true}));
     });
@@ -79,6 +79,14 @@ async function check(browser, engine, [width,height], index) {
   try {
     await page.goto(origin+"/");
     await page.evaluate(()=>document.fonts.ready);
+    await visible("#cookie-banner");
+    if (width >= 960 || height >= 800) {
+      assert(await loc(".hero [data-beta]").evaluate(button => {
+        const box = button.getBoundingClientRect();
+        return button.contains(document.elementFromPoint(box.x + box.width/2, box.y + box.height/2));
+      }), "Cookie notice covers the hero action");
+    }
+    await click('[data-choice="denied"]');
     await visible(".hero .beta-action");
     await visible(".show-explanation");
     await visible(".header-beta",false);
@@ -88,6 +96,10 @@ async function check(browser, engine, [width,height], index) {
     if (width<=860) {
       await click(".menu-toggle");
       await visible(".site-header nav");
+      await loc(".menu-beta").focus();
+      await page.keyboard.press("Tab");
+      await visible(".site-header nav",false);
+      await click(".menu-toggle");
       await dialog(".menu-beta");
       await page.keyboard.press("Escape");
       await visible(".site-header nav",false);
@@ -119,8 +131,11 @@ async function check(browser, engine, [width,height], index) {
     await visible(".foil.is-revealed");
     await click(".show-explanation");
     await click(".quiz label:nth-of-type(2)");
+    const foilTop = () => loc(".foil").evaluate(el => el.offsetTop);
+    const beforeAnswer = await foilTop();
     await click(".show-explanation");
     await visible('[data-answer="correct"].is-current');
+    assert.equal(await foilTop(),beforeAnswer);
     await click(".show-explanation");
     await stage(0);
     await click(".profile summary");
@@ -218,11 +233,12 @@ async function isolate(browser, name, failed) {
   try {
     await page.goto(origin+"/");
     await page.waitForSelector(".menu-toggle");
+    if (!["cookies", "analytics"].includes(failed)) await page.click('[data-choice="denied"]');
     await page.evaluate(()=>scrollTo(0,document.querySelector("#example").offsetTop+5));
     await page.click(".header-beta");
     await page.waitForSelector("dialog[open]");
     assert(await page.isVisible("#beta-name"));
-    assert(await page.isDisabled("dialog [type=submit]"));
+    assert.equal(await page.isDisabled("dialog [type=submit]"),failed==="waitlist-submit");
     await page.keyboard.press("Escape");
     if (failed!=="scene") {
       await page.click(".show-explanation");

@@ -120,6 +120,16 @@ async function check(browser, engine, [width, height], mode) {
     assert.equal(requests.length, 0);
     await page.keyboard.press("Space");
     assert(await page.isChecked("#beta-consent"));
+    await page.fill("#beta-name", "123");
+    await page.fill("#beta-social", "@bad name");
+    await submit.click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "beta-name");
+    await page.fill("#beta-name", "Тест");
+    await submit.click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "beta-social");
+    assert(await page.isVisible("#social-error"));
+    assert.equal(requests.length, 0);
+    await page.fill("#beta-social", "");
     if (mode === "production") {
       await submit.click();
       await page.waitForSelector("#submit-error:not(:empty)");

@@ -281,11 +281,11 @@ function replaceFrame(frame, [name, subtitle]) {
   frame.dataset.image = name;
   const before = frame.dataset.painted;
   transitions.get(frame)?.();
-  const background = "url(" + url + ")";
+  const photo = frame.querySelector("img");
   frame.querySelector("p").innerHTML = subtitle;
   function commit() {
     frame.dataset.painted = name;
-    frame.style.backgroundImage = background;
+    if (photo.getAttribute("src") !== url) photo.src = url;
   }
   if (!before || before === name || !motion()) {
     effects.get(frame.querySelector("p"))?.cancel();

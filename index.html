@@ -325,8 +325,14 @@
           <button aria-pressed="true"><span>Уже встречалось</span><span class="short-label">Знакомое</span></button><button><span>Новое значение</span><span class="short-label">Новый смысл</span></button><button><span>Похожее выражение</span><span class="short-label">Похожее</span></button>
         </div>
         <div class="frames" role="group" aria-label="Примеры диалогов">
-          <div class="frame"><small class="stamp">Предыдущий просмотр</small><p lang="en">I'll <mark>pick</mark> you <mark>up</mark> at eight</p></div>
-          <div class="frame"><small class="stamp">Текущий просмотр</small><p lang="en">Can you <mark>pick</mark> me <mark>up</mark> after work?</p></div>
+          <div class="frame">
+            <img loading="lazy" src="assets/local/hero-coda.jpg" alt="">
+            <small class="stamp">Предыдущий просмотр</small><p lang="en">I'll <mark>pick</mark> you <mark>up</mark> at eight</p>
+          </div>
+          <div class="frame">
+            <img loading="lazy" src="assets/local/hero-shrinking.jpg" alt="">
+            <small class="stamp">Текущий просмотр</small><p lang="en">Can you <mark>pick</mark> me <mark>up</mark> after work?</p>
+          </div>
         </div>
         <div class="links" aria-hidden="true"></div>
         <div class="yellow context">
@@ -392,7 +398,7 @@
     </section>
 
     <section id="lifestyle" aria-labelledby="life-title">
-      <div class="photograph" style="background-image:url(assets/local/lifestyle-evening.png)"></div>
+      <div class="photograph"><img loading="lazy" src="assets/local/lifestyle-evening.png" alt=""></div>
       <div class="evening wrap">
         <div>
           <h2 id="life-title">Иногда хочется<br> просто<br> посмотреть кино</h2>
@@ -471,7 +477,7 @@
           <article>
             <span class="faq-number" aria-hidden="true">[06]</span>
             <h3>Когда можно будет попробовать SUBTALE?</h3>
-            <p>Мы ещё разрабатываем SUBTALE. Когда откроем запись на бета-тест, заявку можно будет оставить на этом сайте.</p>
+            <p>Запись на бета-тест уже открыта. Оставь заявку на этом сайте, и мы напишем тебе, когда начнём приглашать участников.</p>
           </article>
         </div>
       </div>
@@ -511,7 +517,8 @@
       <p class="error ym-hide-content" id="name-error"></p>
       <fieldset aria-label="Контакты">
         <label for="beta-social">Telegram или другая соцсеть</label>
-        <input class="ym-disable-keys" id="beta-social" name="social" maxlength="255" placeholder="@username или ссылка" autocapitalize="off" aria-describedby="contact-hint contact-error">
+        <input class="ym-disable-keys" id="beta-social" name="social" maxlength="255" placeholder="@username или ссылка" autocapitalize="off" aria-describedby="contact-hint contact-error social-error">
+        <p class="error ym-hide-content" id="social-error"></p>
         <label for="beta-email">Электронная почта</label>
         <input class="ym-disable-keys" id="beta-email" type="email" name="email" maxlength="254" placeholder="example@mail.com" aria-describedby="contact-hint contact-error email-error">
         <p class="error ym-hide-content" id="email-error"></p>

@@ -11,9 +11,15 @@ function failureMessage(error) {
 }
 
 function validate({ name, social, email, consent }, invalidEmail) {
+  // Reject obvious errors before a request counts against the API rate limit.
+  // Full URL and contact validation remains on the server.
+  const username = /^@?[a-z0-9_][a-z0-9_.-]{1,63}$/i;
+  const profile = /^(?:https?:\/\/[^/\s]+\.[^/\s]+\/\S+|(?:t\.me|telegram\.me)\/[a-z0-9_]{2,64}\/?)$/i;
   return {
-    name: name ? "" : "Введи имя.",
+    name: /\p{L}/u.test(name) ? "" : "Введи имя.",
     contact: social || email ? "" : "Укажи соцсеть или электронную почту.",
+    social: social && !username.test(social) && !profile.test(social)
+      ? "Для соцсети укажи @username или ссылку на профиль." : "",
     email: email && (invalidEmail || !email.split("@")[1]?.includes("."))
       ? "Проверь адрес почты, например example@mail.com." : "",
     consent: consent ? "" : "Подтверди согласие на обработку данных."
